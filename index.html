@@ -212,6 +212,7 @@ body.editing .chapter .num:hover,body.editing .sec > h3 .sn:hover{text-decoratio
 }
 .a p.pre b{
   padding-left:0;
+  background:none;
 }
 .a .fx{
   display:inline-flex;align-items:center;flex-wrap:nowrap;vertical-align:middle;line-height:1.3;
@@ -836,8 +837,8 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 .ai-edit-actions button{font-family:var(--sans);font-size:11.5px;padding:3px 8px;min-height:25px;border:1px solid var(--line-2);border-radius:0;background:var(--paper);color:var(--ink-2);cursor:pointer}
 .ai-edit-actions button.ai-edit-save{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600}
 .ai-edit-actions button:hover{filter:brightness(1.05)}
-.ai-compose{position:relative;flex:none;display:flex;flex-direction:column;gap:4px;padding:4px 10px 11px;border-top:1px solid var(--line);background:var(--paper-2)}
-.ai-resize{height:16px;margin:0 -6px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;user-select:none;outline:none}
+.ai-compose{position:relative;flex:none;display:flex;flex-direction:column;gap:0;padding:0 10px 10px;border-top:1px solid var(--line);background:var(--paper-2)}
+.ai-resize{height:10px;margin:0 -6px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;user-select:none;outline:none}
 .ai-compose-row{display:flex;gap:6px;align-items:flex-end}
 #aiInput{flex:1;min-height:44px;height:56px;max-height:60vh;resize:none;padding:7px 9px;border:1px solid var(--line-2);border-radius:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.55;outline:none}
 #aiInput:focus{border-color:var(--accent)}
@@ -1074,11 +1075,11 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">③</span>红外：0.76–1000 μm</p>
           <p class="val"><span class="ln">④</span>微波：1 mm–1 m</p>
           <p class="pre gap"><b>按工作方式：</b></p>
-          <p class="val">主动、被动</p>
+          <p class="val">主动遥感、被动遥感</p>
           <p class="pre gap"><b>按资料获取方式：</b></p>
-          <p class="val">成像、非成像</p>
+          <p class="val">成像遥感、非成像遥感</p>
           <p class="pre gap"><b>按波段宽度：</b></p>
-          <p class="val">高光谱（&lt;10 nm）与常规（&gt;100 nm）</p>
+          <p class="val">高光谱：波段宽度 &lt;10 nm<br>常规：波段宽度 &gt;100 nm</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-1-3">
@@ -1346,7 +1347,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre"><b>太阳光谱：</b></p>
           <p class="val">近似 6000 K 黑体，能量集中在 0.1–3 μm、大部分在可见光，属短波辐射</p>
           <p class="pre gap"><b>太阳常数：</b></p>
-          <p class="val">1.36×10³ W/m²（日地距离、单位面积单位时间）</p>
+          <p class="val">约 1.36×10³ W/m²（日地距离处、单位面积单位时间）</p>
         </div>
       </div>
       <div class="qa" id="ch2-s2-q9">
@@ -1357,9 +1358,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre gap"><b>海平面：</b></p>
           <p class="val">整条曲线衰减约三成，并出现吸收谷</p>
           <p class="pre gap"><b>吸收谷：</b></p>
-          <p class="val">O₃、H₂O、CO₂、O₂ 造成</p>
-          <p class="val">0.3 μm 以下几乎被吸收</p>
-          <p class="val">1.4、1.9、2.7 μm 水汽带明显</p>
+          <p class="val">主要由 O₃、H₂O、CO₂、O₂ 吸收造成</p>
+          <p class="val">0.3 μm 以下几乎全部被吸收</p>
+          <p class="val">1.4、1.9、2.7 μm 处水汽吸收带明显</p>
         </div>
       </div>
       <div class="qa" id="ch2-s2-q10">
@@ -1442,7 +1443,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">大气窗口的光谱段</span></h4>
         <div class="a">
           <p class="pre"><b>五个窗口：</b></p>
-          <p class="val">① 0.32–1.3、② 1.5–1.8、③ 2.0–3.5、④ 3.5–5.5、⑤ 8–14 μm，另有 0.75–100 cm 微波窗口</p>
+          <p class="val">① 0.32–1.3 μm<br>② 1.5–1.8 μm<br>③ 2.0–3.5 μm<br>④ 3.5–5.5 μm<br>⑤ 8–14 μm<br>微波窗口：0.75–100 cm</p>
           <p class="pre gap"><b>意义：</b></p>
           <p class="val">遥感器必须工作在窗口内</p>
           <p class="val">8–14 μm 是热红外常用窗口</p>
@@ -1462,7 +1463,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">反射、吸收、透射的能量关系</span></h4>
         <div class="a">
           <p class="val">反射率 ρ、吸收率 α、透射率 τ</p>
-          <p class="val">透明体：ρ+α+τ=1，不透明体：ρ+α=1</p>
+          <p class="val">透明体：ρ+α+τ=1<br>不透明体：ρ+α=1</p>
         </div>
       </div>
             <div class="qa" id="ch2-s4-q18">
@@ -1769,9 +1770,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">传感器的分类</span></h4>
         <div class="a">
           <p class="pre"><b>分类：</b></p>
-          <p class="val"><span class="ln">①</span>按工作波长：可见光传感器、红外传感器、微波传感器</p>
-          <p class="val"><span class="ln">②</span>按工作方式：主动式传感器、被动式传感器</p>
-          <p class="val"><span class="ln">③</span>按数据记录方式：成像方式传感器、非成像方式传感器</p>
+          <p class="val"><span class="ln">①</span>按工作波长：<br>可见光传感器<br>红外传感器<br>微波传感器</p>
+          <p class="val"><span class="ln">②</span>按工作方式：<br>主动式传感器<br>被动式传感器</p>
+          <p class="val"><span class="ln">③</span>按数据记录方式：<br>成像方式传感器<br>非成像方式传感器</p>
         </div>
       </div>
       <div class="qa pair" id="ch3-s1-q3">
@@ -1782,7 +1783,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">能分辨的最小地面单元</p>
           <p class="val">像元对应的地面面积越小，分辨率越高</p>
           <p class="pre gap"><b>三种表示：</b></p>
-          <p class="val">瞬时视场 IFOV（mrad）、像元（m）、线对数（线对/mm）</p>
+          <p class="val">瞬时视场 IFOV（mrad）<br>像元大小（m）<br>线对数（线对/mm）</p>
           <p class="val"><span class="fx">D=H·θ</span></p>
         </div>
         </div>
@@ -1798,7 +1799,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">光谱分辨率的含义</span></h4>
         <div class="a">
           <p class="val">能分辨的最小波长间隔/带宽</p>
-          <p class="val">多光谱约 100 nm、近 10 波段，高光谱 4–6 nm、数十至数百波段</p>
+          <p class="val">多光谱：<br>带宽：约 100 nm<br>波段数：近 10 个<br>高光谱：<br>带宽：4–6 nm<br>波段数：数十至数百个</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-3-4">
@@ -1875,8 +1876,8 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <div class="qa" id="ch3-s2-q8">
         <h4 class="q"><span class="qt">微波遥感的波段范围与优点</span></h4>
         <div class="a">
-          <p class="val">1 mm–1 m，现代扩展至 0.1 mm–1 m</p>
-          <p class="val">穿云透雾、全天候、穿透地表、独特探测</p>
+          <p class="val">波长范围：1 mm–1 m<br>现代扩展：0.1 mm–1 m</p>
+          <p class="val">优点：<br>穿云透雾<br>全天候<br>可穿透地表<br>独特探测</p>
         </div>
       </div>
             <div class="qa pair" id="ch3-s2-q9">
@@ -1930,7 +1931,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre"><b>垂直摄影：</b></p>
           <p class="val">主光轴与铅垂线夹角 α≤3°，得水平像片</p>
           <p class="pre gap"><b>倾斜摄影：</b></p>
-          <p class="val">α&gt;3°，得倾斜像片</p>
+          <p class="val">主光轴与铅垂线夹角 α&gt;3°，得倾斜像片</p>
         </div>
       </div>
       <div class="qa pair" id="ch4-s1-q3">
@@ -1992,8 +1993,8 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">取像片上两段无穷小线段求平均</p>
           <p class="val"><span class="fx"><span class="fr"><span>1</span><span>M</span></span>=½(<span class="fr"><span>d<sub>1</sub></span><span>D<sub>1</sub></span></span>+<span class="fr"><span>d<sub>2</sub></span><span>D<sub>2</sub></span></span>)</span></p>
           <p class="pre gap"><b>例：</b></p>
-          <p class="val">f=210 mm、H=4200 m</p>
-          <p class="val">1/M=1:20000</p>
+          <p class="val">f（焦距）=210 mm、H（航高）=4200 m</p>
+          <p class="val">比例尺：1/M=1:20000</p>
         </div>
       </div>
             <div class="qa pair" id="ch4-s2-q6">
@@ -2068,7 +2069,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">h 为 C 点相对 A 点的高差，b 为像片上的摄影基线长</p>
           <p class="val"><span class="fx">h=<span class="fr"><span>ΔP·H<sub>A</sub></span><span>b+ΔP</span></span></span></p>
           <p class="pre gap"><b>算例：</b></p>
-          <p class="val">ΔP=−6.4 mm，h≈−355.6 m</p>
+          <p class="val">ΔP（左右视差较）=−6.4 mm，h（高差）≈−355.6 m</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-4-4">
@@ -2093,14 +2094,14 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">低轨（近极地太阳同步）与静止轨道的特点</span></h4>
         <div class="a">
           <p class="pre"><b>静止轨道：</b></p>
-          <p class="val">位于赤道正上方，周期等于地球自转周期（23 h 56 min 04 s）</p>
-          <p class="val">35786 km、倾角 0°</p>
-          <p class="val">覆盖约 40%，连续观测，高纬畸变大</p>
-          <p class="val">气象、通信、广播卫星常用</p>
+          <p class="val">位置：位于赤道正上方<br>周期：等于地球自转周期（23 h 56 min 04 s）</p>
+          <p class="val">轨道高度：35786 km<br>倾角：0°</p>
+          <p class="val">覆盖范围：约 40%<br>特点：<br>连续观测<br>高纬地区畸变大</p>
+          <p class="val">常用领域：<br>气象<br>通信<br>广播卫星</p>
           <p class="pre gap"><b>太阳同步轨道：</b></p>
           <p class="val">轨道面转动角速度与地球公转角速度相同，轨道面与地心—日心连线的夹角保持不变</p>
-          <p class="val">倾角接近 90°（实际约 98°）、周期 90–100 min</p>
-          <p class="val">全球覆盖，同一地方时、同一方向过境，光照一致</p>
+          <p class="val">倾角：接近 90°（实际约 98°）<br>轨道周期：90–100 min</p>
+          <p class="val">覆盖范围：全球<br>过境特点：<br>同一地方时<br>同一方向过境<br>光照一致</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-5-2">
@@ -2135,20 +2136,20 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">Landsat、SPOT、高分系列的轨道特点</span></h4>
         <div class="a">
           <p class="pre"><b>Landsat：</b></p>
-          <p class="val"><span class="ln">①</span>1–3 号：918/905 km、99.2°、103.3 min、18 天</p>
-          <p class="val"><span class="ln">②</span>4/5/7/8/9 号：705 km、98.2°、98.9 min、16 天</p>
+          <p class="val"><span class="ln">①</span>Landsat 1–3 号：<br>轨道高度：远地点 918 km／近地点 905 km<br>倾角：99.2°<br>轨道周期：103.3 min<br>重返周期：18 天</p>
+          <p class="val"><span class="ln">②</span>Landsat 4/5/7/8/9 号：<br>轨道高度：705 km（平均）<br>倾角：98.2°<br>轨道周期：98.9 min<br>重返周期：16 天</p>
           <p class="val"><span class="ln">③</span>幅宽：185 km</p>
           <p class="val"><span class="ln">④</span>降交点地方时：9:45–10:00</p>
           <p class="pre gap"><b>SPOT：</b></p>
-          <p class="val">832 km、98.7°、101.46 min、26 天、10:30</p>
-          <p class="val">HRV 60 km，可倾斜拍立体</p>
+          <p class="val">轨道高度：832 km<br>倾角：98.7°<br>轨道周期：101.46 min<br>重返周期：26 天<br>降交点地方时：10:30</p>
+          <p class="val">HRV 传感器幅宽：60 km<br>成像特点：可倾斜拍摄立体像对</p>
           <p class="pre gap"><b>高分：</b></p>
-          <p class="val"><span class="ln">①</span>GF-1：2 m/8 m+16 m</p>
-          <p class="val"><span class="ln">②</span>GF-2：1 m/4 m</p>
+          <p class="val"><span class="ln">①</span>GF-1：<br>全色分辨率：2 m<br>多光谱分辨率：8 m<br>宽幅分辨率：16 m</p>
+          <p class="val"><span class="ln">②</span>GF-2：<br>全色分辨率：1 m<br>多光谱分辨率：4 m</p>
           <p class="val"><span class="ln">③</span>GF-3：C 波段合成孔径雷达（C-SAR）</p>
-          <p class="val"><span class="ln">④</span>GF-4：静止</p>
-          <p class="val"><span class="ln">⑤</span>GF-5：高光谱</p>
-          <p class="val"><span class="ln">⑥</span>GF-6：2 m/8 m+16 m 宽幅</p>
+          <p class="val"><span class="ln">④</span>GF-4：静止轨道</p>
+          <p class="val"><span class="ln">⑤</span>GF-5：高光谱成像</p>
+          <p class="val"><span class="ln">⑥</span>GF-6：<br>全色分辨率：2 m<br>多光谱分辨率：8 m<br>宽幅分辨率：16 m</p>
           <p class="val"><span class="ln">⑦</span>GF-7：立体测绘</p>
         </div>
       </div>
@@ -2162,16 +2163,16 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">④</span>陆地成像仪（OLI）：9 波段</p>
           <p class="val"><span class="ln">⑤</span>热红外成像仪（TIRS）：2 波段</p>
           <p class="pre gap"><b>TM 波段：</b></p>
-          <p class="val"><span class="ln">①</span>1 蓝：0.45–0.52 μm</p>
-          <p class="val"><span class="ln">②</span>2 绿：0.52–0.60 μm</p>
-          <p class="val"><span class="ln">③</span>3 红：0.63–0.69 μm</p>
-          <p class="val"><span class="ln">④</span>4 近红外：0.76–0.90 μm</p>
-          <p class="val"><span class="ln">⑤</span>5 短波：1.55–1.75 μm</p>
-          <p class="val"><span class="ln">⑥</span>6 热红外：10.4–12.5 μm（120 m）</p>
-          <p class="val"><span class="ln">⑦</span>7 短波：2.08–2.35 μm</p>
+          <p class="val"><span class="ln">①</span>波段 1（蓝）：0.45–0.52 μm</p>
+          <p class="val"><span class="ln">②</span>波段 2（绿）：0.52–0.60 μm</p>
+          <p class="val"><span class="ln">③</span>波段 3（红）：0.63–0.69 μm</p>
+          <p class="val"><span class="ln">④</span>波段 4（近红外）：0.76–0.90 μm</p>
+          <p class="val"><span class="ln">⑤</span>波段 5（短波红外）：1.55–1.75 μm</p>
+          <p class="val"><span class="ln">⑥</span>波段 6（热红外）：10.4–12.5 μm（空间分辨率 120 m）</p>
+          <p class="val"><span class="ln">⑦</span>波段 7（短波红外）：2.08–2.35 μm</p>
           <p class="pre gap"><b>分辨率：</b></p>
-          <p class="val"><span class="ln">①</span>TM：除热红外外 30 m，TM6 热红外 120 m</p>
-          <p class="val"><span class="ln">②</span>ETM+：全色 15 m，ETM+6 热红外 60 m</p>
+          <p class="val"><span class="ln">①</span>TM：<br>除热红外外：30 m<br>TM6 热红外：120 m</p>
+          <p class="val"><span class="ln">②</span>ETM+：<br>全色：15 m<br>ETM+6 热红外：60 m</p>
         </div>
       </div>
     </section>
@@ -2182,9 +2183,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">高轨、低轨气象卫星的特点</span></h4>
         <div class="a">
           <p class="pre"><b>高轨（静止）：</b></p>
-          <p class="val">35786 km、覆盖约 40%、每 20 多分钟一次（小范围可 3–5 分钟），适合连续监测</p>
+          <p class="val">轨道高度：35786 km<br>覆盖范围：约 40%<br>重访周期：每 20 多分钟一次（小范围可 3–5 分钟）<br>适用任务：连续监测</p>
           <p class="pre gap"><b>低轨（极轨）：</b></p>
-          <p class="val">全球覆盖、每日两次，分辨率较高</p>
+          <p class="val">覆盖范围：全球<br>重访周期：每日两次<br>空间分辨率：较高</p>
         </div>
       </div>
       <div class="qa" id="ch5-s2-q6">
@@ -2301,8 +2302,8 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">直方图形态与图像质量的关系</span></h4>
         <div class="a">
           <p class="pre"><b>质量判断：</b></p>
-          <p class="val">正态分布：反差适中、层次丰富，质量高</p>
-          <p class="val">偏态分布：偏亮或偏暗，层次少，质量差</p>
+          <p class="val">正态分布：<br>反差适中<br>层次丰富<br>质量高</p>
+          <p class="val">偏态分布：<br>偏亮或偏暗<br>层次少<br>质量差</p>
           <p class="pre gap"><b>典型形态：</b></p>
           <p class="val"><span class="ln">①</span>偏暗</p>
           <p class="val"><span class="ln">②</span>偏亮</p>
@@ -2386,7 +2387,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre"><b>流程：</b></p>
           <p class="val">准备→输入→选取地面控制点（GCP）→建立变换函数→逐像元位置变换→重采样→输出</p>
           <p class="pre gap"><b>多项式：</b></p>
-          <p class="val">一次 6 个/3 点，二次 12 个/6 点，二次最常用</p>
+          <p class="val">一次多项式：6 个系数，至少 3 个控制点<br>二次多项式：12 个系数，至少 6 个控制点<br>常用：二次多项式</p>
           <p class="val">n 次系数个数：(n+1)(n+2)/2</p>
           <p class="pre gap"><b>重采样：</b></p>
           <p class="val"><span class="ln">①</span>最近邻</p>
@@ -2468,7 +2469,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <div class="qa" id="ch7-s4-q15b">
         <h4 class="q"><span class="qt">比值运算的作用</span></h4>
         <div class="a">
-          <p class="val">扩大光谱差异、削弱地形阴影、突出植被（水 16/1 与沙滩 17/4，TM4/TM7 为 16 与 4.25）</p>
+          <p class="val">扩大光谱差异、削弱地形阴影、突出植被<br>例：<br>水体 TM4/TM7 为 16/1（比值 16）<br>沙滩 TM4/TM7 为 17/4（比值 4.25）</p>
         </div>
       </div>
       <div class="qa pair" id="ch7-s4-q16">
@@ -2511,7 +2512,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="a">
           <p class="pre"><b>RVI：</b></p>
           <p class="val">比值植被指数，近红外与红波段之比</p>
-          <p class="val">TM4/TM3</p>
+          <p class="val">计算式：TM4/TM3</p>
           <p class="pre gap"><b>NDVI：</b></p>
           <p class="val">归一化植被指数，可部分消除光照与地形影响</p>
           <p class="val"><span class="fx"><span class="fr"><span>TM4−TM3</span><span>TM4+TM3</span></span></span></p>
@@ -5156,7 +5157,13 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       }
       return v;
     }
-    var AN_PUNCT = /[，。、；：？！“”‘’（）()《》〈〉【】「」『』〔〕［］…—,.;:?!'"·~～\/]/;
+    var AN_DIGIT = /[0-9０-９]/;
+    var AN_PUNCT = /[，。、；：？！“”‘’（）()《》〈〉【】「」『』〔〕［］…—,.;:?!'"·~～\/．\u2460-\u24ff\u2776-\u2793\u3251-\u325f\u32b1-\u32bf]/;
+    function isAnPunct(text, i){
+      var ch = text.charAt(i);
+      if((ch === '.' || ch === '．') && AN_DIGIT.test(text.charAt(i - 1)) && AN_DIGIT.test(text.charAt(i + 1))) return false;
+      return AN_PUNCT.test(ch);
+    }
     function formulaRanges(it){
       if(it._fxRanges) return it._fxRanges;
       var out = [], walker = document.createTreeWalker(it.pristine, NodeFilter.SHOW_TEXT, null), n, pos = 0;
@@ -5192,8 +5199,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       ranges.forEach(function(rg){
         var a = rg[0], b = rg[1], start = -1;
         for(var i = a; i <= b; i++){
-          var ch = i < b ? text.charAt(i) : '';
-          var cut = i === b || AN_PUNCT.test(ch);
+          var cut = i === b || isAnPunct(text, i);
           if(cut){
             if(start >= 0){
               var ts = start, te = i;
