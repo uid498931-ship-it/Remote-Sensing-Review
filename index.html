@@ -925,7 +925,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <label>模型（providerID/modelID）<input id="aiCfgModel" type="text" placeholder="providerID/modelID"></label>
     </div>
     <div id="aiApiFields" hidden>
-      <label>API 地址<input id="aiCfgApiUrl" type="url" placeholder="https://api.openai.com/v1 或完整端点"></label>
+      <label>API 地址<input id="aiCfgApiUrl" type="url" placeholder="https://api.openai.com/v1 或 http://127.0.0.1:8080/rs-qa/v1"></label>
       <label>API Key<input id="aiCfgApiKey" type="password" placeholder="sk-...（本地免密钥接口可留空）"></label>
       <label>模型<input id="aiCfgApiModel" type="text" placeholder="gpt-4o-mini / deepseek-chat"></label>
     </div>
@@ -7536,6 +7536,12 @@ window.__RS_KB=[{"id":"ch1-s1","title":"1.1 遥感的基本概念","text":"1.1 �
     }
     return '';
   }
+  function isLoopbackUrl(url){
+    try{
+      var h = new URL(url, location.href).hostname.toLowerCase();
+      return h === 'localhost' || h === '[::1]' || h === '::1' || /^127\./.test(h);
+    }catch(err){ return false; }
+  }
   async function callApi(config, prompt, signal){
     var target = apiTarget(config.apiUrl);
     if(!target) throw new Error('未填写 API 地址');
@@ -7555,16 +7561,22 @@ window.__RS_KB=[{"id":"ch1-s1","title":"1.1 遥感的基本概念","text":"1.1 �
       body = { model: model, prompt: prompt, stream: false };
     }
     var res;
+    var local = isLoopbackUrl(target.url);
     try{
-      res = await fetch(target.url, {
+      var reqOpts = {
         method: 'POST',
         headers: headers,
         body: JSON.stringify(body),
         signal: signal
-      });
+      };
+      if(local) reqOpts.targetAddressSpace = 'loopback';
+      res = await fetch(target.url, reqOpts);
     }catch(err){
       if(err && err.name === 'AbortError') throw err;
-      var hint = location.protocol === 'file:' ? '（当前以 file:// 打开，浏览器可能限制跨域请求；请确认 API 允许跨域，或通过本地 HTTP 打开本页）' : '';
+      var hints = [];
+      if(location.protocol === 'file:') hints.push('当前以 file:// 打开，浏览器可能限制跨域请求；请确认 API 允许跨域，或通过本地 HTTP 打开本页');
+      if(local) hints.push('若使用本地代理，请确认代理已启动，并在浏览器弹出本地网络权限提示时点击“允许”');
+      var hint = hints.length ? '（' + hints.join('；') + '）' : '';
       throw new Error('无法连接 API 服务' + hint + '：' + (err && err.message ? err.message : '网络错误'));
     }
     var raw = await res.text();
