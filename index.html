@@ -512,18 +512,16 @@ body.focus .chapter > header::after,body.focus .sec > h3::after{left:0}
 
 /* ---------- 文字笔记 ---------- */
 .an-hl{padding:0 .04em;border-radius:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.an-hl-y{background:rgba(255,222,89,.58)}
-.an-hl-g{background:rgba(132,214,158,.58)}
-.an-hl-p{background:rgba(255,160,190,.55)}
-.an-hl-b{background:rgba(142,196,244,.55)}
-.an-hl-o{background:rgba(255,178,102,.55)}
-.an-hl-v{background:rgba(198,174,244,.55)}
-html[data-theme="dark"] .an-hl-y{background:rgba(214,178,52,.42)}
-html[data-theme="dark"] .an-hl-g{background:rgba(72,150,104,.48)}
-html[data-theme="dark"] .an-hl-p{background:rgba(196,92,132,.44)}
-html[data-theme="dark"] .an-hl-b{background:rgba(72,128,182,.48)}
-html[data-theme="dark"] .an-hl-o{background:rgba(196,126,58,.48)}
-html[data-theme="dark"] .an-hl-v{background:rgba(132,108,188,.5)}
+.an-hl-red{background:rgba(255,154,146,.5)}
+.an-hl-yellow{background:rgba(255,222,89,.58)}
+.an-hl-brown{background:rgba(214,180,140,.55)}
+.an-hl-blue{background:rgba(142,196,244,.55)}
+.an-hl-pink{background:rgba(255,160,196,.55)}
+html[data-theme="dark"] .an-hl-red{background:rgba(196,72,60,.46)}
+html[data-theme="dark"] .an-hl-yellow{background:rgba(214,178,52,.42)}
+html[data-theme="dark"] .an-hl-brown{background:rgba(160,122,80,.46)}
+html[data-theme="dark"] .an-hl-blue{background:rgba(72,128,182,.48)}
+html[data-theme="dark"] .an-hl-pink{background:rgba(196,92,132,.44)}
 .an-uc-red{--uc:#c0392b}
 .an-uc-yellow{--uc:#b58600}
 .an-uc-brown{--uc:#7a5230}
@@ -541,17 +539,15 @@ html[data-theme="dark"] .an-wl{text-decoration-color:var(--uc,#e3906f)}
 .an-b{font-weight:750}
 .an-it{font-style:italic}
 .an-fg-red{color:#c0392b}
-.an-fg-orange{color:#c26a12}
-.an-fg-green{color:#2e8b57}
-.an-fg-blue{color:#2b6cb0}
-.an-fg-purple{color:#7a4bbd}
+.an-fg-yellow{color:#b58600}
 .an-fg-brown{color:#7a5230}
+.an-fg-blue{color:#2b6cb0}
+.an-fg-pink{color:#d65a86}
 html[data-theme="dark"] .an-fg-red{color:#ff9182}
-html[data-theme="dark"] .an-fg-orange{color:#f2a65a}
-html[data-theme="dark"] .an-fg-green{color:#74d19b}
-html[data-theme="dark"] .an-fg-blue{color:#7fb8f0}
-html[data-theme="dark"] .an-fg-purple{color:#c3a0f0}
+html[data-theme="dark"] .an-fg-yellow{color:#e5c15a}
 html[data-theme="dark"] .an-fg-brown{color:#d6a97a}
+html[data-theme="dark"] .an-fg-blue{color:#7fb8f0}
+html[data-theme="dark"] .an-fg-pink{color:#f29bbb}
 .an-note{cursor:pointer;border-bottom:1px dotted var(--accent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .an-note:hover{background:rgba(44,107,89,.08)}
 html[data-theme="dark"] .an-note:hover{background:rgba(110,190,160,.12)}
@@ -584,32 +580,28 @@ html[data-theme="dark"] ::selection{background:rgba(110,190,160,.28);color:inher
 #anBar .an-lb svg{display:block;width:20px;height:8px;overflow:visible}
 #anBar button.an-lb:hover{border-color:var(--uc);color:var(--uc)}
 #anBar button.an-lb.on{background:var(--paper);border-color:var(--uc);color:var(--uc);font-weight:400;box-shadow:inset 0 0 0 1px var(--uc)}
-#anBar .an-sw-y{--sw:#ffe066}
-#anBar .an-sw-g{--sw:#8fdcab}
-#anBar .an-sw-p{--sw:#ffa8c4}
-#anBar .an-sw-b{--sw:#9ccaf5}
-#anBar .an-sw-o{--sw:#ffbe82}
-#anBar .an-sw-v{--sw:#cbb4f5}
-html[data-theme="dark"] #anBar .an-sw-y{--sw:#d9b437}
-html[data-theme="dark"] #anBar .an-sw-g{--sw:#4f9f6c}
-html[data-theme="dark"] #anBar .an-sw-p{--sw:#c16388}
-html[data-theme="dark"] #anBar .an-sw-b{--sw:#4c86b8}
-html[data-theme="dark"] #anBar .an-sw-o{--sw:#c98a3e}
-html[data-theme="dark"] #anBar .an-sw-v{--sw:#9a83d0}
+#anBar .an-sw-red{--sw:#ff9f98}
+#anBar .an-sw-yellow{--sw:#ffe066}
+#anBar .an-sw-brown{--sw:#d9b38c}
+#anBar .an-sw-blue{--sw:#9ccaf5}
+#anBar .an-sw-pink{--sw:#ffa8c4}
+html[data-theme="dark"] #anBar .an-sw-red{--sw:#c4584e}
+html[data-theme="dark"] #anBar .an-sw-yellow{--sw:#d9b437}
+html[data-theme="dark"] #anBar .an-sw-brown{--sw:#b07f52}
+html[data-theme="dark"] #anBar .an-sw-blue{--sw:#4c86b8}
+html[data-theme="dark"] #anBar .an-sw-pink{--sw:#c16388}
 #anBar .an-fgb{width:26px;height:26px;min-height:26px;padding:0;border-radius:0;display:grid;place-items:center}
 #anBar .an-fgb .an-a{font-family:Georgia,"Times New Roman",serif;font-size:15px;font-weight:700;line-height:1}
 #anBar .an-a-red{color:#c0392b}
-#anBar .an-a-orange{color:#c26a12}
-#anBar .an-a-green{color:#2e8b57}
-#anBar .an-a-blue{color:#2b6cb0}
-#anBar .an-a-purple{color:#7a4bbd}
+#anBar .an-a-yellow{color:#b58600}
 #anBar .an-a-brown{color:#7a5230}
+#anBar .an-a-blue{color:#2b6cb0}
+#anBar .an-a-pink{color:#d65a86}
 html[data-theme="dark"] #anBar .an-a-red{color:#ff9182}
-html[data-theme="dark"] #anBar .an-a-orange{color:#f2a65a}
-html[data-theme="dark"] #anBar .an-a-green{color:#74d19b}
-html[data-theme="dark"] #anBar .an-a-blue{color:#7fb8f0}
-html[data-theme="dark"] #anBar .an-a-purple{color:#c3a0f0}
+html[data-theme="dark"] #anBar .an-a-yellow{color:#e5c15a}
 html[data-theme="dark"] #anBar .an-a-brown{color:#d6a97a}
+html[data-theme="dark"] #anBar .an-a-blue{color:#7fb8f0}
+html[data-theme="dark"] #anBar .an-a-pink{color:#f29bbb}
 #anBar .an-sep{flex:none;width:1px;height:20px;background:var(--line-2);margin:0 3px}
 #anNotePop{
   position:fixed;left:0;top:0;z-index:121;display:none;width:min(300px,calc(100vw - 16px));padding:10px;
@@ -796,7 +788,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 .ai-edit-actions button.ai-edit-save{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600}
 .ai-edit-actions button:hover{filter:brightness(1.05)}
 .ai-compose{position:relative;flex:none;display:flex;flex-direction:column;gap:4px;padding:4px 10px 11px;border-top:1px solid var(--line);background:var(--paper-2)}
-.ai-resize{height:10px;margin:0 -6px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;user-select:none;outline:none}
+.ai-resize{height:16px;margin:0 -6px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;user-select:none;outline:none}
 .ai-compose-row{display:flex;gap:6px;align-items:flex-end}
 #aiInput{flex:1;min-height:44px;height:56px;max-height:60vh;resize:none;padding:7px 9px;border:1px solid var(--line-2);border-radius:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.55;outline:none}
 #aiInput:focus{border-color:var(--accent)}
@@ -5091,12 +5083,27 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
     function ctxOf(text, s, e){
       return { q: text.slice(s, e), pre: text.slice(Math.max(0, s - 18), s), post: text.slice(e, e + 18) };
     }
+    function normalizeAnVal(k, v){
+      v = typeof v === 'string' ? v : '';
+      if(k === 'hl'){
+        var hm = { y: 'yellow', g: 'yellow', p: 'pink', b: 'blue', o: 'brown', v: 'pink' };
+        if(hm[v]) return hm[v];
+        return ['red', 'yellow', 'brown', 'blue', 'pink'].indexOf(v) >= 0 ? v : 'yellow';
+      }
+      if(k === 'color'){
+        var cm = { orange: 'yellow', green: 'yellow', purple: 'pink' };
+        if(cm[v]) return cm[v];
+        return ['red', 'yellow', 'brown', 'blue', 'pink'].indexOf(v) >= 0 ? v : 'red';
+      }
+      return v;
+    }
     function makeRec(it, k, v, s, e, extra){
       var text = it.pristine.textContent;
       s = Math.max(0, Math.floor(Number(s) || 0));
       e = Math.max(0, Math.min(text.length, Math.floor(Number(e) || 0)));
       if(e < s) e = s;
       var c = ctxOf(text, s, e);
+      if(k === 'hl' || k === 'color') v = normalizeAnVal(k, v);
       var rec = { s: s, e: e, k: k, v: typeof v === 'string' ? v : '', n: '', id: '', q: c.q, pre: c.pre, post: c.post, miss: false };
       if(k === 'note'){
         rec.n = extra && typeof extra.n === 'string' ? extra.n : '';
@@ -5153,6 +5160,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
               q: typeof r.q === 'string' ? r.q : '', pre: typeof r.pre === 'string' ? r.pre : '', post: typeof r.post === 'string' ? r.post : ''
             };
             if(!rawRec.q && !r.miss) migrated = true;
+            if((rawRec.k === 'hl' || rawRec.k === 'color') && normalizeAnVal(rawRec.k, rawRec.v) !== rawRec.v) migrated = true;
             var loc = r.miss ? null : locateRec(it, rawRec);
             if(!loc){
               var missRec = makeRec(it, rawRec.k, rawRec.v, 0, 0);
@@ -5252,7 +5260,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         }
       }
       var hl = activeAt(recs, s, 'hl');
-      if(hl) el = add(el, 'an-hl an-hl-' + (hl.v || 'y'));
+      if(hl) el = add(el, 'an-hl an-hl-' + (hl.v || 'yellow'));
       return el;
     }
     function renderBlock(it){
@@ -5303,12 +5311,18 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 
     var bar = document.createElement('div');
     bar.id = 'anBar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', '文字笔记');
-    var AN_LINE_COLORS = [['red', '红'], ['yellow', '黄'], ['brown', '棕'], ['blue', '蓝'], ['pink', '粉']];
-    var anUlBtns = AN_LINE_COLORS.map(function(c){
+    var AN_COLORS = [['red', '红'], ['yellow', '黄'], ['brown', '棕'], ['blue', '蓝'], ['pink', '粉']];
+    var anUlBtns = AN_COLORS.map(function(c){
       return '<button type="button" class="an-lb an-uc-' + c[0] + '" data-act="ul" data-v="' + c[0] + '" title="' + c[1] + '色下划线" aria-label="' + c[1] + '色下划线"><svg viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4 H21" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>';
     }).join('');
-    var anWlBtns = AN_LINE_COLORS.map(function(c){
+    var anWlBtns = AN_COLORS.map(function(c){
       return '<button type="button" class="an-lb an-uc-' + c[0] + '" data-act="ul" data-v="wave-' + c[0] + '" title="' + c[1] + '色波浪线" aria-label="' + c[1] + '色波浪线"><svg viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4 Q3 1 5 4 T9 4 T13 4 T17 4 T21 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>';
+    }).join('');
+    var anHlBtns = AN_COLORS.map(function(c){
+      return '<button type="button" class="an-sw an-sw-' + c[0] + '" data-act="hl" data-v="' + c[0] + '" title="' + c[1] + '色底色" aria-label="' + c[1] + '色底色"></button>';
+    }).join('');
+    var anFgBtns = AN_COLORS.map(function(c){
+      return '<button type="button" class="an-fgb" data-act="color" data-v="' + c[0] + '" title="' + c[1] + '色文字" aria-label="' + c[1] + '色文字"><span class="an-a an-a-' + c[0] + '">A</span></button>';
     }).join('');
     bar.innerHTML =
       '<div class="an-row an-row-1">' +
@@ -5324,23 +5338,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         '</span>' +
       '</div>' +
       '<div class="an-row an-row-2">' +
-        '<span class="an-grp">' +
-          '<button type="button" class="an-sw an-sw-y" data-act="hl" data-v="y" title="黄色底色" aria-label="黄色底色"></button>' +
-          '<button type="button" class="an-sw an-sw-g" data-act="hl" data-v="g" title="绿色底色" aria-label="绿色底色"></button>' +
-          '<button type="button" class="an-sw an-sw-p" data-act="hl" data-v="p" title="粉色底色" aria-label="粉色底色"></button>' +
-          '<button type="button" class="an-sw an-sw-b" data-act="hl" data-v="b" title="蓝色底色" aria-label="蓝色底色"></button>' +
-          '<button type="button" class="an-sw an-sw-o" data-act="hl" data-v="o" title="橙色底色" aria-label="橙色底色"></button>' +
-          '<button type="button" class="an-sw an-sw-v" data-act="hl" data-v="v" title="紫色底色" aria-label="紫色底色"></button>' +
-        '</span>' +
+        '<span class="an-grp">' + anHlBtns + '</span>' +
         '<span class="an-sep"></span>' +
-        '<span class="an-grp">' +
-          '<button type="button" class="an-fgb" data-act="color" data-v="red" title="红色文字" aria-label="红色文字"><span class="an-a an-a-red">A</span></button>' +
-          '<button type="button" class="an-fgb" data-act="color" data-v="orange" title="橙色文字" aria-label="橙色文字"><span class="an-a an-a-orange">A</span></button>' +
-          '<button type="button" class="an-fgb" data-act="color" data-v="green" title="绿色文字" aria-label="绿色文字"><span class="an-a an-a-green">A</span></button>' +
-          '<button type="button" class="an-fgb" data-act="color" data-v="blue" title="蓝色文字" aria-label="蓝色文字"><span class="an-a an-a-blue">A</span></button>' +
-          '<button type="button" class="an-fgb" data-act="color" data-v="purple" title="紫色文字" aria-label="紫色文字"><span class="an-a an-a-purple">A</span></button>' +
-          '<button type="button" class="an-fgb" data-act="color" data-v="brown" title="棕色文字" aria-label="棕色文字"><span class="an-a an-a-brown">A</span></button>' +
-        '</span>' +
+        '<span class="an-grp">' + anFgBtns + '</span>' +
         '<span class="an-sep"></span>' +
         '<span class="an-grp">' +
           '<button type="button" data-act="b" data-v="1" title="加粗">加粗</button>' +
@@ -8264,6 +8264,10 @@ window.__RS_KB=[{"id":"ch1-s1","title":"1.1 遥感的基本概念","text":"1.1 �
   if(el.histBtn){
     el.histBtn.addEventListener('click', function(){
       var show = el.hist.hidden;
+      if(show && el.setPanel && !el.setPanel.hidden){
+        el.setPanel.hidden = true;
+        if(el.setBtn) el.setBtn.setAttribute('aria-expanded', 'false');
+      }
       el.hist.hidden = !show;
       el.histBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
       if(show) renderHistory();
@@ -8314,6 +8318,11 @@ window.__RS_KB=[{"id":"ch1-s1","title":"1.1 遥感的基本概念","text":"1.1 �
   if(el.setBtn){
     el.setBtn.addEventListener('click', function(){
       var show = el.setPanel.hidden;
+      if(show && el.hist && !el.hist.hidden){
+        el.hist.hidden = true;
+        if(el.histBtn) el.histBtn.setAttribute('aria-expanded', 'false');
+        confirmDelId = null;
+      }
       el.setPanel.hidden = !show;
       el.setBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
       if(show) fillSettings();
