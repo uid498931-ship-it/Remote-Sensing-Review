@@ -126,9 +126,9 @@ html[data-theme="dark"] mark.hl{background:#5a4a22;color:#f6ecd2}
   background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:650;
 }
 .side-search{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-items:stretch}
-.side-search #q{grid-column:span 2;width:100%}
+.side-search #q{grid-column:span 3;width:100%}
 .side-search > button{
-  grid-column:span 2;min-width:0;height:37px;padding:0 8px;border:1px solid var(--line-2);border-radius:0;
+  grid-column:span 1;min-width:0;height:37px;padding:0 4px;border:1px solid var(--line-2);border-radius:0;
   background:var(--paper);color:var(--ink-2);font-family:var(--sans);font-size:12px;line-height:1.4;
   cursor:pointer;white-space:nowrap;text-align:center;
 }
@@ -255,6 +255,7 @@ body.editing .chapter .num:hover,body.editing .sec > h3 .sn:hover{text-decoratio
 .a .fx .fr > span:last-child{padding:.04em .32em 0}
 .a .syms{margin:0 0 .08em;line-height:1.8;font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,var(--serif);font-size:.97em}
 .a .syms .sy{display:block}
+.a .syms .sy-t{font-family:var(--sans)}
 .a .cols{display:block;margin:.1em 0}
 .a .cols p.val{margin:0}
 
@@ -887,7 +888,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 <aside class="side">
   <div class="side-search">
     <textarea id="q" name="rsQaSearch" rows="1" wrap="off" autocomplete="off" spellcheck="false" aria-label="搜索题目" role="searchbox" enterkeyhint="search"></textarea>
-    <button id="keyToggle" type="button" aria-expanded="false" aria-controls="keyBox" title="查看全部快捷键">快捷键</button>
+    <button id="keyToggle" type="button" aria-expanded="false" aria-controls="keyBox" title="查看全部热键">热键</button>
   </div>
   <div id="hits" role="status" aria-live="polite"></div>
   <div class="side-tools" id="sideTools" role="toolbar" aria-label="侧栏工具">
@@ -900,7 +901,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
     <button id="favToggle" type="button" aria-expanded="false" title="查看已收藏内容">收藏</button>
     <button id="noteToggle" type="button" aria-expanded="false" title="查看全部笔记（A）">笔记</button>
   </div>
-  <div id="keyBox" aria-label="快捷键" hidden>
+  <div id="keyBox" aria-label="热键" hidden>
     <div class="key-hd">页面</div>
     <div class="key-grid">
       <span class="key-row"><kbd>H</kbd><span>搜索</span></span>
@@ -936,10 +937,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
     <div class="key-grid">
       <span class="key-row key-wide"><kbd>Esc</kbd><span>关闭工具栏/批注框</span></span>
     </div>
-      <div class="key-color-row"><span class="key-color-name">波浪线</span><span class="key-colors"><span class="key-color"><kbd>1</kbd>红</span><span class="key-color"><kbd>2</kbd>橙</span><span class="key-color"><kbd>3</kbd>黄</span><span class="key-color"><kbd>4</kbd>青</span><span class="key-color"><kbd>5</kbd>蓝</span><span class="key-color"><kbd>6</kbd>紫</span><span class="key-color"><kbd>7</kbd>粉</span><span class="key-color"><kbd>8</kbd>棕</span><span class="key-color"><kbd>9</kbd>藏青</span><span class="key-color"><kbd>0</kbd>栗</span></span></div>
-      <div class="key-color-row"><span class="key-color-name">下划线</span><span class="key-colors"><span class="key-color"><kbd>q</kbd>红</span><span class="key-color"><kbd>w</kbd>橙</span><span class="key-color"><kbd>e</kbd>黄</span><span class="key-color"><kbd>r</kbd>青</span><span class="key-color"><kbd>t</kbd>蓝</span><span class="key-color"><kbd>y</kbd>紫</span><span class="key-color"><kbd>u</kbd>粉</span><span class="key-color"><kbd>i</kbd>棕</span><span class="key-color"><kbd>o</kbd>藏青</span><span class="key-color"><kbd>p</kbd>栗</span></span></div>
-      <div class="key-color-row"><span class="key-color-name">文字色</span><span class="key-colors"><span class="key-color"><kbd>a</kbd>红</span><span class="key-color"><kbd>s</kbd>橙</span><span class="key-color"><kbd>d</kbd>黄</span><span class="key-color"><kbd>f</kbd>青</span><span class="key-color"><kbd>g</kbd>蓝</span><span class="key-color"><kbd>h</kbd>紫</span><span class="key-color"><kbd>j</kbd>粉</span><span class="key-color"><kbd>k</kbd>棕</span><span class="key-color"><kbd>l</kbd>藏青</span><span class="key-color"><kbd>;</kbd>栗</span></span></div>
-      <div class="key-color-row"><span class="key-color-name">底色</span><span class="key-colors"><span class="key-color"><kbd>z</kbd>红</span><span class="key-color"><kbd>x</kbd>橙</span><span class="key-color"><kbd>c</kbd>黄</span><span class="key-color"><kbd>v</kbd>青</span><span class="key-color"><kbd>b</kbd>蓝</span><span class="key-color"><kbd>n</kbd>紫</span><span class="key-color"><kbd>m</kbd>粉</span><span class="key-color"><kbd>,</kbd>棕</span><span class="key-color"><kbd>.</kbd>藏青</span><span class="key-color"><kbd>/</kbd>栗</span></span></div>
+      <div class="key-color-row"><span class="key-color-name">波浪线</span><span class="key-colors"><span class="key-color"><kbd>1</kbd>红</span><span class="key-color"><kbd>2</kbd>橙</span><span class="key-color"><kbd>3</kbd>黄</span><span class="key-color"><kbd>4</kbd>青</span><span class="key-color"><kbd>5</kbd>蓝</span><span class="key-color"><kbd>6</kbd>紫</span><span class="key-color"><kbd>7</kbd>粉</span><span class="key-color"><kbd>8</kbd>棕</span><span class="key-color"><kbd>9</kbd>藏</span><span class="key-color"><kbd>0</kbd>栗</span></span></div>
+      <div class="key-color-row"><span class="key-color-name">下划线</span><span class="key-colors"><span class="key-color"><kbd>q</kbd>红</span><span class="key-color"><kbd>w</kbd>橙</span><span class="key-color"><kbd>e</kbd>黄</span><span class="key-color"><kbd>r</kbd>青</span><span class="key-color"><kbd>t</kbd>蓝</span><span class="key-color"><kbd>y</kbd>紫</span><span class="key-color"><kbd>u</kbd>粉</span><span class="key-color"><kbd>i</kbd>棕</span><span class="key-color"><kbd>o</kbd>藏</span><span class="key-color"><kbd>p</kbd>栗</span></span></div>
+      <div class="key-color-row"><span class="key-color-name">文字色</span><span class="key-colors"><span class="key-color"><kbd>a</kbd>红</span><span class="key-color"><kbd>s</kbd>橙</span><span class="key-color"><kbd>d</kbd>黄</span><span class="key-color"><kbd>f</kbd>青</span><span class="key-color"><kbd>g</kbd>蓝</span><span class="key-color"><kbd>h</kbd>紫</span><span class="key-color"><kbd>j</kbd>粉</span><span class="key-color"><kbd>k</kbd>棕</span><span class="key-color"><kbd>l</kbd>藏</span><span class="key-color"><kbd>;</kbd>栗</span></span></div>
+      <div class="key-color-row"><span class="key-color-name">底色</span><span class="key-colors"><span class="key-color"><kbd>z</kbd>红</span><span class="key-color"><kbd>x</kbd>橙</span><span class="key-color"><kbd>c</kbd>黄</span><span class="key-color"><kbd>v</kbd>青</span><span class="key-color"><kbd>b</kbd>蓝</span><span class="key-color"><kbd>n</kbd>紫</span><span class="key-color"><kbd>m</kbd>粉</span><span class="key-color"><kbd>,</kbd>棕</span><span class="key-color"><kbd>.</kbd>藏</span><span class="key-color"><kbd>/</kbd>栗</span></span></div>
   </div>
   <div id="fsBox" aria-label="调整字号" hidden>
     <button id="fsDown" type="button" aria-label="缩小字号" title="缩小字号">A−</button>
@@ -1306,10 +1307,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">振源发出的电磁振荡在空间传播，是横波</p>
           <p class="val"><span class="fx">v=λf=c=3×10⁸ m/s</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">v：电磁波传播速度</span>
-            <span class="sy">λ：波长</span>
-            <span class="sy">f：频率</span>
-            <span class="sy">c：真空中光速（3×10⁸ m/s）</span>
+            <span class="sy">v<span class="sy-t">：电磁波传播速度</span></span>
+            <span class="sy">λ<span class="sy-t">：波长</span></span>
+            <span class="sy">f<span class="sy-t">：频率</span></span>
+            <span class="sy">c<span class="sy-t">：真空中光速（3×10⁸ m/s）</span></span>
           </div>
           <p class="pre gap"><b>电磁辐射：</b></p>
           <p class="val">辐射、吸收、反射、透射等能量传递过程</p>
@@ -1387,29 +1388,29 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">描述黑体辐射随波长与温度的分布</p>
           <p class="val"><span class="fx">M(λ,T)=<span class="fr"><span>2πhc²</span><span>λ⁵</span></span>·<span class="fr"><span>1</span><span>e<sup>hc/λkT</sup>−1</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">M：黑体光谱辐射出射度（随波长与温度分布的辐射出射度）</span>
-            <span class="sy">λ：波长</span>
-            <span class="sy">T：绝对温度</span>
-            <span class="sy">h：普朗克常数</span>
-            <span class="sy">c：真空光速</span>
-            <span class="sy">k：玻尔兹曼常数</span>
-            <span class="sy">e：自然对数的底</span>
-            <span class="sy">π：圆周率</span>
+            <span class="sy">M<span class="sy-t">：黑体光谱辐射出射度（随波长与温度分布的辐射出射度）</span></span>
+            <span class="sy">λ<span class="sy-t">：波长</span></span>
+            <span class="sy">T<span class="sy-t">：绝对温度</span></span>
+            <span class="sy">h<span class="sy-t">：普朗克常数</span></span>
+            <span class="sy">c<span class="sy-t">：真空光速</span></span>
+            <span class="sy">k<span class="sy-t">：玻尔兹曼常数</span></span>
+            <span class="sy">e<span class="sy-t">：自然对数的底</span></span>
+            <span class="sy">π<span class="sy-t">：圆周率</span></span>
           </div>
           <p class="pre gap"><b>斯特藩–玻尔兹曼定律：</b></p>
           <p class="val">黑体总辐射出射度与绝对温度的四次方成正比，用于由辐射求温度（热红外测温、热岛）</p>
           <p class="val"><span class="fx">M=σT⁴</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">M：黑体总辐射出射度</span>
-            <span class="sy">σ：斯特藩–玻尔兹曼常数（5.67×10⁻⁸ W·m⁻²·K⁻⁴）</span>
-            <span class="sy">T：绝对温度</span>
+            <span class="sy">M<span class="sy-t">：黑体总辐射出射度</span></span>
+            <span class="sy">σ<span class="sy-t">：斯特藩–玻尔兹曼常数（5.67×10⁻⁸ W·m⁻²·K⁻⁴）</span></span>
+            <span class="sy">T<span class="sy-t">：绝对温度</span></span>
           </div>
           <p class="pre gap"><b>维恩位移定律：</b></p>
           <p class="val">峰值波长与绝对温度成反比，用于由峰值波长反推温度</p>
           <p class="val"><span class="fx">λ<sub>max</sub>·T=2898 μm·K</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">λ<sub>max</sub>：辐射出射度峰值对应的波长（峰值波长）</span>
-            <span class="sy">T：绝对温度</span>
+            <span class="sy">λ<sub>max</sub><span class="sy-t">：辐射出射度峰值对应的波长（峰值波长）</span></span>
+            <span class="sy">T<span class="sy-t">：绝对温度</span></span>
           </div>
           <p class="pre gap"><b>应用：</b></p>
           <p class="val"><span class="ln">①</span>太阳：0.47 μm→6150 K</p>
@@ -1494,9 +1495,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre gap"><b>选择性辐射体：</b></p>
           <p class="val"><span class="fx">ελ&lt;1</span>，且随波长变化，多数真实地物属此类</p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">ε：发射率（比辐射率）</span>
-            <span class="sy">ελ：波长为 λ 时的光谱发射率（光谱比辐射率）</span>
-            <span class="sy">λ：波长</span>
+            <span class="sy">ε<span class="sy-t">：发射率（比辐射率）</span></span>
+            <span class="sy">ελ<span class="sy-t">：波长为 λ 时的光谱发射率（光谱比辐射率）</span></span>
+            <span class="sy">λ<span class="sy-t">：波长</span></span>
           </div>
           <p class="pre gap"><b>判断：</b></p>
           <p class="val"><span class="ln">①</span>看发射率是否随波长变化</p>
@@ -1517,27 +1518,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-2-14">
         <div class="figbox">
-          <svg viewBox="0 0 720 330" role="img" aria-label="大气垂直分层示意图：自下而上为对流层、平流层、中间层、热层、散逸层，另有电离层、外大气层">
-<defs>
-  <marker id="f214" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-3)"/></marker>
-</defs>
-<path d="M142 310 V34" style="fill:none;stroke:var(--ink-3);stroke-width:1.8" marker-end="url(#f214)"/>
-<text x="108" y="170" text-anchor="middle" font-size="13" transform="rotate(-90 108 170)" style="fill:var(--ink-3)">高度升高</text>
-<rect x="230" y="24" width="240" height="46" style="fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.6"/><text x="350" y="53" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--rose)">散逸层</text>
-<rect x="230" y="76" width="240" height="46" style="fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.6"/><text x="350" y="105" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--violet)">热层</text>
-<rect x="230" y="128" width="240" height="46" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.6"/><text x="350" y="157" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--teal)">中间层</text>
-<rect x="230" y="180" width="240" height="46" style="fill:var(--green-soft);stroke:var(--green);stroke-width:1.6"/><text x="350" y="209" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--green)">平流层</text>
-<rect x="230" y="232" width="240" height="46" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.6"/><text x="350" y="261" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--blue)">对流层</text>
-<rect x="200" y="286" width="300" height="24" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.4"/>
-<text x="350" y="303" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--amber)">地表</text>
-<rect x="500" y="94" width="196" height="140" style="fill:var(--paper-2);stroke:var(--line-2);stroke-width:1.3;stroke-dasharray:4 3"/>
-<text x="598" y="122" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--ink-3)">另有划分</text>
-<rect x="518" y="136" width="160" height="32" style="fill:var(--paper);stroke:var(--line-2);stroke-width:1.4"/>
-<text x="598" y="157" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">电离层</text>
-<rect x="518" y="180" width="160" height="32" style="fill:var(--paper);stroke:var(--line-2);stroke-width:1.4"/>
-<text x="598" y="201" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">外大气层</text>
-<text x="598" y="276" text-anchor="middle" font-size="12" style="fill:var(--ink-3)">分层示意，不按高度比例</text>
-</svg>
+          <svg viewBox="0 0 720 400" role="img" aria-label="教材式大气垂直分层示意图：地球上方依次为对流层、平流层、中间层、热层、散逸层，标注高度范围、臭氧层、电离层及典型现象"><defs><marker id="f214up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-3)"/></marker></defs><rect x="0" y="0" width="720" height="400" style="fill:var(--rose-soft)"/><circle cx="360" cy="1340" r="1212" style="fill:var(--violet-soft);stroke:var(--ink-3);stroke-opacity:.35;stroke-width:1"/><circle cx="360" cy="1340" r="1132" style="fill:var(--teal-soft);stroke:var(--ink-3);stroke-opacity:.35;stroke-width:1"/><circle cx="360" cy="1340" r="1082" style="fill:var(--green-soft);stroke:var(--ink-3);stroke-opacity:.35;stroke-width:1"/><circle cx="360" cy="1340" r="1034" style="fill:var(--blue-soft);stroke:var(--ink-3);stroke-opacity:.35;stroke-width:1"/><circle cx="360" cy="1340" r="990" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><g style="fill:var(--rose);opacity:.45"><circle cx="86" cy="56" r="1"/><circle cx="402" cy="34" r="1.2"/><circle cx="598" cy="30" r="1.3"/><circle cx="682" cy="62" r="1"/><circle cx="690" cy="152" r="1.2"/><circle cx="22" cy="110" r="1.1"/><circle cx="318" cy="44" r="1"/></g><path d="M52 397 V58" style="fill:none;stroke:var(--ink-3);stroke-width:1.5;opacity:.8" marker-end="url(#f214up)"/><text x="32" y="208" text-anchor="middle" font-size="12" font-weight="600" transform="rotate(-90 32 208)" style="fill:var(--ink-3)">高度升高</text><text x="292" y="86" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--rose)">散逸层（外大气层）</text><text x="292" y="103" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-3)">&gt;500 km</text><text x="292" y="166" text-anchor="middle" font-size="15.5" font-weight="700" style="fill:var(--violet)">热层</text><text x="292" y="183" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-3)">85~500 km</text><text x="292" y="229" text-anchor="middle" font-size="15.5" font-weight="700" style="fill:var(--teal)">中间层</text><text x="292" y="246" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-3)">50~85 km</text><text x="292" y="279" text-anchor="middle" font-size="15.5" font-weight="700" style="fill:var(--green)">平流层</text><text x="292" y="296" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-3)">12~50 km</text><text x="292" y="325" text-anchor="middle" font-size="15.5" font-weight="700" style="fill:var(--blue)">对流层</text><text x="292" y="342" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-3)">0~12 km</text><text x="360" y="383" text-anchor="middle" font-size="13" font-weight="650" style="fill:var(--amber)">地表</text><g transform="translate(505 88) rotate(-18)"><rect x="-26" y="-5" width="15" height="10" style="fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.3"/><rect x="11" y="-5" width="15" height="10" style="fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.3"/><path d="M-11 0 H-6 M6 0 H11" style="fill:none;stroke:var(--rose);stroke-width:1.3"/><rect x="-6" y="-6" width="12" height="12" rx="1.5" style="fill:var(--rose)"/><path d="M0 -6 V-11" style="fill:none;stroke:var(--rose);stroke-width:1.2"/></g><text x="544" y="93" font-size="11.5" font-weight="600" style="fill:var(--ink-3)">卫星</text><g transform="translate(0 14)" style="fill:none;stroke-linecap:round"><path d="M472 186 C466 168 480 158 474 144" style="stroke:var(--green);stroke-width:2;opacity:.8"/><path d="M491 190 C485 168 500 158 494 140 C491 132 496 127 502 128" style="stroke:var(--teal);stroke-width:2.1;opacity:.9"/><path d="M511 184 C505 168 519 158 512 146" style="stroke:var(--green);stroke-width:2;opacity:.75"/></g><text x="534" y="178" font-size="11.5" font-weight="600" style="fill:var(--ink-3)">极光</text><g transform="translate(0 18)"><path d="M542 212 L518 226 L502 236" style="fill:none;stroke:var(--amber);stroke-width:1.1;opacity:.45;stroke-linecap:round"/><path d="M535 218 L514 230 L502 236" style="fill:none;stroke:var(--amber);stroke-width:1.7;opacity:.85;stroke-linecap:round"/><circle cx="501" cy="237" r="4.2" style="fill:var(--amber);opacity:.22"/><circle cx="501" cy="237" r="2.6" style="fill:var(--amber)"/></g><text x="554" y="256" font-size="11.5" font-weight="600" style="fill:var(--ink-3)">流星</text><g transform="translate(452 281) rotate(78)"><path d="M0 -16 C2 -16 3 -12 3 -8 L3 -3 L16 5 L16 8 L3 3 L3 10 L8 13 L8 15 L0 13 L-8 15 L-8 13 L-3 10 L-3 3 L-16 8 L-16 5 L-3 -3 L-3 -8 C-3 -12 -2 -16 0 -16 Z" style="fill:var(--green);opacity:.9"/></g><path d="M478 289 A1058 1058 0 0 1 554 300" style="fill:none;stroke:var(--ink-2);stroke-width:1.1;stroke-dasharray:5 3;opacity:.75"/><text x="564" y="304" font-size="11.5" font-weight="600" style="fill:var(--ink-3)">臭氧层</text><g transform="translate(0 12)"><path d="M468 322 H510 a8.5 8.5 0 0 0 0-17 a5 5 0 0 0-1.2 .1 a12.5 12.5 0 0 0-23.8-3.4 a9 9 0 0 0-17 6.3 a7 7 0 0 0 0 14 Z" style="fill:var(--paper);stroke:var(--blue);stroke-width:1.4;stroke-linejoin:round"/><g style="fill:none;stroke:var(--blue);stroke-width:1.4;stroke-linecap:round"><path d="M480 329 L478 336"/><path d="M491 329 L489 336"/><path d="M502 329 L500 336"/></g></g><path d="M632 248 C644 248 648 242 648 232 L648 118 C648 108 652 102 664 102" style="fill:none;stroke:var(--ink-3);stroke-width:1.3;opacity:.75"/><text x="679" y="176" text-anchor="middle" font-size="12.5" font-weight="650" transform="rotate(-90 679 176)" style="fill:var(--ink-2)">电离层</text><text x="18" y="20" font-size="10.5" style="fill:var(--ink-3);opacity:.8">示意，不按高度比例</text></svg>
         </div>
         <figcaption><span class="cap-t">大气的垂直分层</span><span class="cap-d">大气自下而上依次为对流层、平流层、中间层、热层、散逸层；另有电离层、外大气层之分</span></figcaption>
       </figure>
@@ -1565,25 +1546,25 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">粒径远小于波长，短波散射强，天空呈蓝，图像偏蓝、对比度下降</p>
           <p class="val"><span class="fx">d&lt;λ/10，γ∝1/λ⁴</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">d：散射粒子直径（粒径）</span>
-            <span class="sy">λ：入射光波长</span>
-            <span class="sy">γ：散射系数</span>
+            <span class="sy">d<span class="sy-t">：散射粒子直径（粒径）</span></span>
+            <span class="sy">λ<span class="sy-t">：入射光波长</span></span>
+            <span class="sy">γ<span class="sy-t">：散射系数</span></span>
           </div>
           <p class="pre gap"><b>米氏散射：</b></p>
           <p class="val">粒径与波长相当，烟、雾、气溶胶使红外也受影响，霾天模糊</p>
           <p class="val"><span class="fx">d≈λ，γ∝1/λ²</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">d：散射粒子直径（粒径）</span>
-            <span class="sy">λ：入射光波长</span>
-            <span class="sy">γ：散射系数</span>
+            <span class="sy">d<span class="sy-t">：散射粒子直径（粒径）</span></span>
+            <span class="sy">λ<span class="sy-t">：入射光波长</span></span>
+            <span class="sy">γ<span class="sy-t">：散射系数</span></span>
           </div>
           <p class="pre gap"><b>非选择性散射：</b></p>
           <p class="val">云、雨滴散射与波长无关，云呈白色，是可见光—红外遥感的严重障碍</p>
           <p class="val"><span class="fx">d≫λ</span>，γ 与波长无关</p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">d：散射粒子直径（粒径）</span>
-            <span class="sy">λ：入射光波长</span>
-            <span class="sy">γ：散射系数</span>
+            <span class="sy">d<span class="sy-t">：散射粒子直径（粒径）</span></span>
+            <span class="sy">λ<span class="sy-t">：入射光波长</span></span>
+            <span class="sy">γ<span class="sy-t">：散射系数</span></span>
           </div>
         </div>
       
@@ -1672,15 +1653,15 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre gap"><b>透明体：</b></p>
           <p class="val"><span class="fx">ρ+α+τ=1</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">ρ：反射率</span>
-            <span class="sy">α：吸收率</span>
-            <span class="sy">τ：透射率</span>
+            <span class="sy">ρ<span class="sy-t">：反射率</span></span>
+            <span class="sy">α<span class="sy-t">：吸收率</span></span>
+            <span class="sy">τ<span class="sy-t">：透射率</span></span>
           </div>
           <p class="pre gap"><b>不透明体：</b></p>
           <p class="val"><span class="fx">ρ+α=1</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">ρ：反射率</span>
-            <span class="sy">α：吸收率</span>
+            <span class="sy">ρ<span class="sy-t">：反射率</span></span>
+            <span class="sy">α<span class="sy-t">：吸收率</span></span>
           </div>
         </div>
       </div>
@@ -1690,7 +1671,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">地物反射能量占入射总能量的百分比</p>
           <p class="val"><span class="fx">ρ=反射能量/入射总能量×100%</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">ρ：反射率（反射能量占入射总能量的百分比）</span>
+            <span class="sy">ρ<span class="sy-t">：反射率（反射能量占入射总能量的百分比）</span></span>
           </div>
           <p class="pre gap"><b>影响因素：</b></p>
           <p class="val"><span class="ln">①</span>物体性质</p>
@@ -2097,9 +2078,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">③</span>线对数（线对/mm）</p>
           <p class="val"><span class="fx">D=H·θ</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">D：地面分辨单元尺寸（像元对应的地面大小）</span>
-            <span class="sy">H：遥感平台高度</span>
-            <span class="sy">θ：瞬时视场角（取弧度）</span>
+            <span class="sy">D<span class="sy-t">：地面分辨单元尺寸（像元对应的地面大小）</span></span>
+            <span class="sy">H<span class="sy-t">：遥感平台高度</span></span>
+            <span class="sy">θ<span class="sy-t">：瞬时视场角（取弧度）</span></span>
           </div>
         </div>
         </div>
@@ -2189,10 +2170,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">道路热容量小，升温快、降温快</p>
           <p class="val"><span class="fx">M=εσT⁴</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">M：辐射出射度</span>
-            <span class="sy">ε：发射率（比辐射率）</span>
-            <span class="sy">σ：斯特藩–玻尔兹曼常数</span>
-            <span class="sy">T：绝对温度</span>
+            <span class="sy">M<span class="sy-t">：辐射出射度</span></span>
+            <span class="sy">ε<span class="sy-t">：发射率（比辐射率）</span></span>
+            <span class="sy">σ<span class="sy-t">：斯特藩–玻尔兹曼常数</span></span>
+            <span class="sy">T<span class="sy-t">：绝对温度</span></span>
           </div>
         </div>
       </div>
@@ -2220,10 +2201,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">入射角越小，距离分辨率越差</p>
           <p class="val"><span class="fx">ρ<sub>r</sub>=<span class="fr"><span>cτ</span><span>2 sinθ</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">ρ<sub>r</sub>：距离分辨率</span>
-            <span class="sy">c：光速</span>
-            <span class="sy">τ：脉冲持续期（脉冲宽度）</span>
-            <span class="sy">θ：入射角（波束偏离铅垂线的角度）</span>
+            <span class="sy">ρ<sub>r</sub><span class="sy-t">：距离分辨率</span></span>
+            <span class="sy">c<span class="sy-t">：光速</span></span>
+            <span class="sy">τ<span class="sy-t">：脉冲持续期（脉冲宽度）</span></span>
+            <span class="sy">θ<span class="sy-t">：入射角（波束偏离铅垂线的角度）</span></span>
           </div>
         </div>
         </div>
@@ -2271,15 +2252,15 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">合成孔径雷达与距离无关</p>
           <p class="val">真实孔径雷达：<span class="fx">ρ<sub>a</sub>=<span class="fr"><span>λR</span><span>l</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">ρ<sub>a</sub>：方位分辨率</span>
-            <span class="sy">λ：雷达波长</span>
-            <span class="sy">R：天线到像元的斜距</span>
-            <span class="sy">l：天线真实孔径（长度）</span>
+            <span class="sy">ρ<sub>a</sub><span class="sy-t">：方位分辨率</span></span>
+            <span class="sy">λ<span class="sy-t">：雷达波长</span></span>
+            <span class="sy">R<span class="sy-t">：天线到像元的斜距</span></span>
+            <span class="sy">l<span class="sy-t">：天线真实孔径（长度）</span></span>
           </div>
           <p class="val">合成孔径雷达：<span class="fx">ρ<sub>a</sub>=<span class="fr"><span>l</span><span>2</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">ρ<sub>a</sub>：方位分辨率</span>
-            <span class="sy">l：天线真实孔径（长度）</span>
+            <span class="sy">ρ<sub>a</sub><span class="sy-t">：方位分辨率</span></span>
+            <span class="sy">l<span class="sy-t">：天线真实孔径（长度）</span></span>
           </div>
           <p class="pre gap"><b>真实孔径雷达 vs 合成孔径雷达：</b></p>
           <p class="val">真实孔径雷达靠加长天线</p>
@@ -2330,9 +2311,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">②</span>垂直投影与距离无关，比例尺统一</p>
           <p class="val">中心投影：<span class="fx"><span class="fr"><span>1</span><span>M</span></span>=<span class="fr"><span>f</span><span>H</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">M：比例尺分母（1/M 为像片比例尺）</span>
-            <span class="sy">f：焦距</span>
-            <span class="sy">H：航高</span>
+            <span class="sy">M<span class="sy-t">：比例尺分母（1/M 为像片比例尺）</span></span>
+            <span class="sy">f<span class="sy-t">：焦距</span></span>
+            <span class="sy">H<span class="sy-t">：航高</span></span>
           </div>
           <p class="pre gap"><b>投影面倾斜：</b></p>
           <p class="val"><span class="ln">①</span>中心投影比例尺与相对位置都变，产生倾斜误差</p>
@@ -2403,29 +2384,29 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">水平像片、平坦地区，比例尺由焦距与航高决定</p>
           <p class="val"><span class="fx"><span class="fr"><span>1</span><span>M</span></span>=<span class="fr"><span>f</span><span>H</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">M：比例尺分母（1/M 为像片比例尺）</span>
-            <span class="sy">f：焦距</span>
-            <span class="sy">H：航高</span>
+            <span class="sy">M<span class="sy-t">：比例尺分母（1/M 为像片比例尺）</span></span>
+            <span class="sy">f<span class="sy-t">：焦距</span></span>
+            <span class="sy">H<span class="sy-t">：航高</span></span>
           </div>
           <p class="pre gap"><b>不平坦地区：</b></p>
           <p class="val">高出基准面（+h）比例尺变大，低于基准面（−h）比例尺变小</p>
           <p class="val"><span class="fx"><span class="fr"><span>1</span><span>M</span></span>=<span class="fr"><span>f</span><span>(H<sub>0</sub>±h)</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">M：比例尺分母（1/M 为像片比例尺）</span>
-            <span class="sy">f：焦距</span>
-            <span class="sy">H<sub>0</sub>：基准面航高</span>
-            <span class="sy">h：相对基准面的高差</span>
-            <span class="sy">±：高于基准面取加号，低于基准面取减号</span>
+            <span class="sy">M<span class="sy-t">：比例尺分母（1/M 为像片比例尺）</span></span>
+            <span class="sy">f<span class="sy-t">：焦距</span></span>
+            <span class="sy">H<sub>0</sub><span class="sy-t">：基准面航高</span></span>
+            <span class="sy">h<span class="sy-t">：相对基准面的高差</span></span>
+            <span class="sy">±<span class="sy-t">：高于基准面取加号，低于基准面取减号</span></span>
           </div>
           <p class="pre gap"><b>倾斜像片：</b></p>
           <p class="val">取像片上两段无穷小线段求平均</p>
           <p class="val"><span class="fx"><span class="fr"><span>1</span><span>M</span></span>=½(<span class="fr"><span>d<sub>1</sub></span><span>D<sub>1</sub></span></span>+<span class="fr"><span>d<sub>2</sub></span><span>D<sub>2</sub></span></span>)</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">M：比例尺分母（1/M 为像片比例尺）</span>
-            <span class="sy">d<sub>1</sub>：第一段像片线段长度</span>
-            <span class="sy">D<sub>1</sub>：第一段对应的地面线段长度</span>
-            <span class="sy">d<sub>2</sub>：第二段像片线段长度</span>
-            <span class="sy">D<sub>2</sub>：第二段对应的地面线段长度</span>
+            <span class="sy">M<span class="sy-t">：比例尺分母（1/M 为像片比例尺）</span></span>
+            <span class="sy">d<sub>1</sub><span class="sy-t">：第一段像片线段长度</span></span>
+            <span class="sy">D<sub>1</sub><span class="sy-t">：第一段对应的地面线段长度</span></span>
+            <span class="sy">d<sub>2</sub><span class="sy-t">：第二段像片线段长度</span></span>
+            <span class="sy">D<sub>2</sub><span class="sy-t">：第二段对应的地面线段长度</span></span>
           </div>
           <p class="pre gap"><b>例：</b></p>
           <p class="val">f（焦距）=210 mm、H（航高）=4200 m</p>
@@ -2478,10 +2459,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">地形起伏引起的像点位移（投影差）</p>
           <p class="val"><span class="fx">δ=<span class="fr"><span>r·h</span><span>H</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">δ：地形起伏引起的像点位移（投影差）</span>
-            <span class="sy">r：像点距像主点的距离</span>
-            <span class="sy">h：地面点相对基准面的高差</span>
-            <span class="sy">H：航高</span>
+            <span class="sy">δ<span class="sy-t">：地形起伏引起的像点位移（投影差）</span></span>
+            <span class="sy">r<span class="sy-t">：像点距像主点的距离</span></span>
+            <span class="sy">h<span class="sy-t">：地面点相对基准面的高差</span></span>
+            <span class="sy">H<span class="sy-t">：航高</span></span>
           </div>
           <p class="pre gap"><b>分布规律：</b></p>
           <p class="val"><span class="ln">①</span>与 r、h 成正比，与 H 成反比</p>
@@ -2491,10 +2472,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">由投影差反求目标高度</p>
           <p class="val"><span class="fx">h=<span class="fr"><span>Hδ</span><span>r</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">h：地面点相对基准面的高差</span>
-            <span class="sy">H：航高</span>
-            <span class="sy">δ：地形起伏引起的像点位移（投影差）</span>
-            <span class="sy">r：像点距像主点的距离</span>
+            <span class="sy">h<span class="sy-t">：地面点相对基准面的高差</span></span>
+            <span class="sy">H<span class="sy-t">：航高</span></span>
+            <span class="sy">δ<span class="sy-t">：地形起伏引起的像点位移（投影差）</span></span>
+            <span class="sy">r<span class="sy-t">：像点距像主点的距离</span></span>
           </div>
         </div>
         </div>
@@ -2513,20 +2494,20 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">像对上同名地物点的横坐标差</p>
           <p class="val"><span class="fx">P=x<sub>1</sub>−x<sub>2</sub>，ΔP=P<sub>C</sub>−P<sub>A</sub></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">P：左右视差（像对上同名地物点的横坐标差）</span>
-            <span class="sy">x<sub>1</sub>：同名地物点在左像片上的横坐标</span>
-            <span class="sy">x<sub>2</sub>：同名地物点在右像片上的横坐标</span>
-            <span class="sy">ΔP：左右视差较</span>
-            <span class="sy">P<sub>C</sub>：C 点的左右视差</span>
-            <span class="sy">P<sub>A</sub>：A 点的左右视差</span>
+            <span class="sy">P<span class="sy-t">：左右视差（像对上同名地物点的横坐标差）</span></span>
+            <span class="sy">x<sub>1</sub><span class="sy-t">：同名地物点在左像片上的横坐标</span></span>
+            <span class="sy">x<sub>2</sub><span class="sy-t">：同名地物点在右像片上的横坐标</span></span>
+            <span class="sy">ΔP<span class="sy-t">：左右视差较</span></span>
+            <span class="sy">P<sub>C</sub><span class="sy-t">：C 点的左右视差</span></span>
+            <span class="sy">P<sub>A</sub><span class="sy-t">：A 点的左右视差</span></span>
           </div>
           <p class="pre gap"><b>高差：</b></p>
           <p class="val"><span class="fx">h=<span class="fr"><span>ΔP·H<sub>A</sub></span><span>b+ΔP</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">h：C 点相对 A 点的高差</span>
-            <span class="sy">ΔP：左右视差较</span>
-            <span class="sy">H<sub>A</sub>：基准点 A 的航高（或平均航高）</span>
-            <span class="sy">b：像片上的摄影基线长</span>
+            <span class="sy">h<span class="sy-t">：C 点相对 A 点的高差</span></span>
+            <span class="sy">ΔP<span class="sy-t">：左右视差较</span></span>
+            <span class="sy">H<sub>A</sub><span class="sy-t">：基准点 A 的航高（或平均航高）</span></span>
+            <span class="sy">b<span class="sy-t">：像片上的摄影基线长</span></span>
           </div>
           <p class="pre gap"><b>算例：</b></p>
           <p class="val">ΔP（左右视差较）=−6.4 mm，h（高差）≈−355.6 m</p>
@@ -2571,7 +2552,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-5-2">
         <div class="figbox">
-          <svg viewBox="0 0 720 380" role="img" aria-label="太阳同步轨道：轨道面与日地连线夹角固定，且轨道面进动与地球公转同步，因此每天同一地方时过境"><defs><marker id="f52sun" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="f52blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker><marker id="f52amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><clipPath id="f52clip"><circle cx="250" cy="200" r="70"/></clipPath></defs><!-- 左图：轨道面相对日地连线保持固定 --><text x="14" y="24" font-size="14.2" font-weight="650" style="fill:var(--green)">① 太阳同步轨道：轨道面与日地连线的夹角不变</text><circle cx="48" cy="200" r="25" style="fill:#e8b23a;fill-opacity:.95;stroke:var(--amber);stroke-width:1.3"/><text x="48" y="205" font-size="14" font-weight="700" text-anchor="middle" style="fill:#5b3a0d">太阳</text><path d="M75 176 L183 176 M75 188 L179 188 M75 200 L178 200 M75 212 L179 212 M75 224 L183 224" style="fill:none;stroke:var(--amber);stroke-width:1.2;opacity:.85" marker-end="url(#f52sun)"/><text x="102" y="162" font-size="13" font-weight="600" style="fill:var(--amber)">太阳光</text><!-- 倾斜近极地轨道 --><ellipse cx="250" cy="200" rx="44" ry="120" transform="rotate(-8 250 200)" style="fill:none;stroke:var(--green);stroke-width:1.8"/><!-- 地球 --><circle cx="250" cy="200" r="70" style="fill:var(--paper);stroke:none"/><g clip-path="url(#f52clip)"><rect x="180" y="130" width="70" height="140" style="fill:#f4cf73;fill-opacity:.55"/><rect x="250" y="130" width="70" height="140" style="fill:#29445b;fill-opacity:.42"/></g><circle cx="250" cy="200" r="70" style="fill:none;stroke:var(--blue);stroke-width:1.8"/><path d="M180 200 H320 M250 122 V278" style="fill:none;stroke:var(--blue);stroke-width:1;opacity:.48;stroke-dasharray:4 3"/><path d="M222 159 Q250 144 278 158" style="fill:none;stroke:var(--blue);stroke-width:1.5" marker-end="url(#f52blue)"/><text x="216" y="246" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink)">白昼</text><text x="284" y="246" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink)">黑夜</text><text x="314" y="204" font-size="12.5" font-weight="600" style="fill:var(--blue)">赤道</text><text x="314" y="162" font-size="13" font-weight="600" style="fill:var(--blue)">地球自转</text><text x="310" y="278" font-size="13.2" font-weight="600" style="fill:var(--green)">轨道倾角 i ≈ 98°</text><!-- 卫星 --><g transform="translate(233 80) rotate(-8)"><rect x="-7" y="-5" width="14" height="10" rx="1" style="fill:var(--violet)"/><rect x="-21" y="-3.5" width="11" height="7" style="fill:var(--violet)" fill-opacity=".8"/><rect x="10" y="-3.5" width="11" height="7" style="fill:var(--violet)" fill-opacity=".8"/></g><text x="252" y="74" font-size="13.5" font-weight="650" style="fill:var(--violet)">卫星</text><text x="294" y="74" font-size="14" font-weight="650" style="fill:var(--green)">每天同一地方时过境</text><!-- 右图：轨道面进动与地球公转同步 --><path d="M462 30 V354" style="stroke:var(--line-2);stroke-width:1.2;fill:none"/><text x="482" y="24" font-size="14.2" font-weight="650" style="fill:var(--green)">② 轨道面进动与地球公转同步</text><circle cx="594" cy="200" r="64" style="fill:none;stroke:var(--amber);stroke-width:1.2;stroke-dasharray:5 4;opacity:.8"/><path d="M643 159 A64 64 0 0 1 654 179" style="fill:none;stroke:var(--amber);stroke-width:1.5" marker-end="url(#f52amb)"/><circle cx="594" cy="200" r="18" style="fill:#e8b23a;fill-opacity:.95;stroke:var(--amber);stroke-width:1.2"/><path d="M594 176 V170 M594 224 V230 M570 200 H564 M618 200 H624 M577 183 L573 179 M611 217 L615 221 M611 183 L615 179 M577 217 L573 221" style="fill:none;stroke:#e8b23a;stroke-width:1.4;stroke-linecap:round"/><text x="594" y="204" font-size="12" font-weight="700" text-anchor="middle" style="fill:#5b3a0d">太阳</text><!-- 四个季节位置的地球与同步转动的轨道面 --><g transform="translate(594 136) rotate(-8)"><ellipse rx="17" ry="5.2" style="fill:none;stroke:var(--green);stroke-width:1.5"/><circle cx="15" cy="0" r="2.6" style="fill:var(--violet)"/></g><circle cx="594" cy="136" r="10.5" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.4"/><g transform="translate(658 200) rotate(82)"><ellipse rx="17" ry="5.2" style="fill:none;stroke:var(--green);stroke-width:1.5"/><circle cx="15" cy="0" r="2.6" style="fill:var(--violet)"/></g><circle cx="658" cy="200" r="10.5" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.4"/><g transform="translate(594 264) rotate(-8)"><ellipse rx="17" ry="5.2" style="fill:none;stroke:var(--green);stroke-width:1.5"/><circle cx="15" cy="0" r="2.6" style="fill:var(--violet)"/></g><circle cx="594" cy="264" r="10.5" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.4"/><g transform="translate(530 200) rotate(82)"><ellipse rx="17" ry="5.2" style="fill:none;stroke:var(--green);stroke-width:1.5"/><circle cx="15" cy="0" r="2.6" style="fill:var(--violet)"/></g><circle cx="530" cy="200" r="10.5" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.4"/><text x="594" y="327" font-size="13.2" font-weight="600" text-anchor="middle" style="fill:var(--amber)">地球公转 ≈ 0.9856°/天</text><text x="594" y="349" font-size="13.2" font-weight="600" text-anchor="middle" style="fill:var(--green)">轨道面进动 ≈ 0.9856°/天</text></svg>
+          <svg viewBox="0 0 720 380" role="img" aria-label="太阳同步轨道：轨道面与日地连线夹角固定，且轨道面进动与地球公转同步，因此每天同一地方时过境"><defs><marker id="f52sun" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.2" markerHeight="7.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="f52blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker><marker id="f52amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><clipPath id="f52clip"><circle cx="250" cy="200" r="70"/></clipPath></defs><!-- 左图：轨道面相对日地连线保持固定 --><text x="14" y="24" font-size="14.2" font-weight="650" style="fill:var(--ink)">① 太阳同步轨道：轨道面与日地连线的夹角不变</text><circle cx="48" cy="200" r="25" style="fill:#e8b23a;fill-opacity:.95;stroke:var(--amber);stroke-width:1.3"/><text x="48" y="205" font-size="14" font-weight="700" text-anchor="middle" style="fill:#5b3a0d">太阳</text><path d="M75 176 L173 176" style="fill:none;stroke:var(--amber);stroke-width:1.3;opacity:.95" marker-end="url(#f52sun)"/><path d="M75 188 L170 188" style="fill:none;stroke:var(--amber);stroke-width:1.3;opacity:.95" marker-end="url(#f52sun)"/><path d="M75 200 L169 200" style="fill:none;stroke:var(--amber);stroke-width:1.3;opacity:.95" marker-end="url(#f52sun)"/><path d="M75 212 L170 212" style="fill:none;stroke:var(--amber);stroke-width:1.3;opacity:.95" marker-end="url(#f52sun)"/><path d="M75 224 L173 224" style="fill:none;stroke:var(--amber);stroke-width:1.3;opacity:.95" marker-end="url(#f52sun)"/><text x="102" y="162" font-size="13" font-weight="600" style="fill:var(--amber)">太阳光</text><!-- 倾斜近极地轨道 --><ellipse cx="250" cy="200" rx="44" ry="120" transform="rotate(-8 250 200)" style="fill:none;stroke:var(--green);stroke-width:1.8"/><!-- 地球 --><circle cx="250" cy="200" r="70" style="fill:var(--paper);stroke:none"/><g clip-path="url(#f52clip)"><rect x="180" y="130" width="70" height="140" style="fill:#f4cf73;fill-opacity:.55"/><rect x="250" y="130" width="70" height="140" style="fill:#29445b;fill-opacity:.42"/></g><circle cx="250" cy="200" r="70" style="fill:none;stroke:var(--blue);stroke-width:1.8"/><path d="M180 200 H320 M250 122 V278" style="fill:none;stroke:var(--blue);stroke-width:1;opacity:.48;stroke-dasharray:4 3"/><path d="M222 159 Q250 144 278 158" style="fill:none;stroke:var(--blue);stroke-width:1.5" marker-end="url(#f52blue)"/><text x="216" y="246" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink)">白昼</text><text x="284" y="246" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--ink)">黑夜</text><text x="314" y="204" font-size="12.5" font-weight="600" style="fill:var(--blue)">赤道</text><text x="314" y="162" font-size="13" font-weight="600" style="fill:var(--blue)">地球自转</text><text x="310" y="278" font-size="13.2" font-weight="600" style="fill:var(--green)">轨道倾角 i ≈ 98°</text><!-- 卫星 --><g transform="translate(233 80) rotate(-8)"><rect x="-7" y="-5" width="14" height="10" rx="1" style="fill:var(--violet)"/><rect x="-21" y="-3.5" width="11" height="7" style="fill:var(--violet)" fill-opacity=".8"/><rect x="10" y="-3.5" width="11" height="7" style="fill:var(--violet)" fill-opacity=".8"/></g><text x="252" y="74" font-size="13.5" font-weight="650" style="fill:var(--violet)">卫星</text><text x="294" y="74" font-size="14" font-weight="650" style="fill:var(--violet)">每天同一地方时过境</text><!-- 右图：轨道面进动与地球公转同步 --><path d="M462 30 V354" style="stroke:var(--line-2);stroke-width:1.2;fill:none"/><text x="482" y="24" font-size="14.2" font-weight="650" style="fill:var(--ink)">② 轨道面进动与地球公转同步</text><circle cx="594" cy="200" r="64" style="fill:none;stroke:var(--amber);stroke-width:1.2;stroke-dasharray:5 4;opacity:.8"/><path d="M643 159 A64 64 0 0 1 654 179" style="fill:none;stroke:var(--amber);stroke-width:1.5" marker-end="url(#f52amb)"/><circle cx="594" cy="200" r="18" style="fill:#e8b23a;fill-opacity:.95;stroke:var(--amber);stroke-width:1.2"/><path d="M594 176 V170 M594 224 V230 M570 200 H564 M618 200 H624 M577 183 L573 179 M611 217 L615 221 M611 183 L615 179 M577 217 L573 221" style="fill:none;stroke:#e8b23a;stroke-width:1.4;stroke-linecap:round"/><text x="594" y="204" font-size="12" font-weight="700" text-anchor="middle" style="fill:#5b3a0d">太阳</text><!-- 四个季节位置的地球与同步转动的轨道面 --><g transform="translate(594 136) rotate(-8)"><ellipse rx="17" ry="5.2" style="fill:none;stroke:var(--green);stroke-width:1.5"/><circle cx="15" cy="0" r="2.6" style="fill:var(--violet)"/></g><circle cx="594" cy="136" r="10.5" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.4"/><g transform="translate(658 200) rotate(82)"><ellipse rx="17" ry="5.2" style="fill:none;stroke:var(--green);stroke-width:1.5"/><circle cx="15" cy="0" r="2.6" style="fill:var(--violet)"/></g><circle cx="658" cy="200" r="10.5" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.4"/><g transform="translate(594 264) rotate(-8)"><ellipse rx="17" ry="5.2" style="fill:none;stroke:var(--green);stroke-width:1.5"/><circle cx="15" cy="0" r="2.6" style="fill:var(--violet)"/></g><circle cx="594" cy="264" r="10.5" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.4"/><g transform="translate(530 200) rotate(82)"><ellipse rx="17" ry="5.2" style="fill:none;stroke:var(--green);stroke-width:1.5"/><circle cx="15" cy="0" r="2.6" style="fill:var(--violet)"/></g><circle cx="530" cy="200" r="10.5" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.4"/><text x="594" y="327" font-size="13.2" font-weight="600" text-anchor="middle" style="fill:var(--amber)">地球公转 ≈ 0.9856°/天</text><text x="594" y="349" font-size="13.2" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">轨道面进动 ≈ 0.9856°/天</text></svg>
         </div>
         <figcaption><span class="cap-t">太阳同步轨道</span><span class="cap-d">轨道面与日地连线的夹角保持不变；轨道面每天东进约 0.9856°，与地球绕日公转同步，因此每次过境的地方时和光照一致，多时相图像才好对比</span></figcaption>
       </figure>
@@ -2802,9 +2783,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">镜头边缘亮度随视场角衰减</p>
           <p class="val"><span class="fx">g′=<span class="fr"><span>g</span><span>cosθ</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">g′：校正后的图像灰度值</span>
-            <span class="sy">g：原始图像灰度值</span>
-            <span class="sy">θ：像点成像时光线与主光轴的夹角</span>
+            <span class="sy">g′<span class="sy-t">：校正后的图像灰度值</span></span>
+            <span class="sy">g<span class="sy-t">：原始图像灰度值</span></span>
+            <span class="sy">θ<span class="sy-t">：像点成像时光线与主光轴的夹角</span></span>
           </div>
         </div>
       </div>
@@ -2818,7 +2799,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-7-5">
         <div class="figbox">
-          <svg viewBox="0 0 720 280" role="img" aria-label="传感器接收的目标反射辐射与程辐射示意图"><defs><marker id="fm75a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="fm75b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--green)"/></marker><marker id="fm75c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker></defs><rect x="36" y="76" width="648" height="126" style="fill:var(--paper-2);fill-opacity:.65;stroke:var(--cloud);stroke-dasharray:5 5"/><text x="54" y="98" font-size="13.5" style="fill:var(--ink-3)">大气层</text><g style="fill:var(--blue);fill-opacity:.55"><circle cx="140" cy="100" r="2.8"/><circle cx="260" cy="166" r="2.8"/><circle cx="330" cy="104" r="2.8"/><circle cx="470" cy="170" r="2.8"/><circle cx="540" cy="140" r="2.8"/><circle cx="650" cy="160" r="2.8"/><circle cx="220" cy="118" r="2.8"/><circle cx="620" cy="118" r="2.8"/></g><rect x="36" y="212" width="648" height="34" style="fill:var(--green-soft);stroke:var(--green)"/><text x="360" y="234" font-size="14" text-anchor="middle" style="fill:var(--green)">目标地物</text><circle cx="78" cy="32" r="16" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><text x="78" y="37" font-size="13.5" text-anchor="middle" style="fill:var(--amber)">太阳</text><path d="M88 46 L289.58 212" style="stroke:var(--amber);stroke-width:1.7;fill:none" marker-end="url(#fm75a)"/><rect x="578" y="16" width="108" height="38" style="fill:var(--violet-soft);stroke:var(--violet)"/><text x="632" y="40.5" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--violet)">传感器</text><path d="M289.58 212 L616.56 54" style="stroke:var(--green);stroke-width:1.8;fill:none" marker-end="url(#fm75b)"/><text x="402" y="180" font-size="13.5" style="fill:var(--green)">目标反射辐射</text><path d="M88 48 L175.87 135.87" style="stroke:var(--amber);stroke-width:1.4;stroke-dasharray:5 5;fill:none" marker-end="url(#fm75a)"/><circle cx="180" cy="140" r="5" style="fill:var(--blue)"/><path d="M184.92 139.09 L643.07 54" style="stroke:var(--blue);stroke-width:1.8;fill:none" marker-end="url(#fm75c)"/><text x="360" y="92" font-size="13.5" text-anchor="middle" style="fill:var(--blue)">程辐射 Lp</text></svg>
+          <svg viewBox="0 0 720 280" role="img" aria-label="传感器接收的目标反射辐射与程辐射示意图"><defs><marker id="fm75a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="fm75b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--green)"/></marker><marker id="fm75c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker></defs><rect x="36" y="76" width="648" height="126" style="fill:var(--paper-2);fill-opacity:.65;stroke:var(--cloud);stroke-dasharray:5 5"/><text x="54" y="98" font-size="13.5" style="fill:var(--ink-3)">大气层</text><g style="fill:var(--blue);fill-opacity:.55"><circle cx="140" cy="100" r="2.8"/><circle cx="260" cy="166" r="2.8"/><circle cx="330" cy="104" r="2.8"/><circle cx="470" cy="170" r="2.8"/><circle cx="540" cy="140" r="2.8"/><circle cx="650" cy="160" r="2.8"/><circle cx="220" cy="118" r="2.8"/><circle cx="620" cy="118" r="2.8"/></g><rect x="36" y="212" width="648" height="34" style="fill:var(--green-soft);stroke:var(--green)"/><text x="360" y="234" font-size="14" text-anchor="middle" style="fill:var(--green)">目标地物</text><circle cx="78" cy="32" r="16" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><text x="78" y="37" font-size="13.5" text-anchor="middle" style="fill:var(--amber)">太阳</text><path d="M88 46 L289.58 212" style="stroke:var(--amber);stroke-width:1.7;fill:none" marker-end="url(#fm75a)"/><rect x="578" y="16" width="108" height="38" style="fill:var(--violet-soft);stroke:var(--violet)"/><text x="632" y="40.5" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--violet)">传感器</text><path d="M289.58 212 L632 54" style="stroke:var(--green);stroke-width:1.8;fill:none" marker-end="url(#fm75b)"/><text x="402" y="180" font-size="13.5" style="fill:var(--green)">目标反射辐射</text><path d="M88 48 L175.87 135.87" style="stroke:var(--amber);stroke-width:1.4;stroke-dasharray:5 5;fill:none" marker-end="url(#fm75a)"/><circle cx="180" cy="140" r="5" style="fill:var(--blue)"/><path d="M184.92 139.09 L632 54" style="stroke:var(--blue);stroke-width:1.8;fill:none" marker-end="url(#fm75c)"/><text x="360" y="92" font-size="13.5" text-anchor="middle" style="fill:var(--blue)">程辐射 Lp</text></svg>
         </div>
         <figcaption><span class="cap-t">传感器接收的辐射与程辐射</span><span class="cap-d">传感器收到的是目标反射辐射与大气散射直接进入传感器的程辐射 Lp 之和；大气校正要去掉的是程辐射 Lp</span></figcaption>
       </figure>
@@ -2987,10 +2968,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">均值模板 1/9，锐化模板中心 5、四周 −1</p>
           <p class="val"><span class="fx">R=Σw·z</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">R：卷积输出值（模板响应）</span>
-            <span class="sy">Σ：窗口内求和</span>
-            <span class="sy">w：模板权重</span>
-            <span class="sy">z：窗口内像元的灰度值</span>
+            <span class="sy">R<span class="sy-t">：卷积输出值（模板响应）</span></span>
+            <span class="sy">Σ<span class="sy-t">：窗口内求和</span></span>
+            <span class="sy">w<span class="sy-t">：模板权重</span></span>
+            <span class="sy">z<span class="sy-t">：窗口内像元的灰度值</span></span>
           </div>
         </div>
         </div>
@@ -3027,15 +3008,15 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">比值植被指数，近红外与红波段之比</p>
           <p class="val">计算式：<span class="fx">TM4/TM3</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">TM4：近红外波段的反射率（或亮度值）</span>
-            <span class="sy">TM3：红光波段的反射率（或亮度值）</span>
+            <span class="sy">TM4<span class="sy-t">：近红外波段的反射率（或亮度值）</span></span>
+            <span class="sy">TM3<span class="sy-t">：红光波段的反射率（或亮度值）</span></span>
           </div>
           <p class="pre gap"><b>NDVI：</b></p>
           <p class="val">归一化植被指数，可部分消除光照与地形影响</p>
           <p class="val"><span class="fx"><span class="fr"><span>TM4−TM3</span><span>TM4+TM3</span></span></span></p>
                     <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy">TM4：近红外波段的反射率（或亮度值）</span>
-            <span class="sy">TM3：红光波段的反射率（或亮度值）</span>
+            <span class="sy">TM4<span class="sy-t">：近红外波段的反射率（或亮度值）</span></span>
+            <span class="sy">TM3<span class="sy-t">：红光波段的反射率（或亮度值）</span></span>
           </div>
         </div>
       </div>
@@ -5731,7 +5712,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
     }catch(err){
       if(RS.toast) RS.toast('清理本地笔记失败：' + (err && err.message ? err.message : '本地存储不可用'), 'err');
     }
-    var SEL = '.intro h1, .chapter .num, .chapter h2, .sec h3 .sn, .sec h3 .st, .q .qt, .a p, .qa-fig .cap-t, .qa-fig .cap-d';
+    var SEL = '.intro h1, .chapter .num, .chapter h2, .sec h3 .sn, .sec h3 .st, .q .qt, .a p, .qa-fig .cap-t, .qa-fig .cap-d, .a .syms .sy';
     var blocks = [].slice.call(wrap.querySelectorAll(SEL));
     if(!blocks.length) return;
     var noteToggle = document.getElementById('noteToggle');
@@ -5739,13 +5720,21 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
     var noteList = document.getElementById('noteList');
     var noteCount = document.getElementById('noteCount');
     var noteSearch = document.getElementById('noteSearch');
-    var info = [], rootCount = {};
+    var info = [], rootCount = {}, symCount = {};
     blocks.forEach(function(el){
       var rootEl = el.closest('.qa, .qa-fig, .sec, .chapter, .intro');
       var rid = rootEl ? (rootEl.id || (rootEl.className || '').split(/\s+/)[0] || 'root') : 'wrap';
+      var bid = el.getAttribute('data-bid');
+      if(el.matches('.a .syms .sy')){
+        var sn = symCount[rid] || 0;
+        symCount[rid] = sn + 1;
+        var skey = rid + '|sym|' + sn;
+        if(!bid){ bid = skey; el.setAttribute('data-bid', bid); }
+        info.push({el: el, key: bid, oldKey: skey, pristine: el.cloneNode(true), recs: []});
+        return;
+      }
       var n = rootCount[rid] || 0;
       rootCount[rid] = n + 1;
-      var bid = el.getAttribute('data-bid');
       if(!bid){ bid = rid + '|' + n; el.setAttribute('data-bid', bid); }
       info.push({el: el, key: bid, oldKey: rid + '|' + n, pristine: el.cloneNode(true), recs: []});
     });
