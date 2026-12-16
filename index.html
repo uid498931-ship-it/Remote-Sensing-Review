@@ -569,6 +569,7 @@ html[data-theme="dark"] .an-wl.an-uc-maroon{background-image:url("data:image/svg
 .an-del{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:currentColor;opacity:.56}
 .an-b{font-weight:750}
 .an-it{font-style:italic}
+.an-fg-red,.an-fg-orange,.an-fg-yellow,.an-fg-cyan,.an-fg-blue,.an-fg-purple,.an-fg-pink,.an-fg-brown,.an-fg-navy,.an-fg-maroon{display:contents}
 .an-fg-red{color:#b3261e}
 .an-fg-orange{color:#a34d08}
 .an-fg-yellow{color:#866200}
@@ -620,7 +621,9 @@ html[data-theme="dark"] ::selection{background:rgba(200,206,210,.26);color:inher
 #anBar .an-grp.an-wave,#anBar .an-grp.an-hl{width:320px;justify-content:space-between}
 #anBar .an-lb{width:26px;height:26px;min-height:26px;padding:0;border-radius:0;display:grid;place-items:center;background:var(--paper);color:var(--uc)}
 #anBar .an-lb svg{display:block;width:20px;height:8px;overflow:visible}
-#anBar button.an-lb:hover{border-color:var(--uc);color:var(--uc)}
+#anBar button.an-lb:not(.on):hover,
+#anBar button.an-fgb:not(.on):hover{border-color:var(--sw);color:var(--uc);box-shadow:0 0 0 1px var(--sw)}
+#anBar button.an-sw:not(.on):hover{border-color:var(--sw);box-shadow:0 0 0 1px var(--sw)}
 #anBar button.an-lb.on{background:var(--paper);border-color:var(--uc);color:var(--uc);font-weight:400;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--uc)}
 #anBar .an-sw-red{--sw:#ff9f98}
 #anBar .an-sw-orange{--sw:#ffbe82}
@@ -914,6 +917,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <span class="key-row"><kbd>T</kbd><span>测试</span></span>
       <span class="key-row"><kbd>F</kbd><span>聚焦</span></span>
       <span class="key-row"><kbd>Ctrl+Z</kbd><span>撤销笔记</span></span>
+      <span class="key-row"><kbd>Ctrl+X</kbd><span>重做笔记</span></span>
     </div>
     <div class="key-hd">聚焦模式</div>
     <div class="key-grid">
@@ -1104,7 +1108,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">① 辐射源→② 电磁波经大气到地物→③ 地物反射/发射→④ 传感器获取→⑤ 传输、接收与处理→⑥ 分析判读→⑦ 应用</p>
           <p class="pre gap"><b>地面站：</b></p>
           <p class="val">承担 ⑤ 环节，捕获跟踪卫星、接收图像与遥测</p>
-          <p class="val">覆盖区外用数据记录器（MDR）或跟踪与数据中继卫星（TDRS），再做辐射、几何校正</p>
+          <p class="val">覆盖区外使用数据记录器（MDR）或跟踪与数据中继卫星（TDRS）记录，之后再作辐射校正与几何校正</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-1-1">
@@ -1376,8 +1380,8 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <div class="qa" id="ch2-s2-q6">
         <h4 class="q"><span class="qt">黑体的概念</span></h4>
         <div class="a">
-          <p class="val">全部吸收外来辐射、无反射、透射，同温发射最强</p>
-          <p class="val">带小孔空腔实现，烟煤最接近，恒星近似</p>
+          <p class="val">黑体全部吸收外来辐射，无反射和透射，同温下发射最强</p>
+          <p class="val">黑体可用带小孔的空腔实现，烟煤最接近黑体，恒星可近似看作黑体</p>
         </div>
       </div>
       <div class="qa pair" id="ch2-s2-q7">
@@ -1419,7 +1423,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-2-2">
         <div class="figbox">
-          <svg viewBox="0 0 720 300" role="img" aria-label="黑体辐射曲线与维恩位移"><defs><marker id="f22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><path d="M80 40 V230 H690" style="stroke:var(--line-2);stroke-width:1.2;fill:none"/><path d="M80.0 230 V235" style="stroke:var(--line-2);stroke-width:1"/><text x="80.0" y="250.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">0</text><path d="M232.5 230 V235" style="stroke:var(--line-2);stroke-width:1"/><text x="232.5" y="250.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">5</text><path d="M385.0 230 V235" style="stroke:var(--line-2);stroke-width:1"/><text x="385.0" y="250.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">10</text><path d="M537.5 230 V235" style="stroke:var(--line-2);stroke-width:1"/><text x="537.5" y="250.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">15</text><path d="M690.0 230 V235" style="stroke:var(--line-2);stroke-width:1"/><text x="690.0" y="250.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">20</text><text x="690.0" y="270.0" font-size="15" text-anchor="end" font-weight="400" style="fill:var(--ink-2)">波长 λ / μm</text><text x="80" y="26" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">相对辐射强度（归一）</text><path d="M80.6 230.0 L80.6 230.0 L80.6 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.9 230.0 L80.9 230.0 L80.9 230.0 L80.9 230.0 L81.0 230.0 L81.0 230.0 L81.0 230.0 L81.0 230.0 L81.1 230.0 L81.1 230.0 L81.1 230.0 L81.2 230.0 L81.2 230.0 L81.2 230.0 L81.2 230.0 L81.3 230.0 L81.3 230.0 L81.4 230.0 L81.4 230.0 L81.4 230.0 L81.5 230.0 L81.5 230.0 L81.5 230.0 L81.6 230.0 L81.6 230.0 L81.7 230.0 L81.7 230.0 L81.8 230.0 L81.8 230.0 L81.9 230.0 L81.9 230.0 L82.0 230.0 L82.0 230.0 L82.1 230.0 L82.1 230.0 L82.2 230.0 L82.2 230.0 L82.3 230.0 L82.4 230.0 L82.4 230.0 L82.5 230.0 L82.6 230.0 L82.6 230.0 L82.7 230.0 L82.8 230.0 L82.8 230.0 L82.9 230.0 L83.0 230.0 L83.1 230.0 L83.2 230.0 L83.3 230.0 L83.3 230.0 L83.4 230.0 L83.5 230.0 L83.6 230.0 L83.7 229.9 L83.8 229.9 L83.9 229.9 L84.0 229.8 L84.1 229.7 L84.2 229.6 L84.4 229.4 L84.5 229.3 L84.6 229.0 L84.7 228.7 L84.8 228.2 L85.0 227.7 L85.1 227.0 L85.2 226.2 L85.4 225.3 L85.5 224.1 L85.7 222.7 L85.8 221.0 L86.0 219.0 L86.2 216.8 L86.3 214.2 L86.5 211.2 L86.7 207.9 L86.8 204.2 L87.0 200.1 L87.2 195.6 L87.4 190.7 L87.6 185.5 L87.8 179.8 L88.0 173.8 L88.2 167.6 L88.5 161.0 L88.7 154.2 L88.9 147.2 L89.2 140.2 L89.4 133.0 L89.7 125.9 L89.9 118.8 L90.2 111.9 L90.5 105.1 L90.8 98.7 L91.0 92.5 L91.3 86.7 L91.6 81.4 L92.0 76.5 L92.3 72.2 L92.6 68.4 L92.9 65.1 L93.3 62.5 L93.7 60.5 L94.0 59.0 L94.4 58.2 L94.8 58.0 L95.2 58.4 L95.6 59.3 L96.0 60.8 L96.4 62.7 L96.9 65.2 L97.3 68.1 L97.8 71.4 L98.3 75.0 L98.8 79.0 L99.3 83.2 L99.8 87.7 L100.3 92.4 L100.9 97.2 L101.5 102.1 L102.0 107.2 L102.6 112.3 L103.2 117.4 L103.9 122.5 L104.5 127.6 L105.2 132.6 L105.8 137.5 L106.5 142.4 L107.2 147.1 L108.0 151.7 L108.7 156.2 L109.5 160.5 L110.3 164.6 L111.1 168.6 L112.0 172.5 L112.8 176.1 L113.7 179.6 L114.6 182.9 L115.5 186.1 L116.5 189.1 L117.5 191.9 L118.5 194.6 L119.5 197.1 L120.6 199.5 L121.7 201.7 L122.8 203.8 L124.0 205.8 L125.1 207.6 L126.4 209.3 L127.6 210.9 L128.9 212.4 L130.2 213.8 L131.6 215.1 L132.9 216.3 L134.4 217.4 L135.8 218.4 L137.3 219.4 L138.9 220.2 L140.5 221.1 L142.1 221.8 L143.8 222.5 L145.5 223.1 L147.2 223.7 L149.1 224.3 L150.9 224.7 L152.8 225.2 L154.8 225.6 L156.8 226.0 L158.9 226.4 L161.0 226.7 L163.2 227.0 L165.4 227.2 L167.7 227.5 L170.1 227.7 L172.5 227.9 L175.0 228.1 L177.5 228.3 L180.2 228.4 L182.9 228.6 L185.6 228.7 L188.5 228.8 L191.4 228.9 L194.4 229.0 L197.5 229.1 L200.6 229.2 L203.9 229.3 L207.2 229.3 L210.6 229.4 L214.2 229.5 L217.8 229.5 L221.5 229.6 L225.3 229.6 L229.2 229.6 L233.2 229.7 L237.4 229.7 L241.6 229.7 L245.9 229.8 L250.4 229.8 L255.0 229.8 L259.7 229.8 L264.5 229.8 L269.5 229.9 L274.6 229.9 L279.9 229.9 L285.2 229.9 L290.8 229.9 L296.4 229.9 L302.3 229.9 L308.2 229.9 L314.4 229.9 L320.7 229.9 L327.2 229.9 L333.8 230.0 L340.7 230.0 L347.7 230.0 L354.9 230.0 L362.3 230.0 L369.9 230.0 L377.7 230.0 L385.7 230.0 L394.0 230.0 L402.4 230.0 L411.1 230.0 L420.0 230.0 L429.2 230.0 L438.6 230.0 L448.2 230.0 L458.1 230.0 L468.3 230.0 L478.8 230.0 L489.5 230.0 L500.5 230.0 L511.8 230.0 L523.5 230.0 L535.4 230.0 L547.7 230.0 L560.3 230.0 L573.2 230.0 L586.5 230.0 L600.1 230.0 L614.1 230.0 L628.5 230.0 L643.3 230.0 L658.4 230.0 L674.0 230.0 L690.0 230.0" style="stroke:var(--ink-2);stroke-width:2.1;fill:none" stroke-linejoin="round"/><path d="M80.6 230.0 L80.6 230.0 L80.6 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.9 230.0 L80.9 230.0 L80.9 230.0 L80.9 230.0 L81.0 230.0 L81.0 230.0 L81.0 230.0 L81.0 230.0 L81.1 230.0 L81.1 230.0 L81.1 230.0 L81.2 230.0 L81.2 230.0 L81.2 230.0 L81.2 230.0 L81.3 230.0 L81.3 230.0 L81.4 230.0 L81.4 230.0 L81.4 230.0 L81.5 230.0 L81.5 230.0 L81.5 230.0 L81.6 230.0 L81.6 230.0 L81.7 230.0 L81.7 230.0 L81.8 230.0 L81.8 230.0 L81.9 230.0 L81.9 230.0 L82.0 230.0 L82.0 230.0 L82.1 230.0 L82.1 230.0 L82.2 230.0 L82.2 230.0 L82.3 230.0 L82.4 230.0 L82.4 230.0 L82.5 230.0 L82.6 230.0 L82.6 230.0 L82.7 230.0 L82.8 230.0 L82.8 230.0 L82.9 230.0 L83.0 230.0 L83.1 230.0 L83.2 230.0 L83.3 230.0 L83.3 230.0 L83.4 230.0 L83.5 230.0 L83.6 230.0 L83.7 230.0 L83.8 230.0 L83.9 230.0 L84.0 230.0 L84.1 230.0 L84.2 230.0 L84.4 230.0 L84.5 230.0 L84.6 230.0 L84.7 230.0 L84.8 230.0 L85.0 230.0 L85.1 230.0 L85.2 230.0 L85.4 230.0 L85.5 230.0 L85.7 230.0 L85.8 230.0 L86.0 230.0 L86.2 230.0 L86.3 230.0 L86.5 230.0 L86.7 230.0 L86.8 230.0 L87.0 230.0 L87.2 230.0 L87.4 230.0 L87.6 230.0 L87.8 230.0 L88.0 230.0 L88.2 230.0 L88.5 230.0 L88.7 230.0 L88.9 230.0 L89.2 230.0 L89.4 230.0 L89.7 230.0 L89.9 230.0 L90.2 230.0 L90.5 230.0 L90.8 230.0 L91.0 230.0 L91.3 230.0 L91.6 230.0 L92.0 230.0 L92.3 230.0 L92.6 230.0 L92.9 230.0 L93.3 230.0 L93.7 230.0 L94.0 230.0 L94.4 230.0 L94.8 230.0 L95.2 230.0 L95.6 230.0 L96.0 230.0 L96.4 230.0 L96.9 230.0 L97.3 230.0 L97.8 230.0 L98.3 230.0 L98.8 230.0 L99.3 230.0 L99.8 230.0 L100.3 230.0 L100.9 230.0 L101.5 230.0 L102.0 230.0 L102.6 229.9 L103.2 229.9 L103.9 229.9 L104.5 229.8 L105.2 229.7 L105.8 229.6 L106.5 229.5 L107.2 229.3 L108.0 229.1 L108.7 228.8 L109.5 228.4 L110.3 228.0 L111.1 227.4 L112.0 226.7 L112.8 225.9 L113.7 224.9 L114.6 223.7 L115.5 222.3 L116.5 220.6 L117.5 218.8 L118.5 216.6 L119.5 214.2 L120.6 211.5 L121.7 208.5 L122.8 205.2 L124.0 201.6 L125.1 197.6 L126.4 193.4 L127.6 188.9 L128.9 184.2 L130.2 179.3 L131.6 174.1 L132.9 168.8 L134.4 163.4 L135.8 158.0 L137.3 152.5 L138.9 147.0 L140.5 141.7 L142.1 136.4 L143.8 131.3 L145.5 126.5 L147.2 121.9 L149.1 117.7 L150.9 113.8 L152.8 110.3 L154.8 107.2 L156.8 104.5 L158.9 102.3 L161.0 100.5 L163.2 99.2 L165.4 98.4 L167.7 98.0 L170.1 98.1 L172.5 98.6 L175.0 99.6 L177.5 100.9 L180.2 102.6 L182.9 104.7 L185.6 107.1 L188.5 109.8 L191.4 112.7 L194.4 115.9 L197.5 119.2 L200.6 122.8 L203.9 126.4 L207.2 130.2 L210.6 134.0 L214.2 137.9 L217.8 141.8 L221.5 145.8 L225.3 149.7 L229.2 153.5 L233.2 157.4 L237.4 161.1 L241.6 164.8 L245.9 168.4 L250.4 171.8 L255.0 175.2 L259.7 178.4 L264.5 181.6 L269.5 184.6 L274.6 187.4 L279.9 190.2 L285.2 192.8 L290.8 195.3 L296.4 197.6 L302.3 199.8 L308.2 202.0 L314.4 203.9 L320.7 205.8 L327.2 207.6 L333.8 209.2 L340.7 210.8 L347.7 212.2 L354.9 213.6 L362.3 214.8 L369.9 216.0 L377.7 217.1 L385.7 218.1 L394.0 219.1 L402.4 220.0 L411.1 220.8 L420.0 221.5 L429.2 222.2 L438.6 222.9 L448.2 223.5 L458.1 224.0 L468.3 224.5 L478.8 225.0 L489.5 225.4 L500.5 225.8 L511.8 226.2 L523.5 226.5 L535.4 226.8 L547.7 227.1 L560.3 227.3 L573.2 227.6 L586.5 227.8 L600.1 228.0 L614.1 228.2 L628.5 228.3 L643.3 228.5 L658.4 228.6 L674.0 228.7 L690.0 228.9" style="stroke:var(--blue);stroke-width:2.1;fill:none" stroke-linejoin="round"/><path d="M80.6 230.0 L80.6 230.0 L80.6 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.9 230.0 L80.9 230.0 L80.9 230.0 L80.9 230.0 L81.0 230.0 L81.0 230.0 L81.0 230.0 L81.0 230.0 L81.1 230.0 L81.1 230.0 L81.1 230.0 L81.2 230.0 L81.2 230.0 L81.2 230.0 L81.2 230.0 L81.3 230.0 L81.3 230.0 L81.4 230.0 L81.4 230.0 L81.4 230.0 L81.5 230.0 L81.5 230.0 L81.5 230.0 L81.6 230.0 L81.6 230.0 L81.7 230.0 L81.7 230.0 L81.8 230.0 L81.8 230.0 L81.9 230.0 L81.9 230.0 L82.0 230.0 L82.0 230.0 L82.1 230.0 L82.1 230.0 L82.2 230.0 L82.2 230.0 L82.3 230.0 L82.4 230.0 L82.4 230.0 L82.5 230.0 L82.6 230.0 L82.6 230.0 L82.7 230.0 L82.8 230.0 L82.8 230.0 L82.9 230.0 L83.0 230.0 L83.1 230.0 L83.2 230.0 L83.3 230.0 L83.3 230.0 L83.4 230.0 L83.5 230.0 L83.6 230.0 L83.7 230.0 L83.8 230.0 L83.9 230.0 L84.0 230.0 L84.1 230.0 L84.2 230.0 L84.4 230.0 L84.5 230.0 L84.6 230.0 L84.7 230.0 L84.8 230.0 L85.0 230.0 L85.1 230.0 L85.2 230.0 L85.4 230.0 L85.5 230.0 L85.7 230.0 L85.8 230.0 L86.0 230.0 L86.2 230.0 L86.3 230.0 L86.5 230.0 L86.7 230.0 L86.8 230.0 L87.0 230.0 L87.2 230.0 L87.4 230.0 L87.6 230.0 L87.8 230.0 L88.0 230.0 L88.2 230.0 L88.5 230.0 L88.7 230.0 L88.9 230.0 L89.2 230.0 L89.4 230.0 L89.7 230.0 L89.9 230.0 L90.2 230.0 L90.5 230.0 L90.8 230.0 L91.0 230.0 L91.3 230.0 L91.6 230.0 L92.0 230.0 L92.3 230.0 L92.6 230.0 L92.9 230.0 L93.3 230.0 L93.7 230.0 L94.0 230.0 L94.4 230.0 L94.8 230.0 L95.2 230.0 L95.6 230.0 L96.0 230.0 L96.4 230.0 L96.9 230.0 L97.3 230.0 L97.8 230.0 L98.3 230.0 L98.8 230.0 L99.3 230.0 L99.8 230.0 L100.3 230.0 L100.9 230.0 L101.5 230.0 L102.0 230.0 L102.6 230.0 L103.2 230.0 L103.9 230.0 L104.5 230.0 L105.2 230.0 L105.8 230.0 L106.5 230.0 L107.2 230.0 L108.0 230.0 L108.7 230.0 L109.5 230.0 L110.3 230.0 L111.1 230.0 L112.0 230.0 L112.8 230.0 L113.7 230.0 L114.6 230.0 L115.5 230.0 L116.5 230.0 L117.5 230.0 L118.5 230.0 L119.5 230.0 L120.6 230.0 L121.7 230.0 L122.8 230.0 L124.0 230.0 L125.1 230.0 L126.4 230.0 L127.6 230.0 L128.9 230.0 L130.2 230.0 L131.6 230.0 L132.9 230.0 L134.4 230.0 L135.8 230.0 L137.3 230.0 L138.9 230.0 L140.5 230.0 L142.1 230.0 L143.8 230.0 L145.5 230.0 L147.2 230.0 L149.1 230.0 L150.9 230.0 L152.8 230.0 L154.8 230.0 L156.8 229.9 L158.9 229.9 L161.0 229.9 L163.2 229.8 L165.4 229.8 L167.7 229.7 L170.1 229.5 L172.5 229.4 L175.0 229.2 L177.5 229.0 L180.2 228.6 L182.9 228.3 L185.6 227.8 L188.5 227.2 L191.4 226.5 L194.4 225.7 L197.5 224.7 L200.6 223.6 L203.9 222.3 L207.2 220.8 L210.6 219.1 L214.2 217.2 L217.8 215.1 L221.5 212.7 L225.3 210.2 L229.2 207.4 L233.2 204.4 L237.4 201.2 L241.6 197.8 L245.9 194.3 L250.4 190.6 L255.0 186.7 L259.7 182.8 L264.5 178.9 L269.5 174.9 L274.6 170.9 L279.9 167.0 L285.2 163.1 L290.8 159.4 L296.4 155.8 L302.3 152.4 L308.2 149.3 L314.4 146.3 L320.7 143.7 L327.2 141.3 L333.8 139.3 L340.7 137.6 L347.7 136.2 L354.9 135.1 L362.3 134.4 L369.9 134.0 L377.7 134.0 L385.7 134.3 L394.0 134.9 L402.4 135.8 L411.1 136.9 L420.0 138.4 L429.2 140.0 L438.6 141.9 L448.2 144.0 L458.1 146.2 L468.3 148.6 L478.8 151.2 L489.5 153.8 L500.5 156.5 L511.8 159.3 L523.5 162.1 L535.4 165.0 L547.7 167.8 L560.3 170.7 L573.2 173.5 L586.5 176.3 L600.1 179.0 L614.1 181.7 L628.5 184.3 L643.3 186.9 L658.4 189.4 L674.0 191.8 L690.0 194.1" style="stroke:var(--amber);stroke-width:2.1;fill:none" stroke-linejoin="round"/><path d="M94.7 230 V64.0" style="stroke:var(--ink-2);stroke-width:1.1;stroke-dasharray:4 4;opacity:.75;fill:none"/><path d="M168.4 230 V104.0" style="stroke:var(--blue);stroke-width:1.1;stroke-dasharray:4 4;opacity:.75;fill:none"/><path d="M374.6 230 V140.0" style="stroke:var(--amber);stroke-width:1.1;stroke-dasharray:4 4;opacity:.75;fill:none"/><text x="98.0" y="52.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">0.48</text><text x="174.0" y="92.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">2.9</text><text x="380.0" y="130.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">9.66</text><path d="M480 62 H502" style="stroke:var(--ink-2);stroke-width:2.1"/><text x="508.0" y="66.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">6000 K 太阳辐射曲线</text><path d="M480 82 H502" style="stroke:var(--blue);stroke-width:2.1"/><text x="508.0" y="86.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">1000 K 高温物体辐射曲线</text><path d="M480 102 H502" style="stroke:var(--amber);stroke-width:2.1"/><text x="508.0" y="106.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">300 K 地表辐射曲线</text><text x="690.0" y="290.0" font-size="15" text-anchor="end" font-weight="400" style="fill:var(--ink-2)">三条曲线各自归一；实际总辐射按 T⁴ 增长（6000 K 约为 300 K 的 1.6×10⁵ 倍）</text></svg>
+          <svg viewBox="0 0 720 300" role="img" aria-label="黑体辐射曲线与维恩位移"><defs><marker id="f22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><path d="M80 40 V230 H690" style="stroke:var(--line-2);stroke-width:1.2;fill:none"/><path d="M80.0 230 V235" style="stroke:var(--line-2);stroke-width:1"/><text x="80.0" y="250.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">0</text><path d="M232.5 230 V235" style="stroke:var(--line-2);stroke-width:1"/><text x="232.5" y="250.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">5</text><path d="M385.0 230 V235" style="stroke:var(--line-2);stroke-width:1"/><text x="385.0" y="250.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">10</text><path d="M537.5 230 V235" style="stroke:var(--line-2);stroke-width:1"/><text x="537.5" y="250.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">15</text><path d="M690.0 230 V235" style="stroke:var(--line-2);stroke-width:1"/><text x="690.0" y="250.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">20</text><text x="690.0" y="270.0" font-size="15" text-anchor="end" font-weight="400" style="fill:var(--ink-2)">波长 λ / μm</text><text x="80" y="26" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">相对辐射强度（归一）</text><path d="M80.6 230.0 L80.6 230.0 L80.6 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.9 230.0 L80.9 230.0 L80.9 230.0 L80.9 230.0 L81.0 230.0 L81.0 230.0 L81.0 230.0 L81.0 230.0 L81.1 230.0 L81.1 230.0 L81.1 230.0 L81.2 230.0 L81.2 230.0 L81.2 230.0 L81.2 230.0 L81.3 230.0 L81.3 230.0 L81.4 230.0 L81.4 230.0 L81.4 230.0 L81.5 230.0 L81.5 230.0 L81.5 230.0 L81.6 230.0 L81.6 230.0 L81.7 230.0 L81.7 230.0 L81.8 230.0 L81.8 230.0 L81.9 230.0 L81.9 230.0 L82.0 230.0 L82.0 230.0 L82.1 230.0 L82.1 230.0 L82.2 230.0 L82.2 230.0 L82.3 230.0 L82.4 230.0 L82.4 230.0 L82.5 230.0 L82.6 230.0 L82.6 230.0 L82.7 230.0 L82.8 230.0 L82.8 230.0 L82.9 230.0 L83.0 230.0 L83.1 230.0 L83.2 230.0 L83.3 230.0 L83.3 230.0 L83.4 230.0 L83.5 230.0 L83.6 230.0 L83.7 229.9 L83.8 229.9 L83.9 229.9 L84.0 229.8 L84.1 229.7 L84.2 229.6 L84.4 229.4 L84.5 229.3 L84.6 229.0 L84.7 228.7 L84.8 228.2 L85.0 227.7 L85.1 227.0 L85.2 226.2 L85.4 225.3 L85.5 224.1 L85.7 222.7 L85.8 221.0 L86.0 219.0 L86.2 216.8 L86.3 214.2 L86.5 211.2 L86.7 207.9 L86.8 204.2 L87.0 200.1 L87.2 195.6 L87.4 190.7 L87.6 185.5 L87.8 179.8 L88.0 173.8 L88.2 167.6 L88.5 161.0 L88.7 154.2 L88.9 147.2 L89.2 140.2 L89.4 133.0 L89.7 125.9 L89.9 118.8 L90.2 111.9 L90.5 105.1 L90.8 98.7 L91.0 92.5 L91.3 86.7 L91.6 81.4 L92.0 76.5 L92.3 72.2 L92.6 68.4 L92.9 65.1 L93.3 62.5 L93.7 60.5 L94.0 59.0 L94.4 58.2 L94.8 58.0 L95.2 58.4 L95.6 59.3 L96.0 60.8 L96.4 62.7 L96.9 65.2 L97.3 68.1 L97.8 71.4 L98.3 75.0 L98.8 79.0 L99.3 83.2 L99.8 87.7 L100.3 92.4 L100.9 97.2 L101.5 102.1 L102.0 107.2 L102.6 112.3 L103.2 117.4 L103.9 122.5 L104.5 127.6 L105.2 132.6 L105.8 137.5 L106.5 142.4 L107.2 147.1 L108.0 151.7 L108.7 156.2 L109.5 160.5 L110.3 164.6 L111.1 168.6 L112.0 172.5 L112.8 176.1 L113.7 179.6 L114.6 182.9 L115.5 186.1 L116.5 189.1 L117.5 191.9 L118.5 194.6 L119.5 197.1 L120.6 199.5 L121.7 201.7 L122.8 203.8 L124.0 205.8 L125.1 207.6 L126.4 209.3 L127.6 210.9 L128.9 212.4 L130.2 213.8 L131.6 215.1 L132.9 216.3 L134.4 217.4 L135.8 218.4 L137.3 219.4 L138.9 220.2 L140.5 221.1 L142.1 221.8 L143.8 222.5 L145.5 223.1 L147.2 223.7 L149.1 224.3 L150.9 224.7 L152.8 225.2 L154.8 225.6 L156.8 226.0 L158.9 226.4 L161.0 226.7 L163.2 227.0 L165.4 227.2 L167.7 227.5 L170.1 227.7 L172.5 227.9 L175.0 228.1 L177.5 228.3 L180.2 228.4 L182.9 228.6 L185.6 228.7 L188.5 228.8 L191.4 228.9 L194.4 229.0 L197.5 229.1 L200.6 229.2 L203.9 229.3 L207.2 229.3 L210.6 229.4 L214.2 229.5 L217.8 229.5 L221.5 229.6 L225.3 229.6 L229.2 229.6 L233.2 229.7 L237.4 229.7 L241.6 229.7 L245.9 229.8 L250.4 229.8 L255.0 229.8 L259.7 229.8 L264.5 229.8 L269.5 229.9 L274.6 229.9 L279.9 229.9 L285.2 229.9 L290.8 229.9 L296.4 229.9 L302.3 229.9 L308.2 229.9 L314.4 229.9 L320.7 229.9 L327.2 229.9 L333.8 230.0 L340.7 230.0 L347.7 230.0 L354.9 230.0 L362.3 230.0 L369.9 230.0 L377.7 230.0 L385.7 230.0 L394.0 230.0 L402.4 230.0 L411.1 230.0 L420.0 230.0 L429.2 230.0 L438.6 230.0 L448.2 230.0 L458.1 230.0 L468.3 230.0 L478.8 230.0 L489.5 230.0 L500.5 230.0 L511.8 230.0 L523.5 230.0 L535.4 230.0 L547.7 230.0 L560.3 230.0 L573.2 230.0 L586.5 230.0 L600.1 230.0 L614.1 230.0 L628.5 230.0 L643.3 230.0 L658.4 230.0 L674.0 230.0 L690.0 230.0" style="stroke:var(--amber);stroke-width:2.1;fill:none" stroke-linejoin="round"/><path d="M80.6 230.0 L80.6 230.0 L80.6 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.9 230.0 L80.9 230.0 L80.9 230.0 L80.9 230.0 L81.0 230.0 L81.0 230.0 L81.0 230.0 L81.0 230.0 L81.1 230.0 L81.1 230.0 L81.1 230.0 L81.2 230.0 L81.2 230.0 L81.2 230.0 L81.2 230.0 L81.3 230.0 L81.3 230.0 L81.4 230.0 L81.4 230.0 L81.4 230.0 L81.5 230.0 L81.5 230.0 L81.5 230.0 L81.6 230.0 L81.6 230.0 L81.7 230.0 L81.7 230.0 L81.8 230.0 L81.8 230.0 L81.9 230.0 L81.9 230.0 L82.0 230.0 L82.0 230.0 L82.1 230.0 L82.1 230.0 L82.2 230.0 L82.2 230.0 L82.3 230.0 L82.4 230.0 L82.4 230.0 L82.5 230.0 L82.6 230.0 L82.6 230.0 L82.7 230.0 L82.8 230.0 L82.8 230.0 L82.9 230.0 L83.0 230.0 L83.1 230.0 L83.2 230.0 L83.3 230.0 L83.3 230.0 L83.4 230.0 L83.5 230.0 L83.6 230.0 L83.7 230.0 L83.8 230.0 L83.9 230.0 L84.0 230.0 L84.1 230.0 L84.2 230.0 L84.4 230.0 L84.5 230.0 L84.6 230.0 L84.7 230.0 L84.8 230.0 L85.0 230.0 L85.1 230.0 L85.2 230.0 L85.4 230.0 L85.5 230.0 L85.7 230.0 L85.8 230.0 L86.0 230.0 L86.2 230.0 L86.3 230.0 L86.5 230.0 L86.7 230.0 L86.8 230.0 L87.0 230.0 L87.2 230.0 L87.4 230.0 L87.6 230.0 L87.8 230.0 L88.0 230.0 L88.2 230.0 L88.5 230.0 L88.7 230.0 L88.9 230.0 L89.2 230.0 L89.4 230.0 L89.7 230.0 L89.9 230.0 L90.2 230.0 L90.5 230.0 L90.8 230.0 L91.0 230.0 L91.3 230.0 L91.6 230.0 L92.0 230.0 L92.3 230.0 L92.6 230.0 L92.9 230.0 L93.3 230.0 L93.7 230.0 L94.0 230.0 L94.4 230.0 L94.8 230.0 L95.2 230.0 L95.6 230.0 L96.0 230.0 L96.4 230.0 L96.9 230.0 L97.3 230.0 L97.8 230.0 L98.3 230.0 L98.8 230.0 L99.3 230.0 L99.8 230.0 L100.3 230.0 L100.9 230.0 L101.5 230.0 L102.0 230.0 L102.6 229.9 L103.2 229.9 L103.9 229.9 L104.5 229.8 L105.2 229.7 L105.8 229.6 L106.5 229.5 L107.2 229.3 L108.0 229.1 L108.7 228.8 L109.5 228.4 L110.3 228.0 L111.1 227.4 L112.0 226.7 L112.8 225.9 L113.7 224.9 L114.6 223.7 L115.5 222.3 L116.5 220.6 L117.5 218.8 L118.5 216.6 L119.5 214.2 L120.6 211.5 L121.7 208.5 L122.8 205.2 L124.0 201.6 L125.1 197.6 L126.4 193.4 L127.6 188.9 L128.9 184.2 L130.2 179.3 L131.6 174.1 L132.9 168.8 L134.4 163.4 L135.8 158.0 L137.3 152.5 L138.9 147.0 L140.5 141.7 L142.1 136.4 L143.8 131.3 L145.5 126.5 L147.2 121.9 L149.1 117.7 L150.9 113.8 L152.8 110.3 L154.8 107.2 L156.8 104.5 L158.9 102.3 L161.0 100.5 L163.2 99.2 L165.4 98.4 L167.7 98.0 L170.1 98.1 L172.5 98.6 L175.0 99.6 L177.5 100.9 L180.2 102.6 L182.9 104.7 L185.6 107.1 L188.5 109.8 L191.4 112.7 L194.4 115.9 L197.5 119.2 L200.6 122.8 L203.9 126.4 L207.2 130.2 L210.6 134.0 L214.2 137.9 L217.8 141.8 L221.5 145.8 L225.3 149.7 L229.2 153.5 L233.2 157.4 L237.4 161.1 L241.6 164.8 L245.9 168.4 L250.4 171.8 L255.0 175.2 L259.7 178.4 L264.5 181.6 L269.5 184.6 L274.6 187.4 L279.9 190.2 L285.2 192.8 L290.8 195.3 L296.4 197.6 L302.3 199.8 L308.2 202.0 L314.4 203.9 L320.7 205.8 L327.2 207.6 L333.8 209.2 L340.7 210.8 L347.7 212.2 L354.9 213.6 L362.3 214.8 L369.9 216.0 L377.7 217.1 L385.7 218.1 L394.0 219.1 L402.4 220.0 L411.1 220.8 L420.0 221.5 L429.2 222.2 L438.6 222.9 L448.2 223.5 L458.1 224.0 L468.3 224.5 L478.8 225.0 L489.5 225.4 L500.5 225.8 L511.8 226.2 L523.5 226.5 L535.4 226.8 L547.7 227.1 L560.3 227.3 L573.2 227.6 L586.5 227.8 L600.1 228.0 L614.1 228.2 L628.5 228.3 L643.3 228.5 L658.4 228.6 L674.0 228.7 L690.0 228.9" style="stroke:var(--rose);stroke-width:2.1;fill:none" stroke-linejoin="round"/><path d="M80.6 230.0 L80.6 230.0 L80.6 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.7 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.8 230.0 L80.9 230.0 L80.9 230.0 L80.9 230.0 L80.9 230.0 L81.0 230.0 L81.0 230.0 L81.0 230.0 L81.0 230.0 L81.1 230.0 L81.1 230.0 L81.1 230.0 L81.2 230.0 L81.2 230.0 L81.2 230.0 L81.2 230.0 L81.3 230.0 L81.3 230.0 L81.4 230.0 L81.4 230.0 L81.4 230.0 L81.5 230.0 L81.5 230.0 L81.5 230.0 L81.6 230.0 L81.6 230.0 L81.7 230.0 L81.7 230.0 L81.8 230.0 L81.8 230.0 L81.9 230.0 L81.9 230.0 L82.0 230.0 L82.0 230.0 L82.1 230.0 L82.1 230.0 L82.2 230.0 L82.2 230.0 L82.3 230.0 L82.4 230.0 L82.4 230.0 L82.5 230.0 L82.6 230.0 L82.6 230.0 L82.7 230.0 L82.8 230.0 L82.8 230.0 L82.9 230.0 L83.0 230.0 L83.1 230.0 L83.2 230.0 L83.3 230.0 L83.3 230.0 L83.4 230.0 L83.5 230.0 L83.6 230.0 L83.7 230.0 L83.8 230.0 L83.9 230.0 L84.0 230.0 L84.1 230.0 L84.2 230.0 L84.4 230.0 L84.5 230.0 L84.6 230.0 L84.7 230.0 L84.8 230.0 L85.0 230.0 L85.1 230.0 L85.2 230.0 L85.4 230.0 L85.5 230.0 L85.7 230.0 L85.8 230.0 L86.0 230.0 L86.2 230.0 L86.3 230.0 L86.5 230.0 L86.7 230.0 L86.8 230.0 L87.0 230.0 L87.2 230.0 L87.4 230.0 L87.6 230.0 L87.8 230.0 L88.0 230.0 L88.2 230.0 L88.5 230.0 L88.7 230.0 L88.9 230.0 L89.2 230.0 L89.4 230.0 L89.7 230.0 L89.9 230.0 L90.2 230.0 L90.5 230.0 L90.8 230.0 L91.0 230.0 L91.3 230.0 L91.6 230.0 L92.0 230.0 L92.3 230.0 L92.6 230.0 L92.9 230.0 L93.3 230.0 L93.7 230.0 L94.0 230.0 L94.4 230.0 L94.8 230.0 L95.2 230.0 L95.6 230.0 L96.0 230.0 L96.4 230.0 L96.9 230.0 L97.3 230.0 L97.8 230.0 L98.3 230.0 L98.8 230.0 L99.3 230.0 L99.8 230.0 L100.3 230.0 L100.9 230.0 L101.5 230.0 L102.0 230.0 L102.6 230.0 L103.2 230.0 L103.9 230.0 L104.5 230.0 L105.2 230.0 L105.8 230.0 L106.5 230.0 L107.2 230.0 L108.0 230.0 L108.7 230.0 L109.5 230.0 L110.3 230.0 L111.1 230.0 L112.0 230.0 L112.8 230.0 L113.7 230.0 L114.6 230.0 L115.5 230.0 L116.5 230.0 L117.5 230.0 L118.5 230.0 L119.5 230.0 L120.6 230.0 L121.7 230.0 L122.8 230.0 L124.0 230.0 L125.1 230.0 L126.4 230.0 L127.6 230.0 L128.9 230.0 L130.2 230.0 L131.6 230.0 L132.9 230.0 L134.4 230.0 L135.8 230.0 L137.3 230.0 L138.9 230.0 L140.5 230.0 L142.1 230.0 L143.8 230.0 L145.5 230.0 L147.2 230.0 L149.1 230.0 L150.9 230.0 L152.8 230.0 L154.8 230.0 L156.8 229.9 L158.9 229.9 L161.0 229.9 L163.2 229.8 L165.4 229.8 L167.7 229.7 L170.1 229.5 L172.5 229.4 L175.0 229.2 L177.5 229.0 L180.2 228.6 L182.9 228.3 L185.6 227.8 L188.5 227.2 L191.4 226.5 L194.4 225.7 L197.5 224.7 L200.6 223.6 L203.9 222.3 L207.2 220.8 L210.6 219.1 L214.2 217.2 L217.8 215.1 L221.5 212.7 L225.3 210.2 L229.2 207.4 L233.2 204.4 L237.4 201.2 L241.6 197.8 L245.9 194.3 L250.4 190.6 L255.0 186.7 L259.7 182.8 L264.5 178.9 L269.5 174.9 L274.6 170.9 L279.9 167.0 L285.2 163.1 L290.8 159.4 L296.4 155.8 L302.3 152.4 L308.2 149.3 L314.4 146.3 L320.7 143.7 L327.2 141.3 L333.8 139.3 L340.7 137.6 L347.7 136.2 L354.9 135.1 L362.3 134.4 L369.9 134.0 L377.7 134.0 L385.7 134.3 L394.0 134.9 L402.4 135.8 L411.1 136.9 L420.0 138.4 L429.2 140.0 L438.6 141.9 L448.2 144.0 L458.1 146.2 L468.3 148.6 L478.8 151.2 L489.5 153.8 L500.5 156.5 L511.8 159.3 L523.5 162.1 L535.4 165.0 L547.7 167.8 L560.3 170.7 L573.2 173.5 L586.5 176.3 L600.1 179.0 L614.1 181.7 L628.5 184.3 L643.3 186.9 L658.4 189.4 L674.0 191.8 L690.0 194.1" style="stroke:var(--teal);stroke-width:2.1;fill:none" stroke-linejoin="round"/><path d="M94.7 230 V64.0" style="stroke:var(--amber);stroke-width:1.1;stroke-dasharray:4 4;opacity:.75;fill:none"/><path d="M168.4 230 V104.0" style="stroke:var(--rose);stroke-width:1.1;stroke-dasharray:4 4;opacity:.75;fill:none"/><path d="M374.6 230 V140.0" style="stroke:var(--teal);stroke-width:1.1;stroke-dasharray:4 4;opacity:.75;fill:none"/><text x="98.0" y="52.0" font-size="15" text-anchor="start" font-weight="600" style="fill:var(--amber)">0.48</text><text x="174.0" y="92.0" font-size="15" text-anchor="start" font-weight="600" style="fill:var(--rose)">2.9</text><text x="380.0" y="130.0" font-size="15" text-anchor="start" font-weight="600" style="fill:var(--teal)">9.66</text><path d="M480 62 H502" style="stroke:var(--amber);stroke-width:2.1"/><text x="508.0" y="66.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">6000 K 太阳辐射曲线</text><path d="M480 82 H502" style="stroke:var(--rose);stroke-width:2.1"/><text x="508.0" y="86.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">1000 K 高温物体辐射曲线</text><path d="M480 102 H502" style="stroke:var(--teal);stroke-width:2.1"/><text x="508.0" y="106.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">300 K 地表辐射曲线</text><text x="690.0" y="290.0" font-size="15" text-anchor="end" font-weight="400" style="fill:var(--ink-2)">三条曲线各自归一；实际总辐射按 T⁴ 增长（6000 K 约为 300 K 的 1.6×10⁵ 倍）</text></svg>
         </div>
         <figcaption><span class="cap-t">黑体辐射曲线</span><span class="cap-d">峰值波长 λ<sub>max</sub>·T = 2898 μm·K：温度越高，峰值越向短波方向移动</span></figcaption>
       </figure>
@@ -1571,7 +1575,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-2-12">
         <div class="figbox">
-          <svg viewBox="0 0 720 280" role="img" aria-label="瑞利散射、米氏散射与非选择性散射示意图"><defs><marker id="fm212a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker><marker id="fm212b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><line x1="242" y1="24" x2="242" y2="256" style="stroke:var(--line-2);stroke-width:1.2;stroke-linecap:round"/><line x1="478" y1="24" x2="478" y2="256" style="stroke:var(--line-2);stroke-width:1.2;stroke-linecap:round"/><text x="124" y="42" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--ink)">瑞利散射</text><text x="360" y="42" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--ink)">米氏散射</text><text x="596" y="42" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--ink)">非选择性散射</text><text x="124" y="64" font-size="13.5" text-anchor="middle" style="fill:var(--ink-2)">d &lt; λ / 10</text><text x="360" y="64" font-size="13.5" text-anchor="middle" style="fill:var(--ink-2)">d ≈ λ</text><text x="596" y="64" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">d ≫ λ，与波长无关</text><path d="M32 142 q8 -9 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" style="stroke:var(--blue);stroke-width:1.7;fill:none" marker-end="url(#fm212a)"/><circle cx="145" cy="142" r="4" style="fill:var(--blue)"/><path d="M153 142 L184 142" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M148 135 L172 108" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M148 149 L172 176" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M137 135 L110 108" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M137 149 L110 176" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><text x="124" y="224" font-size="15" font-weight="600" text-anchor="middle" style="fill:var(--blue)">天空呈蓝</text><text x="124" y="248" font-size="12.5" text-anchor="middle" style="fill:var(--ink-3)">短波散射强、图像偏蓝</text><path d="M268 142 L340 142" style="stroke:var(--ink-2);stroke-width:1.7;fill:none" marker-end="url(#fm212b)"/><circle cx="360" cy="142" r="14" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><path d="M376 142 L408 142" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M371 132 L400 108" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M371 152 L400 176" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M360 126 L360 98" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M360 158 L360 186" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><text x="360" y="224" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--amber)">烟、雾、气溶胶</text><text x="360" y="248" font-size="12.5" text-anchor="middle" style="fill:var(--ink-3)">红外也受影响，霾天模糊</text><g style="fill:var(--paper-2);stroke:var(--cloud);stroke-width:1.4"><circle cx="578" cy="142" r="20"/><circle cx="596" cy="128" r="22"/><circle cx="614" cy="144" r="20"/><circle cx="594" cy="154" r="18"/></g><path d="M506 142 L548 142" style="stroke:var(--ink-2);stroke-width:1.7;fill:none" marker-end="url(#fm212b)"/><path d="M622 130 L646 108" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M630 146 L662 146" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M624 160 L648 184" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M596 108 L596 84" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M590 172 L590 194" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><text x="596" y="224" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--cloud)">云、雨呈白色</text><text x="596" y="248" font-size="12.5" text-anchor="middle" style="fill:var(--ink-3)">各色光同等散射、妨碍观测</text></svg>
+          <svg viewBox="0 0 720 280" role="img" aria-label="瑞利散射、米氏散射与非选择性散射示意图"><defs><marker id="fm212a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker><marker id="fm212b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="fm212c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--teal)"/></marker></defs><line x1="242" y1="24" x2="242" y2="256" style="stroke:var(--line-2);stroke-width:1.2;stroke-linecap:round"/><line x1="478" y1="24" x2="478" y2="256" style="stroke:var(--line-2);stroke-width:1.2;stroke-linecap:round"/><text x="124" y="42" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--blue)">瑞利散射</text><text x="360" y="42" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--amber)">米氏散射</text><text x="596" y="42" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--teal)">非选择性散射</text><text x="124" y="64" font-size="13.5" text-anchor="middle" style="fill:var(--ink-2)">d &lt; λ / 10</text><text x="360" y="64" font-size="13.5" text-anchor="middle" style="fill:var(--ink-2)">d ≈ λ</text><text x="596" y="64" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">d ≫ λ，与波长无关</text><path d="M32 142 q8 -9 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" style="stroke:var(--blue);stroke-width:1.7;fill:none" marker-end="url(#fm212a)"/><circle cx="145" cy="142" r="4" style="fill:var(--blue)"/><path d="M153 142 L184 142" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M148 135 L172 108" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M148 149 L172 176" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M137 135 L110 108" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M137 149 L110 176" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><text x="124" y="224" font-size="15" font-weight="600" text-anchor="middle" style="fill:var(--blue)">天空呈蓝</text><text x="124" y="248" font-size="12.5" text-anchor="middle" style="fill:var(--ink-3)">短波散射强、图像偏蓝</text><path d="M268 142 L340 142" style="stroke:var(--amber);stroke-width:1.7;fill:none" marker-end="url(#fm212b)"/><circle cx="360" cy="142" r="14" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><path d="M376 142 L408 142" style="stroke:var(--amber);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M371 132 L400 108" style="stroke:var(--amber);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M371 152 L400 176" style="stroke:var(--amber);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M360 126 L360 98" style="stroke:var(--amber);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M360 158 L360 186" style="stroke:var(--amber);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><text x="360" y="224" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--amber)">烟、雾、气溶胶</text><text x="360" y="248" font-size="12.5" text-anchor="middle" style="fill:var(--ink-3)">红外也受影响，霾天模糊</text><g style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.4"><circle cx="578" cy="142" r="20"/><circle cx="596" cy="128" r="22"/><circle cx="614" cy="144" r="20"/><circle cx="594" cy="154" r="18"/></g><path d="M506 142 L548 142" style="stroke:var(--teal);stroke-width:1.7;fill:none" marker-end="url(#fm212c)"/><path d="M622 130 L646 108" style="stroke:var(--teal);stroke-width:1.5;fill:none" marker-end="url(#fm212c)"/><path d="M630 146 L662 146" style="stroke:var(--teal);stroke-width:1.5;fill:none" marker-end="url(#fm212c)"/><path d="M624 160 L648 184" style="stroke:var(--teal);stroke-width:1.5;fill:none" marker-end="url(#fm212c)"/><path d="M596 108 L596 84" style="stroke:var(--teal);stroke-width:1.5;fill:none" marker-end="url(#fm212c)"/><path d="M590 172 L590 194" style="stroke:var(--teal);stroke-width:1.5;fill:none" marker-end="url(#fm212c)"/><text x="596" y="224" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--teal)">云、雨呈白色</text><text x="596" y="248" font-size="12.5" text-anchor="middle" style="fill:var(--ink-3)">各色光同等散射、妨碍观测</text></svg>
         </div>
         <figcaption><span class="cap-t">三种大气散射</span><span class="cap-d">散射粒子越小，短波散射越强，天空呈蓝；粒子与波长相当或更大时，各色光被散射得越来越均匀，云、雨因而呈白色</span></figcaption>
       </figure>
@@ -1580,7 +1584,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="qa-text">
         <h4 class="q"><span class="qt">大气窗口的含义</span></h4>
         <div class="a">
-          <p class="val">透射率较高、较少被反射、吸收、散射的波段</p>
+          <p class="val">大气窗口是透射率较高、较少被反射、吸收和散射的波段</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-2-4">
@@ -1668,7 +1672,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
             <div class="qa" id="ch2-s4-q18">
         <h4 class="q"><span class="qt">反射率的含义</span></h4>
         <div class="a">
-          <p class="val">地物反射能量占入射总能量的百分比</p>
+          <p class="val">反射率是地物反射能量占入射总能量的百分比</p>
           <p class="val"><span class="fx">ρ=反射能量/入射总能量×100%</span></p>
           <div class="syms" role="note" aria-label="式中符号">
             <span class="sy">ρ<span class="sy-t">：反射率（反射能量占入射总能量的百分比）</span></span>
@@ -1683,7 +1687,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <div class="qa" id="ch2-s4-q18b">
         <h4 class="q"><span class="qt">反射波谱的含义</span></h4>
         <div class="a">
-          <p class="val">反射率随波长变化的曲线</p>
+          <p class="val">反射波谱是反射率随波长变化的曲线</p>
           <p class="val">反射率大→图像色调浅</p>
         </div>
       </div>
@@ -1692,24 +1696,24 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">植物、土壤、雪、水体的反射波谱特征</span></h4>
         <div class="a">
           <p class="pre"><b>植物（可见光）：</b></p>
-          <p class="val"><span class="ln">①</span>0.55 μm 绿峰</p>
-          <p class="val"><span class="ln">②</span>红、蓝：吸收带</p>
+          <p class="val"><span class="ln">①</span>在 0.55 μm 附近形成绿峰</p>
+          <p class="val"><span class="ln">②</span>红光与蓝光波段为吸收带</p>
           <p class="pre gap"><b>植物（近红外）：</b></p>
-          <p class="val"><span class="ln">①</span>0.7~0.76 μm 红边陡升</p>
-          <p class="val"><span class="ln">②</span>0.76~1.3 μm 高反射，1.1 μm 附近峰值</p>
+          <p class="val"><span class="ln">①</span>0.7~0.76 μm 反射率陡升，形成红边</p>
+          <p class="val"><span class="ln">②</span>0.76~1.3 μm 为高反射平台，1.1 μm 附近出现峰值</p>
           <p class="pre gap"><b>植物（短波红外）：</b></p>
           <p class="val"><span class="ln">①</span>1.3~2.5 μm 受含水量影响形成吸收谷</p>
           <p class="val"><span class="ln">②</span>长势越好，近红外反射越高</p>
           <p class="pre gap"><b>土壤：</b></p>
-          <p class="val"><span class="ln">①</span>曲线平滑、无峰谷</p>
-          <p class="val"><span class="ln">②</span>越细越亮，有机质和含水量高则变暗</p>
+          <p class="val"><span class="ln">①</span>波谱曲线平滑、无峰谷</p>
+          <p class="val"><span class="ln">②</span>土壤越细越亮，有机质和含水量高则变暗</p>
           <p class="pre gap"><b>水体：</b></p>
-          <p class="val"><span class="ln">①</span>蓝绿光反射强、近红外强吸收，影像深黑</p>
-          <p class="val"><span class="ln">②</span>含沙量高则变亮</p>
+          <p class="val"><span class="ln">①</span>水体在蓝绿光波段反射强、近红外波段强吸收，影像深黑</p>
+          <p class="val"><span class="ln">②</span>水体含沙量高则变亮</p>
           <p class="pre gap"><b>雪：</b></p>
-          <p class="val">可见光 80~90%，近红外骤降</p>
+          <p class="val">雪在可见光波段反射率达 80~90%，进入近红外后骤降</p>
           <p class="pre gap"><b>岩石：</b></p>
-          <p class="val">无明显共同规律</p>
+          <p class="val">岩石的波谱曲线无明显共同规律</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-2-6">
@@ -1738,7 +1742,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">颜色立体的构成</span></h4>
         <div class="a">
           <p class="pre"><b>孟塞尔立体：</b></p>
-          <p class="val">中心无彩色轴 N（白 10、黑 0），10 个主要色相各分 10 等份共 100 色相，直径两端互补</p>
+          <p class="val">中心为无彩色轴 N（白为 10、黑为 0），10 个主要色相各分 10 等份，共 100 个色相，直径两端为互补色</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-2-8">
@@ -1906,12 +1910,12 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">任一种不能由其余两种混合产生，而三者可配出各种色调</p>
           <p class="val">光的三原色：红、绿、蓝</p>
           <p class="pre gap"><b>互补色：</b></p>
-          <p class="val">混合得白或灰</p>
+          <p class="val">两种色光混合后得白或灰</p>
           <p class="val"><span class="ln">①</span>红—青</p>
           <p class="val"><span class="ln">②</span>绿—品红</p>
           <p class="val"><span class="ln">③</span>蓝—黄</p>
           <p class="pre gap"><b>中间色：</b></p>
-          <p class="val">非互补色不等量混合</p>
+          <p class="val">由非互补色按不等量混合而成</p>
         </div>
       </div>
             <div class="qa" id="ch2-s5-q24">
@@ -1954,17 +1958,17 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <div class="qa" id="ch2-s5-q25">
         <h4 class="q"><span class="qt">数字图像的含义</span></h4>
         <div class="a">
-          <p class="val">能被计算机存储、处理和使用的用数字表示的图像</p>
+          <p class="val">数字图像是能被计算机存储、处理和使用的、用数字表示的图像</p>
         </div>
       </div>
       <div class="qa" id="ch2-s5-q26">
         <h4 class="q"><span class="qt">像元与灰度值</span></h4>
         <div class="a">
           <p class="pre"><b>像元：</b></p>
-          <p class="val">最小单元（pixel），其数值：灰度值/亮度值</p>
+          <p class="val">像元是图像的最小单元（pixel），其数值为灰度值或亮度值</p>
           <p class="pre gap"><b>级数：</b></p>
           <p class="val">2ⁿ</p>
-          <p class="val">8 位 256 级（0 黑、255 亮）</p>
+          <p class="val">8 位图像有 256 级（0 为黑、255 为亮）</p>
           <p class="pre gap"><b>数字化：</b></p>
           <p class="val">把连续图像划分为像元并量化</p>
         </div>
@@ -2070,7 +2074,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">空间分辨率的含义与三种表示</span></h4>
         <div class="a">
           <p class="pre"><b>空间分辨率：</b></p>
-          <p class="val">能分辨的最小地面单元</p>
+          <p class="val">空间分辨率是能分辨的最小地面单元</p>
           <p class="val">像元对应的地面面积越小，分辨率越高</p>
           <p class="pre gap"><b>三种表示：</b></p>
           <p class="val"><span class="ln">①</span>瞬时视场 IFOV（mrad）</p>
@@ -2095,7 +2099,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="qa-text">
         <h4 class="q"><span class="qt">光谱分辨率的含义</span></h4>
         <div class="a">
-          <p class="val">能分辨的最小波长间隔/带宽</p>
+          <p class="val">光谱分辨率是能分辨的最小波长间隔（带宽）</p>
           <p class="pre gap"><b>多光谱传感器：</b></p>
           <p class="val">带宽：约 100 nm</p>
           <p class="val">波段数：近 10 个</p>
@@ -2114,7 +2118,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <div class="qa" id="ch3-s1-q4b">
         <h4 class="q"><span class="qt">辐射分辨率的含义</span></h4>
         <div class="a">
-          <p class="val">区分最小辐射差的能力，用量化级数 2ⁿ 表示</p>
+          <p class="val">辐射分辨率是区分最小辐射差的能力，用量化级数 2ⁿ 表示</p>
         </div>
       </div>
     </section>
@@ -2135,7 +2139,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-3-5">
         <div class="figbox">
-          <svg viewBox="0 0 720 300" role="img" aria-label="跨轨扫描与推帚式扫描对比"><defs><marker id="f32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><rect x="56" y="80" width="240" height="160" style="fill:var(--blue-soft);stroke:var(--blue)"/><path d="M68 92 L284 104 L68 116 L284 128 L68 140 L284 152 L68 164 L284 176 L68 188 L284 200 L68 212 L284 224 L68 236" style="stroke:var(--ink-2);stroke-width:1.6;fill:none;opacity:.85"/><path d="M46 232 V98" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f32)"/><text x="30" y="170" font-size="14.4" text-anchor="middle" style="fill:var(--ink-2)" transform="rotate(-90 30 170)">飞行方向</text><text x="176.0" y="264.0" font-size="16.2" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">跨轨扫描（光机扫描）</text><text x="176.0" y="282.0" font-size="14.4" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">扫描镜左右摆动，逐点逐行取样</text><rect x="386" y="80" width="240" height="160" style="fill:var(--amber-soft);stroke:var(--amber)"/><path d="M390 84 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 92 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 100 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 108 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 116 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 124 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 132 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 140 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 148 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 156 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 164 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 172 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 180 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 188 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 196 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 204 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 212 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 220 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 228 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M390 236 H622" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.7"/><path d="M376 232 V98" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f32)"/><text x="360" y="170" font-size="14.4" text-anchor="middle" style="fill:var(--ink-2)" transform="rotate(-90 360 170)">飞行方向</text><text x="506.0" y="264.0" font-size="16.2" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">沿轨推扫（线阵 CCD）</text><text x="506.0" y="282.0" font-size="14.4" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">整行同时成像，无机械扫描</text><text x="360.0" y="42.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">同一段地面，两种扫描方式</text></svg>
+          <svg viewBox="0 0 720 300" role="img" aria-label="跨轨扫描与推帚式扫描对比"><defs><marker id="f32a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker><marker id="f32b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker></defs><rect x="56" y="80" width="240" height="160" style="fill:var(--blue-soft);stroke:var(--blue)"/><path d="M68 92 L284 104 L68 116 L284 128 L68 140 L284 152 L68 164 L284 176 L68 188 L284 200 L68 212 L284 224 L68 236" style="stroke:var(--blue);stroke-width:1.7;fill:none;opacity:.9"/><path d="M46 232 V98" style="stroke:var(--blue);stroke-width:1.6;fill:none" marker-end="url(#f32a)"/><text x="30" y="170" font-size="14.4" text-anchor="middle" font-weight="600" style="fill:var(--blue)" transform="rotate(-90 30 170)">飞行方向</text><text x="176.0" y="264.0" font-size="16.2" text-anchor="middle" font-weight="700" style="fill:var(--blue)">跨轨扫描（光机扫描）</text><text x="176.0" y="282.0" font-size="14.4" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">扫描镜左右摆动，逐点逐行取样</text><rect x="386" y="80" width="240" height="160" style="fill:var(--amber-soft);stroke:var(--amber)"/><path d="M390 84 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 92 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 100 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 108 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 116 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 124 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 132 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 140 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 148 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 156 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 164 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 172 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 180 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 188 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 196 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 204 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 212 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 220 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 228 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M390 236 H622" style="stroke:var(--amber);stroke-width:1.1;opacity:.7"/><path d="M376 232 V98" style="stroke:var(--amber);stroke-width:1.6;fill:none" marker-end="url(#f32b)"/><text x="360" y="170" font-size="14.4" text-anchor="middle" font-weight="600" style="fill:var(--amber)" transform="rotate(-90 360 170)">飞行方向</text><text x="506.0" y="264.0" font-size="16.2" text-anchor="middle" font-weight="700" style="fill:var(--amber)">沿轨推扫（线阵 CCD）</text><text x="506.0" y="282.0" font-size="14.4" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">整行同时成像，无机械扫描</text><text x="360.0" y="42.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">同一段地面，两种扫描方式</text></svg>
         </div>
         <figcaption><span class="cap-t">补充：跨轨扫描与推帚扫描</span><span class="cap-d">成像光谱仪多用推帚式：线阵 CCD 整行同时成像，没有机械扫描</span></figcaption>
       </figure>
@@ -2150,7 +2154,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">适合高温目标，如火灾、火山</p>
           <p class="pre gap"><b>8~14 μm：</b></p>
           <p class="val">适合常温地物，如地热、城市热岛</p>
-          <p class="val">可全天时</p>
+          <p class="val">热红外成像不依赖太阳光照，可全天时工作</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-3-7">
@@ -2248,8 +2252,8 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <div class="qa" id="ch3-s2-q9b">
         <h4 class="q"><span class="qt">侧视雷达方位分辨率的计算</span></h4>
         <div class="a">
-          <p class="val">真实孔径雷达随距离变差</p>
-          <p class="val">合成孔径雷达与距离无关</p>
+          <p class="val">真实孔径雷达的方位分辨率随距离变差</p>
+          <p class="val">合成孔径雷达的方位分辨率与距离无关</p>
           <p class="val">真实孔径雷达：<span class="fx">ρ<sub>a</sub>=<span class="fr"><span>λR</span><span>l</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
             <span class="sy">ρ<sub>a</sub><span class="sy-t">：方位分辨率</span></span>
@@ -2417,7 +2421,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="qa-text">
         <h4 class="q"><span class="qt">像点位移的概念与特点</span></h4>
         <div class="a">
-          <p class="val">像点相对其平面位置发生移动</p>
+          <p class="val">像点位移是指像点相对其平面位置发生移动</p>
           <p class="val">来源：像片倾斜（倾斜误差）、地形起伏（投影差）、物理因素（材料变形、大气折光、地球曲率）</p>
         </div>
         </div>
@@ -2456,7 +2460,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="qa-text">
         <h4 class="q"><span class="qt">投影差的概念与特点</span></h4>
         <div class="a">
-          <p class="val">地形起伏引起的像点位移（投影差）</p>
+          <p class="val">投影差是地形起伏引起的像点位移</p>
           <p class="val"><span class="fx">δ=<span class="fr"><span>r·h</span><span>H</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
             <span class="sy">δ<span class="sy-t">：地形起伏引起的像点位移（投影差）</span></span>
@@ -2561,7 +2565,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">时间分辨率（重复周期）的含义</span></h4>
         <div class="a">
           <p class="pre"><b>定义：</b></p>
-          <p class="val">对同一区域重复观测的最短时间间隔</p>
+          <p class="val">时间分辨率是对同一区域重复观测的最短时间间隔</p>
           <p class="pre gap"><b>影响因素：</b></p>
           <p class="val"><span class="ln">①</span>轨道高度</p>
           <p class="val"><span class="ln">②</span>倾角</p>
@@ -2688,65 +2692,55 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="qa-text">
         <h4 class="q"><span class="qt">数字图像直方图的横纵轴</span></h4>
         <div class="a">
-          <p class="val">横轴灰度值，纵轴像元数或百分比</p>
+          <p class="val">横轴为灰度值，纵轴为像元数或百分比</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-7-1">
         <div class="figbox">
           <svg viewBox="0 0 720 178" role="img" aria-label="图像与直方图：低反差图像增强后灰度拉开">
-<defs><marker id="f71a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker>
+<defs><marker id="f71a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><linearGradient id="f71hr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2a45c"/><stop offset="1" stop-color="#c4586b"/></linearGradient><linearGradient id="f71he" gradientUnits="userSpaceOnUse" x1="550" y1="0" x2="700" y2="0"><stop offset="0" stop-color="#3b82c4"/><stop offset="0.28" stop-color="#1f7b7a"/><stop offset="0.52" stop-color="#2f8f6a"/><stop offset="0.75" stop-color="#d69a34"/><stop offset="1" stop-color="#c95a5a"/></linearGradient><linearGradient id="f71sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f0"/><stop offset="1" stop-color="#e4f5fc"/></linearGradient>
 <clipPath id="f71c"><rect x="30" y="38" width="140" height="96"/></clipPath><clipPath id="f71d"><rect x="390" y="38" width="140" height="96"/></clipPath></defs>
-<text x="100" y="24" font-size="16.2" font-weight="700" text-anchor="middle" style="fill:var(--ink)">原始图像：低反差</text>
-<g clip-path="url(#f71c)">
-<rect x="30" y="38" width="140" height="96" style="fill:#6e6e6e"/>
-<circle cx="132" cy="64" r="13" style="fill:#808080"/>
-<path d="M30 112 L74 80 L102 100 L124 88 L170 118 V134 H30 Z" style="fill:#626262"/>
-<path d="M30 122 Q82 108 170 126 V134 H30 Z" style="fill:#7b7b7b"/>
-</g><rect x="30" y="38" width="140" height="96" style="fill:none;stroke:var(--line-2)"/>
-<path d="M190 46 V134 H340" style="fill:none;stroke:var(--line-2);stroke-width:1.4"/>
-<rect x="210" y="132.6" width="6.4" height="1.4" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="218" y="129.8" width="6.4" height="4.2" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="226" y="123.1" width="6.4" height="10.9" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="234" y="110.8" width="6.4" height="23.2" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="242" y="93" width="6.4" height="41" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="250" y="74.2" width="6.4" height="59.8" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="258" y="61.7" width="6.4" height="72.3" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="266" y="61.7" width="6.4" height="72.3" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="274" y="74.2" width="6.4" height="59.8" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="282" y="93" width="6.4" height="41" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="290" y="110.8" width="6.4" height="23.2" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="298" y="123.1" width="6.4" height="10.9" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="306" y="129.8" width="6.4" height="4.2" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="314" y="132.6" width="6.4" height="1.4" style="fill:var(--ink-2)" fill-opacity=".55"/>
+<text x="100" y="24" font-size="16.2" font-weight="700" text-anchor="middle" style="fill:var(--rose)">原始图像：低反差</text>
+<g clip-path="url(#f71c)"><rect x="30" y="38" width="140" height="96" style="fill:#dcd6ca"/><circle cx="132" cy="64" r="13" style="fill:#e6cfa0"/><path d="M30 112 L74 80 L102 100 L124 88 L170 118 V134 H30 Z" style="fill:#c2b9a8"/><path d="M30 122 Q82 108 170 126 V134 H30 Z" style="fill:#9a9282"/></g><rect x="30" y="38" width="140" height="96" style="fill:none;stroke:var(--rose);stroke-width:1.4"/>
+<rect x="186" y="40" width="158" height="98" style="fill:var(--amber-soft);stroke:var(--amber);stroke-opacity:.28;stroke-width:1"/><path d="M190 46 V134 H340" style="fill:none;stroke:var(--line-2);stroke-width:1.4"/>
+<rect x="210" y="132.6" width="6.4" height="1.4" style="fill:url(#f71hr)"/>
+<rect x="218" y="129.8" width="6.4" height="4.2" style="fill:url(#f71hr)"/>
+<rect x="226" y="123.1" width="6.4" height="10.9" style="fill:url(#f71hr)"/>
+<rect x="234" y="110.8" width="6.4" height="23.2" style="fill:url(#f71hr)"/>
+<rect x="242" y="93" width="6.4" height="41" style="fill:url(#f71hr)"/>
+<rect x="250" y="74.2" width="6.4" height="59.8" style="fill:url(#f71hr)"/>
+<rect x="258" y="61.7" width="6.4" height="72.3" style="fill:url(#f71hr)"/>
+<rect x="266" y="61.7" width="6.4" height="72.3" style="fill:url(#f71hr)"/>
+<rect x="274" y="74.2" width="6.4" height="59.8" style="fill:url(#f71hr)"/>
+<rect x="282" y="93" width="6.4" height="41" style="fill:url(#f71hr)"/>
+<rect x="290" y="110.8" width="6.4" height="23.2" style="fill:url(#f71hr)"/>
+<rect x="298" y="123.1" width="6.4" height="10.9" style="fill:url(#f71hr)"/>
+<rect x="306" y="129.8" width="6.4" height="4.2" style="fill:url(#f71hr)"/>
+<rect x="314" y="132.6" width="6.4" height="1.4" style="fill:url(#f71hr)"/>
 <text x="190" y="154" font-size="15" style="fill:var(--ink-2)">灰度值 0~255</text>
-<path d="M350 92 H390" style="fill:none;stroke:var(--ink-3);stroke-width:1.5" marker-end="url(#f71a)"/>
-<text x="368" y="82" font-size="15.6" text-anchor="middle" style="fill:var(--ink-2)">增强</text>
-<text x="460" y="24" font-size="16.2" font-weight="700" text-anchor="middle" style="fill:var(--ink)">增强后：高反差</text>
-<g clip-path="url(#f71d)">
-<rect x="390" y="38" width="140" height="96" style="fill:#d9d6cc"/>
-<circle cx="492" cy="64" r="13" style="fill:#ffffff"/>
-<path d="M390 112 L434 76 L462 98 L484 84 L530 116 V134 H390 Z" style="fill:#6f6f6c"/>
-<path d="M390 122 Q442 104 530 124 V134 H390 Z" style="fill:#1d1d1b"/>
-</g><rect x="390" y="38" width="140" height="96" style="fill:none;stroke:var(--line-2)"/>
-<path d="M550 46 V134 H700" style="fill:none;stroke:var(--line-2);stroke-width:1.4"/>
-<rect x="554" y="78.9" width="6.4" height="55.1" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="562" y="83.8" width="6.4" height="50.2" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="570" y="69.8" width="6.4" height="64.2" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="578" y="86" width="6.4" height="48" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="586" y="73" width="6.4" height="61" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="594" y="77.8" width="6.4" height="56.2" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="602" y="86.4" width="6.4" height="47.6" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="610" y="73.8" width="6.4" height="60.2" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="618" y="87" width="6.4" height="47" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="626" y="75.9" width="6.4" height="58.1" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="634" y="86" width="6.4" height="48" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="642" y="85.5" width="6.4" height="48.5" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="650" y="76.1" width="6.4" height="57.9" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="658" y="64.8" width="6.4" height="69.2" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="666" y="84.5" width="6.4" height="49.5" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="674" y="81.7" width="6.4" height="52.3" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="682" y="70.4" width="6.4" height="63.6" style="fill:var(--ink-2)" fill-opacity=".55"/>
-<rect x="690" y="61.5" width="6.4" height="72.5" style="fill:var(--ink-2)" fill-opacity=".55"/>
+<path d="M350 92 H390" style="fill:none;stroke:var(--amber);stroke-width:1.8" marker-end="url(#f71a)"/>
+<text x="368" y="82" font-size="15.6" font-weight="600" text-anchor="middle" style="fill:var(--amber)">增强</text>
+<text x="460" y="24" font-size="16.2" font-weight="700" text-anchor="middle" style="fill:var(--teal)">增强后：高反差</text>
+<g clip-path="url(#f71d)"><rect x="390" y="38" width="140" height="96" style="fill:url(#f71sky)"/><circle cx="492" cy="64" r="21" style="fill:#f4a63a;opacity:.24"/><circle cx="492" cy="64" r="13" style="fill:#f4a63a"/><path d="M390 112 L434 76 L462 98 L484 84 L530 116 V134 H390 Z" style="fill:#6db4a7"/><path d="M428 82 L434 76 L440 82 L434 80 Z M481 88 L484 84 L487 88 Z" style="fill:#ffffff;opacity:.85"/><path d="M390 122 Q442 104 530 124 V134 H390 Z" style="fill:#2f7f6e"/><path d="M390 128 Q445 116 530 129 V134 H390 Z" style="fill:#e9b95a"/></g><rect x="390" y="38" width="140" height="96" style="fill:none;stroke:var(--teal);stroke-width:1.4"/>
+<rect x="546" y="40" width="158" height="98" style="fill:var(--teal-soft);stroke:var(--teal);stroke-opacity:.28;stroke-width:1"/><path d="M550 46 V134 H700" style="fill:none;stroke:var(--line-2);stroke-width:1.4"/>
+<rect x="554" y="78.9" width="6.4" height="55.1" style="fill:url(#f71he)"/>
+<rect x="562" y="83.8" width="6.4" height="50.2" style="fill:url(#f71he)"/>
+<rect x="570" y="69.8" width="6.4" height="64.2" style="fill:url(#f71he)"/>
+<rect x="578" y="86" width="6.4" height="48" style="fill:url(#f71he)"/>
+<rect x="586" y="73" width="6.4" height="61" style="fill:url(#f71he)"/>
+<rect x="594" y="77.8" width="6.4" height="56.2" style="fill:url(#f71he)"/>
+<rect x="602" y="86.4" width="6.4" height="47.6" style="fill:url(#f71he)"/>
+<rect x="610" y="73.8" width="6.4" height="60.2" style="fill:url(#f71he)"/>
+<rect x="618" y="87" width="6.4" height="47" style="fill:url(#f71he)"/>
+<rect x="626" y="75.9" width="6.4" height="58.1" style="fill:url(#f71he)"/>
+<rect x="634" y="86" width="6.4" height="48" style="fill:url(#f71he)"/>
+<rect x="642" y="85.5" width="6.4" height="48.5" style="fill:url(#f71he)"/>
+<rect x="650" y="76.1" width="6.4" height="57.9" style="fill:url(#f71he)"/>
+<rect x="658" y="64.8" width="6.4" height="69.2" style="fill:url(#f71he)"/>
+<rect x="666" y="84.5" width="6.4" height="49.5" style="fill:url(#f71he)"/>
+<rect x="674" y="81.7" width="6.4" height="52.3" style="fill:url(#f71he)"/>
+<rect x="682" y="70.4" width="6.4" height="63.6" style="fill:url(#f71he)"/>
+<rect x="690" y="61.5" width="6.4" height="72.5" style="fill:url(#f71he)"/>
 <text x="550" y="154" font-size="15" style="fill:var(--ink-2)">灰度值 0~255</text>
 </svg>
         </div>
@@ -2780,7 +2774,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <div class="qa" id="ch7-s2-q5">
         <h4 class="q"><span class="qt">系统辐射校正的做法</span></h4>
         <div class="a">
-          <p class="val">镜头边缘亮度随视场角衰减</p>
+          <p class="val">镜头边缘亮度随视场角增大而衰减，需按余弦关系校正</p>
           <p class="val"><span class="fx">g′=<span class="fr"><span>g</span><span>cosθ</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
             <span class="sy">g′<span class="sy-t">：校正后的图像灰度值</span></span>
@@ -2793,7 +2787,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="qa-text">
         <h4 class="q"><span class="qt">大气校正的含义</span></h4>
         <div class="a">
-          <p class="val">去掉程辐射 Lp</p>
+          <p class="val">大气校正是从传感器接收的辐射中去掉程辐射 Lp</p>
         </div>
       
         </div>
@@ -2819,7 +2813,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
             <div class="qa" id="ch7-s2-q8">
         <h4 class="q"><span class="qt">几何畸变的含义</span></h4>
         <div class="a">
-          <p class="val">目标相对位置在图像中发生变化</p>
+          <p class="val">几何畸变是图像中目标的相对位置发生变化</p>
         </div>
       </div>
             <div class="qa" id="ch7-s2-q9">
@@ -2836,7 +2830,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 <div class="qa" id="ch7-s2-q8b">
         <h4 class="q"><span class="qt">几何校正的含义</span></h4>
         <div class="a">
-          <p class="val">纠正为符合地图投影的新图像</p>
+          <p class="val">几何校正是把存在几何畸变的图像纠正为符合地图投影的新图像</p>
         </div>
       </div>
       <div class="qa" id="ch7-s2-q10">
@@ -2854,38 +2848,18 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">②</span>双线性</p>
           <p class="val"><span class="ln">③</span>三次卷积</p>
         </div>
-        <figure class="qa-fig" id="qa-fig-7-7">
-        <div class="figbox">
-          <svg viewBox="0 0 720 336" role="img" aria-label="几何校正流程示意图：准备、输入、选取地面控制点、建立变换函数、逐像元位置变换、重采样、输出">
-<defs>
-  <marker id="f77" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-3)"/></marker>
-</defs>
-<rect x="36" y="24" width="376" height="32" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.5"/><text x="224" y="45" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">① 准备</text><path d="M224 56 V67" style="fill:none;stroke:var(--ink-3);stroke-width:1.7" marker-end="url(#f77)"/><rect x="36" y="67" width="376" height="32" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.5"/><text x="224" y="88" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">② 输入图像</text><path d="M224 99 V110" style="fill:none;stroke:var(--ink-3);stroke-width:1.7" marker-end="url(#f77)"/><rect x="36" y="110" width="376" height="32" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><text x="224" y="131" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">③ 选取地面控制点（GCP）</text><path d="M224 142 V153" style="fill:none;stroke:var(--ink-3);stroke-width:1.7" marker-end="url(#f77)"/><rect x="36" y="153" width="376" height="32" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><text x="224" y="174" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">④ 建立变换函数</text><path d="M224 185 V196" style="fill:none;stroke:var(--ink-3);stroke-width:1.7" marker-end="url(#f77)"/><rect x="36" y="196" width="376" height="32" style="fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.5"/><text x="224" y="217" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">⑤ 逐像元位置变换</text><path d="M224 228 V239" style="fill:none;stroke:var(--ink-3);stroke-width:1.7" marker-end="url(#f77)"/><rect x="36" y="239" width="376" height="32" style="fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.5"/><text x="224" y="260" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">⑥ 重采样</text><path d="M224 271 V282" style="fill:none;stroke:var(--ink-3);stroke-width:1.7" marker-end="url(#f77)"/><rect x="36" y="282" width="376" height="32" style="fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.5"/><text x="224" y="303" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">⑦ 输出</text>
-<rect x="458" y="84" width="238" height="184" style="fill:var(--paper-2);stroke:var(--cloud);stroke-width:1.6"/>
-<text x="577" y="112" text-anchor="middle" font-size="13.8" font-weight="700" style="fill:var(--ink-2)">多项式与重采样</text>
-<path d="M542 123 H612" style="stroke:var(--line-2);stroke-width:1.2;opacity:.8"/>
-<text x="474" y="146" font-size="12" style="fill:var(--ink-2)">n 次系数个数：(n+1)(n+2)/2</text>
-<text x="474" y="169" font-size="12" style="fill:var(--ink-2)">一次：6 个系数，至少 3 个 GCP</text>
-<text x="474" y="192" font-size="12" style="fill:var(--ink-2)">二次：12 个系数，至少 6 个 GCP</text>
-<text x="474" y="215" font-size="12" style="fill:var(--ink-3)">常用：二次多项式</text>
-<text x="474" y="244" font-size="12" style="fill:var(--ink-2)">重采样：最近邻 · 双线性 · 三次卷积</text>
-</svg>
-        </div>
-        <figcaption><span class="cap-t">几何校正的流程</span><span class="cap-d">先选取地面控制点建立变换函数，再逐像元变换并重采样；常用二次多项式，重采样可选最近邻、双线性或三次卷积</span></figcaption>
-      </figure>
-
-      </div>
+</div>
       <div class="qa" id="ch7-s2-q11">
         <h4 class="q"><span class="qt">GCP 的含义</span></h4>
         <div class="a">
-          <p class="val">地面控制点（GCP），两图均可辨认的同名像点</p>
+          <p class="val">GCP 是地面控制点，指两幅图像上均可辨认的同名像点</p>
         </div>
       </div>
       <div class="qa" id="ch7-s2-q12">
         <h4 class="q"><span class="qt">控制点的数量与选取原则</span></h4>
         <div class="a">
           <p class="pre"><b>数量：</b></p>
-          <p class="val">不低于系数个数，常用 3 倍</p>
+          <p class="val">控制点数量不低于系数个数，常用系数个数的 3 倍</p>
           <p class="pre gap"><b>选点：</b></p>
           <p class="val"><span class="ln">①</span>清晰</p>
           <p class="val"><span class="ln">②</span>分布均匀</p>
@@ -2901,24 +2875,24 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">数字图像增强各方法的效果</span></h4>
         <div class="a">
           <p class="pre"><b>对比度变换：</b></p>
-          <p class="val">拉开灰度分布</p>
+          <p class="val">能够拉开灰度分布</p>
           <p class="pre gap"><b>彩色变换：</b></p>
-          <p class="val">把波段赋色</p>
+          <p class="val">把不同波段分别赋予不同颜色</p>
           <p class="pre gap"><b>均值平滑：</b></p>
-          <p class="val">去噪但模糊</p>
+          <p class="val">能去噪，但会使图像模糊</p>
           <p class="pre gap"><b>中值滤波：</b></p>
-          <p class="val">去椒盐噪声且保边</p>
+          <p class="val">能去椒盐噪声，且保留边缘</p>
           <p class="pre gap"><b>Roberts/Sobel 算子：</b></p>
-          <p class="val">梯度突出边缘</p>
+          <p class="val">利用梯度突出边缘</p>
           <p class="pre gap"><b>定向检测：</b></p>
-          <p class="val">突出特定方向边界</p>
+          <p class="val">突出特定方向的边界</p>
           <p class="pre gap"><b>直方图均衡：</b></p>
-          <p class="val">整体增强反差</p>
+          <p class="val">整体增强图像反差</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-7-2">
         <div class="figbox">
-          <svg viewBox="-10 0 720 300" role="img" aria-label="直方图均衡化前后对比"><defs><marker id="f71" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><text x="164.0" y="44.0" font-size="15.6" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">原始图像：灰度集中、反差低</text><rect x="24.0" y="220.0" width="7.5" height="0.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="32.8" y="220.0" width="7.5" height="0.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="41.5" y="220.0" width="7.5" height="0.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="50.2" y="220.0" width="7.5" height="0.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="59.0" y="219.9" width="7.5" height="0.1" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="67.8" y="219.8" width="7.5" height="0.2" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="76.5" y="219.3" width="7.5" height="0.7" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="85.2" y="218.1" width="7.5" height="1.9" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="94.0" y="215.4" width="7.5" height="4.6" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="102.8" y="209.9" width="7.5" height="10.1" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="111.5" y="200.4" width="7.5" height="19.6" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="120.2" y="185.8" width="7.5" height="34.2" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="129.0" y="166.6" width="7.5" height="53.4" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="137.8" y="145.5" width="7.5" height="74.5" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="146.5" y="126.9" width="7.5" height="93.1" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="155.2" y="116.0" width="7.5" height="104.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="164.0" y="116.0" width="7.5" height="104.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="172.8" y="126.9" width="7.5" height="93.1" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="181.5" y="145.5" width="7.5" height="74.5" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="190.2" y="166.6" width="7.5" height="53.4" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="199.0" y="185.8" width="7.5" height="34.2" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="207.8" y="200.4" width="7.5" height="19.6" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="216.5" y="209.9" width="7.5" height="10.1" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="225.2" y="215.4" width="7.5" height="4.6" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="234.0" y="218.1" width="7.5" height="1.9" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="242.8" y="219.3" width="7.5" height="0.7" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="251.5" y="219.8" width="7.5" height="0.2" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="260.2" y="219.9" width="7.5" height="0.1" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="269.0" y="220.0" width="7.5" height="0.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="277.8" y="220.0" width="7.5" height="0.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="286.5" y="220.0" width="7.5" height="0.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="295.2" y="220.0" width="7.5" height="0.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><path d="M24 220 H304" style="stroke:var(--line-2);stroke-width:1.2"/><rect x="396.0" y="133.8" width="7.5" height="86.2" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="404.8" y="120.0" width="7.5" height="100.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="413.5" y="127.3" width="7.5" height="92.7" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="422.2" y="124.6" width="7.5" height="95.4" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="431.0" y="122.0" width="7.5" height="98.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="439.8" y="130.5" width="7.5" height="89.5" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="448.5" y="118.2" width="7.5" height="101.8" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="457.2" y="137.4" width="7.5" height="82.6" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="466.0" y="116.3" width="7.5" height="103.7" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="474.8" y="144.9" width="7.5" height="75.1" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="483.5" y="116.2" width="7.5" height="103.8" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="492.2" y="137.9" width="7.5" height="82.1" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="501.0" y="118.1" width="7.5" height="101.9" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="509.8" y="130.9" width="7.5" height="89.1" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="518.5" y="121.7" width="7.5" height="98.3" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="527.2" y="124.9" width="7.5" height="95.1" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="536.0" y="126.9" width="7.5" height="93.1" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="544.8" y="120.2" width="7.5" height="99.8" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="553.5" y="133.3" width="7.5" height="86.7" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="562.2" y="117.2" width="7.5" height="102.8" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="571.0" y="140.5" width="7.5" height="79.5" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="579.8" y="116.0" width="7.5" height="104.0" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="588.5" y="142.2" width="7.5" height="77.8" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="597.2" y="116.8" width="7.5" height="103.2" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="606.0" y="134.9" width="7.5" height="85.1" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="614.8" y="119.4" width="7.5" height="100.6" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="623.5" y="128.2" width="7.5" height="91.8" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="632.2" y="123.7" width="7.5" height="96.3" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="641.0" y="122.7" width="7.5" height="97.3" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="649.8" y="129.5" width="7.5" height="90.5" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="658.5" y="118.7" width="7.5" height="101.3" style="fill:var(--ink-2)" fill-opacity="0.55"/><rect x="667.2" y="136.3" width="7.5" height="83.7" style="fill:var(--ink-2)" fill-opacity="0.55"/><path d="M396 220 H676" style="stroke:var(--line-2);stroke-width:1.2"/><text x="536.0" y="44.0" font-size="15.6" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">均衡化后：灰度均匀、层次拉开</text><rect x="24" y="238" width="35" height="22" style="fill:rgb(70,70,70)"/><rect x="59" y="238" width="35" height="22" style="fill:rgb(78,78,78)"/><rect x="94" y="238" width="35" height="22" style="fill:rgb(86,86,86)"/><rect x="129" y="238" width="35" height="22" style="fill:rgb(94,94,94)"/><rect x="164" y="238" width="35" height="22" style="fill:rgb(102,102,102)"/><rect x="199" y="238" width="35" height="22" style="fill:rgb(110,110,110)"/><rect x="234" y="238" width="35" height="22" style="fill:rgb(118,118,118)"/><rect x="269" y="238" width="35" height="22" style="fill:rgb(126,126,126)"/><rect x="396" y="238" width="35" height="22" style="fill:rgb(0,0,0)"/><rect x="431" y="238" width="35" height="22" style="fill:rgb(36,36,36)"/><rect x="466" y="238" width="35" height="22" style="fill:rgb(72,72,72)"/><rect x="501" y="238" width="35" height="22" style="fill:rgb(109,109,109)"/><rect x="536" y="238" width="35" height="22" style="fill:rgb(145,145,145)"/><rect x="571" y="238" width="35" height="22" style="fill:rgb(182,182,182)"/><rect x="606" y="238" width="35" height="22" style="fill:rgb(218,218,218)"/><rect x="641" y="238" width="35" height="22" style="fill:rgb(255,255,255)"/><text x="24.0" y="278.0" font-size="14.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">灰度值 0~255</text><text x="396.0" y="278.0" font-size="14.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">灰度值 0~255</text><path d="M332 150 L368 150" style="stroke:var(--ink-3);stroke-width:1.6;fill:none" marker-end="url(#f71)"/><text x="350.0" y="138.0" font-size="14.4" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">均衡化</text></svg>
+          <svg viewBox="-10 0 720 300" role="img" aria-label="直方图均衡化前后对比"><defs><marker id="f71" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><linearGradient id="f72gl" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="304" y2="0"><stop offset="0" stop-color="#3b82c4"/><stop offset="0.28" stop-color="#1f7b7a"/><stop offset="0.52" stop-color="#2f8f6a"/><stop offset="0.75" stop-color="#d69a34"/><stop offset="1" stop-color="#c95a5a"/></linearGradient><linearGradient id="f72gr" gradientUnits="userSpaceOnUse" x1="396" y1="0" x2="676" y2="0"><stop offset="0" stop-color="#3b82c4"/><stop offset="0.28" stop-color="#1f7b7a"/><stop offset="0.52" stop-color="#2f8f6a"/><stop offset="0.75" stop-color="#d69a34"/><stop offset="1" stop-color="#c95a5a"/></linearGradient></defs><rect x="14" y="62" width="300" height="168" style="fill:var(--amber-soft);stroke:var(--amber);stroke-opacity:.3;stroke-width:1"/><rect x="388" y="62" width="300" height="168" style="fill:var(--teal-soft);stroke:var(--teal);stroke-opacity:.3;stroke-width:1"/><text x="164.0" y="44.0" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--rose)">原始图像：灰度集中、反差低</text><rect x="24.0" y="220.0" width="7.5" height="0.0" style="fill:url(#f72gl)"/><rect x="32.8" y="220.0" width="7.5" height="0.0" style="fill:url(#f72gl)"/><rect x="41.5" y="220.0" width="7.5" height="0.0" style="fill:url(#f72gl)"/><rect x="50.2" y="220.0" width="7.5" height="0.0" style="fill:url(#f72gl)"/><rect x="59.0" y="219.9" width="7.5" height="0.1" style="fill:url(#f72gl)"/><rect x="67.8" y="219.8" width="7.5" height="0.2" style="fill:url(#f72gl)"/><rect x="76.5" y="219.3" width="7.5" height="0.7" style="fill:url(#f72gl)"/><rect x="85.2" y="218.1" width="7.5" height="1.9" style="fill:url(#f72gl)"/><rect x="94.0" y="215.4" width="7.5" height="4.6" style="fill:url(#f72gl)"/><rect x="102.8" y="209.9" width="7.5" height="10.1" style="fill:url(#f72gl)"/><rect x="111.5" y="200.4" width="7.5" height="19.6" style="fill:url(#f72gl)"/><rect x="120.2" y="185.8" width="7.5" height="34.2" style="fill:url(#f72gl)"/><rect x="129.0" y="166.6" width="7.5" height="53.4" style="fill:url(#f72gl)"/><rect x="137.8" y="145.5" width="7.5" height="74.5" style="fill:url(#f72gl)"/><rect x="146.5" y="126.9" width="7.5" height="93.1" style="fill:url(#f72gl)"/><rect x="155.2" y="116.0" width="7.5" height="104.0" style="fill:url(#f72gl)"/><rect x="164.0" y="116.0" width="7.5" height="104.0" style="fill:url(#f72gl)"/><rect x="172.8" y="126.9" width="7.5" height="93.1" style="fill:url(#f72gl)"/><rect x="181.5" y="145.5" width="7.5" height="74.5" style="fill:url(#f72gl)"/><rect x="190.2" y="166.6" width="7.5" height="53.4" style="fill:url(#f72gl)"/><rect x="199.0" y="185.8" width="7.5" height="34.2" style="fill:url(#f72gl)"/><rect x="207.8" y="200.4" width="7.5" height="19.6" style="fill:url(#f72gl)"/><rect x="216.5" y="209.9" width="7.5" height="10.1" style="fill:url(#f72gl)"/><rect x="225.2" y="215.4" width="7.5" height="4.6" style="fill:url(#f72gl)"/><rect x="234.0" y="218.1" width="7.5" height="1.9" style="fill:url(#f72gl)"/><rect x="242.8" y="219.3" width="7.5" height="0.7" style="fill:url(#f72gl)"/><rect x="251.5" y="219.8" width="7.5" height="0.2" style="fill:url(#f72gl)"/><rect x="260.2" y="219.9" width="7.5" height="0.1" style="fill:url(#f72gl)"/><rect x="269.0" y="220.0" width="7.5" height="0.0" style="fill:url(#f72gl)"/><rect x="277.8" y="220.0" width="7.5" height="0.0" style="fill:url(#f72gl)"/><rect x="286.5" y="220.0" width="7.5" height="0.0" style="fill:url(#f72gl)"/><rect x="295.2" y="220.0" width="7.5" height="0.0" style="fill:url(#f72gl)"/><path d="M24 220 H304" style="stroke:var(--line-2);stroke-width:1.2"/><rect x="396.0" y="133.8" width="7.5" height="86.2" style="fill:url(#f72gr)"/><rect x="404.8" y="120.0" width="7.5" height="100.0" style="fill:url(#f72gr)"/><rect x="413.5" y="127.3" width="7.5" height="92.7" style="fill:url(#f72gr)"/><rect x="422.2" y="124.6" width="7.5" height="95.4" style="fill:url(#f72gr)"/><rect x="431.0" y="122.0" width="7.5" height="98.0" style="fill:url(#f72gr)"/><rect x="439.8" y="130.5" width="7.5" height="89.5" style="fill:url(#f72gr)"/><rect x="448.5" y="118.2" width="7.5" height="101.8" style="fill:url(#f72gr)"/><rect x="457.2" y="137.4" width="7.5" height="82.6" style="fill:url(#f72gr)"/><rect x="466.0" y="116.3" width="7.5" height="103.7" style="fill:url(#f72gr)"/><rect x="474.8" y="144.9" width="7.5" height="75.1" style="fill:url(#f72gr)"/><rect x="483.5" y="116.2" width="7.5" height="103.8" style="fill:url(#f72gr)"/><rect x="492.2" y="137.9" width="7.5" height="82.1" style="fill:url(#f72gr)"/><rect x="501.0" y="118.1" width="7.5" height="101.9" style="fill:url(#f72gr)"/><rect x="509.8" y="130.9" width="7.5" height="89.1" style="fill:url(#f72gr)"/><rect x="518.5" y="121.7" width="7.5" height="98.3" style="fill:url(#f72gr)"/><rect x="527.2" y="124.9" width="7.5" height="95.1" style="fill:url(#f72gr)"/><rect x="536.0" y="126.9" width="7.5" height="93.1" style="fill:url(#f72gr)"/><rect x="544.8" y="120.2" width="7.5" height="99.8" style="fill:url(#f72gr)"/><rect x="553.5" y="133.3" width="7.5" height="86.7" style="fill:url(#f72gr)"/><rect x="562.2" y="117.2" width="7.5" height="102.8" style="fill:url(#f72gr)"/><rect x="571.0" y="140.5" width="7.5" height="79.5" style="fill:url(#f72gr)"/><rect x="579.8" y="116.0" width="7.5" height="104.0" style="fill:url(#f72gr)"/><rect x="588.5" y="142.2" width="7.5" height="77.8" style="fill:url(#f72gr)"/><rect x="597.2" y="116.8" width="7.5" height="103.2" style="fill:url(#f72gr)"/><rect x="606.0" y="134.9" width="7.5" height="85.1" style="fill:url(#f72gr)"/><rect x="614.8" y="119.4" width="7.5" height="100.6" style="fill:url(#f72gr)"/><rect x="623.5" y="128.2" width="7.5" height="91.8" style="fill:url(#f72gr)"/><rect x="632.2" y="123.7" width="7.5" height="96.3" style="fill:url(#f72gr)"/><rect x="641.0" y="122.7" width="7.5" height="97.3" style="fill:url(#f72gr)"/><rect x="649.8" y="129.5" width="7.5" height="90.5" style="fill:url(#f72gr)"/><rect x="658.5" y="118.7" width="7.5" height="101.3" style="fill:url(#f72gr)"/><rect x="667.2" y="136.3" width="7.5" height="83.7" style="fill:url(#f72gr)"/><path d="M396 220 H676" style="stroke:var(--line-2);stroke-width:1.2"/><text x="536.0" y="44.0" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--teal)">均衡化后：灰度均匀、层次拉开</text><rect x="24" y="238" width="35" height="22" style="fill:rgb(70,70,70)"/><rect x="59" y="238" width="35" height="22" style="fill:rgb(78,78,78)"/><rect x="94" y="238" width="35" height="22" style="fill:rgb(86,86,86)"/><rect x="129" y="238" width="35" height="22" style="fill:rgb(94,94,94)"/><rect x="164" y="238" width="35" height="22" style="fill:rgb(102,102,102)"/><rect x="199" y="238" width="35" height="22" style="fill:rgb(110,110,110)"/><rect x="234" y="238" width="35" height="22" style="fill:rgb(118,118,118)"/><rect x="269" y="238" width="35" height="22" style="fill:rgb(126,126,126)"/><rect x="396" y="238" width="35" height="22" style="fill:rgb(0,0,0)"/><rect x="431" y="238" width="35" height="22" style="fill:rgb(36,36,36)"/><rect x="466" y="238" width="35" height="22" style="fill:rgb(72,72,72)"/><rect x="501" y="238" width="35" height="22" style="fill:rgb(109,109,109)"/><rect x="536" y="238" width="35" height="22" style="fill:rgb(145,145,145)"/><rect x="571" y="238" width="35" height="22" style="fill:rgb(182,182,182)"/><rect x="606" y="238" width="35" height="22" style="fill:rgb(218,218,218)"/><rect x="641" y="238" width="35" height="22" style="fill:rgb(255,255,255)"/><rect x="24" y="238" width="280" height="22" style="fill:none;stroke:var(--amber);stroke-width:1.3"/><text x="24.0" y="278.0" font-size="14.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">灰度值 0~255</text><rect x="396" y="238" width="280" height="22" style="fill:none;stroke:var(--teal);stroke-width:1.3"/><text x="396.0" y="278.0" font-size="14.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">灰度值 0~255</text><path d="M332 150 L368 150" style="stroke:var(--amber);stroke-width:1.8;fill:none" marker-end="url(#f71)"/><text x="350.0" y="138.0" font-size="14.4" text-anchor="middle" font-weight="600" style="fill:var(--amber)">均衡化</text></svg>
         </div>
         <figcaption><span class="cap-t">直方图均衡化</span><span class="cap-d">按累积分布重新分配灰度，使各灰度级出现的机会接近相等</span></figcaption>
       </figure>
@@ -2964,8 +2938,8 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="qa-text">
         <h4 class="q"><span class="qt">卷积的计算</span></h4>
         <div class="a">
-          <p class="val">3×3 窗口逐像元滑动</p>
-          <p class="val">均值模板 1/9，锐化模板中心 5、四周 −1</p>
+          <p class="val">3×3 窗口在图像上逐像元滑动，窗口内的灰度值与模板对应权重相乘后求和</p>
+          <p class="val">均值模板的 9 个权重均为 1/9；锐化模板中心权重为 5，四周权重为 −1</p>
           <p class="val"><span class="fx">R=Σw·z</span></p>
           <div class="syms" role="note" aria-label="式中符号">
             <span class="sy">R<span class="sy-t">：卷积输出值（模板响应）</span></span>
@@ -2977,7 +2951,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-7-4">
         <div class="figbox">
-          <svg viewBox="0 0 560 320" role="img" aria-label="3×3 卷积窗口与模板加权求和"><defs><marker id="f74" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><rect x="24" y="60" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="44" y="85.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">10</text><rect x="64" y="60" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="84" y="86" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">12</text><rect x="104" y="60" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="124" y="85.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">11</text><rect x="144" y="60" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="164" y="85.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">9</text><rect x="184" y="60" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="204" y="85.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">8</text><rect x="24" y="100" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="44" y="125.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">14</text><rect x="64" y="100" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="84" y="125.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">40</text><rect x="104" y="100" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="124" y="125.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">38</text><rect x="144" y="100" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="164" y="126" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">12</text><rect x="184" y="100" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="204" y="125.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">10</text><rect x="24" y="140" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="44" y="166" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">12</text><rect x="64" y="140" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="84" y="166" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">42</text><rect x="104" y="140" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="124" y="165.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">36</text><rect x="144" y="140" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="164" y="165.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">11</text><rect x="184" y="140" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="204" y="165.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">9</text><rect x="24" y="180" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="44" y="205.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">11</text><rect x="64" y="180" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="84" y="205.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">13</text><rect x="104" y="180" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="124" y="206" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">12</text><rect x="144" y="180" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="164" y="205.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">10</text><rect x="184" y="180" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="204" y="205.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">8</text><rect x="24" y="220" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="44" y="245.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">9</text><rect x="64" y="220" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="84" y="245.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">10</text><rect x="104" y="220" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="124" y="245.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">11</text><rect x="144" y="220" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="164" y="245.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">9</text><rect x="184" y="220" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="204" y="245.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">7</text><rect x="64" y="100" width="120" height="120" style="fill:var(--ink-2);fill-opacity:.07;stroke:var(--ink-2);stroke-width:2.2"/><rect x="282" y="100" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="302" y="125.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">1</text><rect x="322" y="100" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="342" y="125.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">1</text><rect x="362" y="100" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="382" y="125.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">1</text><rect x="282" y="140" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="302" y="165.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">1</text><rect x="322" y="140" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="342" y="165.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">1</text><rect x="362" y="140" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="382" y="165.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">1</text><rect x="282" y="180" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="302" y="205.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">1</text><rect x="322" y="180" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="342" y="205.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">1</text><rect x="362" y="180" width="40" height="40" style="fill:var(--paper);stroke:var(--line-2);stroke-width:.9"/><text x="382" y="205.5" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">1</text><text x="124" y="46" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">图像灰度值</text><text x="124" y="286" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">5×5 邻域中的 3×3 窗口</text><path d="M224 160 H281.3" style="stroke:var(--ink-3);stroke-width:1.2;fill:none" marker-end="url(#f74)"/><text x="342" y="86" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">模板（均值）</text><text x="342" y="248" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">每格权重 1/9</text><path d="M402 160 H458" style="stroke:var(--ink-3);stroke-width:1.2;fill:none" marker-end="url(#f74)"/><text x="466" y="152" font-size="16.8" text-anchor="start" font-weight="600" style="fill:var(--ink-2)">R = Σ w·z</text><text x="466" y="178" font-size="15" text-anchor="start" style="fill:var(--ink-2)">= 214 ÷ 9</text><text x="466" y="200" font-size="15" text-anchor="start" style="fill:var(--ink-2)">≈ 23.8</text><text x="280" y="314" font-size="13.8" text-anchor="middle" style="fill:var(--ink-2)">窗口逐像元滑动，得到整幅图像的新灰度</text></svg>
+          <svg viewBox="0 0 600 320" role="img" aria-label="3×3 卷积窗口与模板加权求和"><defs><marker id="f74a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="f74c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--green)"/></marker></defs><rect x="24" y="60" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="44" y="85.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">10</text><rect x="64" y="60" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="84" y="85.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">12</text><rect x="104" y="60" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="124" y="85.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">11</text><rect x="144" y="60" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="164" y="85.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">9</text><rect x="184" y="60" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="204" y="85.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">8</text><rect x="24" y="100" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="44" y="125.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">14</text><rect x="64" y="100" width="40" height="40" style="fill:var(--amber-soft);stroke:var(--amber);stroke-opacity:.5;stroke-width:1"/><text x="84" y="125.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--ink)">40</text><rect x="104" y="100" width="40" height="40" style="fill:var(--amber-soft);stroke:var(--amber);stroke-opacity:.5;stroke-width:1"/><text x="124" y="125.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--ink)">38</text><rect x="144" y="100" width="40" height="40" style="fill:var(--amber-soft);stroke:var(--amber);stroke-opacity:.5;stroke-width:1"/><text x="164" y="125.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--ink)">12</text><rect x="184" y="100" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="204" y="125.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">10</text><rect x="24" y="140" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="44" y="165.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">12</text><rect x="64" y="140" width="40" height="40" style="fill:var(--amber-soft);stroke:var(--amber);stroke-opacity:.5;stroke-width:1"/><text x="84" y="165.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--ink)">42</text><rect x="104" y="140" width="40" height="40" style="fill:var(--amber-soft);stroke:var(--amber);stroke-opacity:.5;stroke-width:1"/><text x="124" y="165.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--ink)">36</text><rect x="144" y="140" width="40" height="40" style="fill:var(--amber-soft);stroke:var(--amber);stroke-opacity:.5;stroke-width:1"/><text x="164" y="165.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--ink)">11</text><rect x="184" y="140" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="204" y="165.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">9</text><rect x="24" y="180" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="44" y="205.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">11</text><rect x="64" y="180" width="40" height="40" style="fill:var(--amber-soft);stroke:var(--amber);stroke-opacity:.5;stroke-width:1"/><text x="84" y="205.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--ink)">13</text><rect x="104" y="180" width="40" height="40" style="fill:var(--amber-soft);stroke:var(--amber);stroke-opacity:.5;stroke-width:1"/><text x="124" y="205.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--ink)">12</text><rect x="144" y="180" width="40" height="40" style="fill:var(--amber-soft);stroke:var(--amber);stroke-opacity:.5;stroke-width:1"/><text x="164" y="205.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--ink)">10</text><rect x="184" y="180" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="204" y="205.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">8</text><rect x="24" y="220" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="44" y="245.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">9</text><rect x="64" y="220" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="84" y="245.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">10</text><rect x="104" y="220" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="124" y="245.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">11</text><rect x="144" y="220" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="164" y="245.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">9</text><rect x="184" y="220" width="40" height="40" style="fill:var(--blue-soft);fill-opacity:.55;stroke:var(--blue);stroke-opacity:.32;stroke-width:1"/><text x="204" y="245.5" font-size="15" font-weight="500" text-anchor="middle" style="fill:var(--blue)">7</text><rect x="64" y="100" width="120" height="120" style="fill:none;stroke:var(--amber);stroke-width:2.6"/><text x="124" y="40" font-size="15.5" font-weight="650" text-anchor="middle" style="fill:var(--blue)">图像灰度值</text><text x="124" y="286" font-size="14.5" text-anchor="middle" style="fill:var(--ink-2)">5×5 邻域中的 3×3 窗口</text><path d="M224 160 H276" style="fill:none;stroke:var(--amber);stroke-width:1.8" marker-end="url(#f74a)"/><rect x="282" y="100" width="40" height="40" style="fill:var(--violet-soft);stroke:var(--violet);stroke-opacity:.42;stroke-width:1"/><text x="302" y="125.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--violet)">1</text><rect x="322" y="100" width="40" height="40" style="fill:var(--violet-soft);stroke:var(--violet);stroke-opacity:.42;stroke-width:1"/><text x="342" y="125.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--violet)">1</text><rect x="362" y="100" width="40" height="40" style="fill:var(--violet-soft);stroke:var(--violet);stroke-opacity:.42;stroke-width:1"/><text x="382" y="125.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--violet)">1</text><rect x="282" y="140" width="40" height="40" style="fill:var(--violet-soft);stroke:var(--violet);stroke-opacity:.42;stroke-width:1"/><text x="302" y="165.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--violet)">1</text><rect x="322" y="140" width="40" height="40" style="fill:var(--violet-soft);stroke:var(--violet);stroke-opacity:.42;stroke-width:1"/><text x="342" y="165.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--violet)">1</text><rect x="362" y="140" width="40" height="40" style="fill:var(--violet-soft);stroke:var(--violet);stroke-opacity:.42;stroke-width:1"/><text x="382" y="165.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--violet)">1</text><rect x="282" y="180" width="40" height="40" style="fill:var(--violet-soft);stroke:var(--violet);stroke-opacity:.42;stroke-width:1"/><text x="302" y="205.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--violet)">1</text><rect x="322" y="180" width="40" height="40" style="fill:var(--violet-soft);stroke:var(--violet);stroke-opacity:.42;stroke-width:1"/><text x="342" y="205.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--violet)">1</text><rect x="362" y="180" width="40" height="40" style="fill:var(--violet-soft);stroke:var(--violet);stroke-opacity:.42;stroke-width:1"/><text x="382" y="205.5" font-size="15" font-weight="650" text-anchor="middle" style="fill:var(--violet)">1</text><rect x="282" y="100" width="120" height="120" style="fill:none;stroke:var(--violet);stroke-width:2"/><text x="342" y="84" font-size="15.5" font-weight="650" text-anchor="middle" style="fill:var(--violet)">模板（均值）</text><text x="342" y="248" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--violet)">每格权重 1/9</text><path d="M402 160 H446" style="fill:none;stroke:var(--green);stroke-width:1.8" marker-end="url(#f74c)"/><rect x="452" y="110" width="132" height="110" style="fill:var(--green-soft);stroke:var(--green);stroke-width:1.4"/><text x="518" y="143" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--green)">R = Σ w·z</text><text x="518" y="169" font-size="14.5" text-anchor="middle" style="fill:var(--ink-2)">= 214 ÷ 9</text><rect x="464" y="183" width="108" height="27" style="fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.2"/><text x="518" y="202" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--rose)">≈ 23.8</text><text x="300" y="314" font-size="13.5" text-anchor="middle" style="fill:var(--ink-3)">窗口逐像元滑动，得到整幅图像的新灰度</text></svg>
         </div>
         <figcaption><span class="cap-t">卷积运算</span><span class="cap-d">窗口内 9 个权重各为 1/9，加权求和就是取邻域均值；窗口滑过整幅图，得到一幅平滑结果</span></figcaption>
       </figure>
@@ -5997,7 +5971,8 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 
 
 
-    var undoStack = [];
+    var undoStack = [], redoStack = [];
+    function clearRedo(){ redoStack = []; }
     function pushUndo(){
       undoStack.push(snapshot());
       if(undoStack.length > 60) undoStack.shift();
@@ -6008,16 +5983,16 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
     bar.id = 'anBar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', '文字笔记');
     var AN_COLORS = [['red', '红'], ['orange', '橙'], ['yellow', '黄'], ['cyan', '青'], ['blue', '蓝'], ['purple', '紫'], ['pink', '粉'], ['brown', '棕'], ['navy', '藏青'], ['maroon', '栗']];
     var anUlBtns = AN_COLORS.map(function(c){
-      return '<button type="button" class="an-lb an-uc-' + c[0] + '" data-act="ul" data-v="' + c[0] + '" title="' + c[1] + '色下划线" aria-label="' + c[1] + '色下划线"><svg viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4 H21" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>';
+      return '<button type="button" class="an-lb an-uc-' + c[0] + ' an-sw-' + c[0] + '" data-act="ul" data-v="' + c[0] + '" title="' + c[1] + '色下划线" aria-label="' + c[1] + '色下划线"><svg viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4 H21" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>';
     }).join('');
     var anWlBtns = AN_COLORS.map(function(c){
-      return '<button type="button" class="an-lb an-uc-' + c[0] + '" data-act="ul" data-v="wave-' + c[0] + '" title="' + c[1] + '色波浪线" aria-label="' + c[1] + '色波浪线"><svg viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4 Q3 1 5 4 T9 4 T13 4 T17 4 T21 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>';
+      return '<button type="button" class="an-lb an-uc-' + c[0] + ' an-sw-' + c[0] + '" data-act="ul" data-v="wave-' + c[0] + '" title="' + c[1] + '色波浪线" aria-label="' + c[1] + '色波浪线"><svg viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4 Q3 1 5 4 T9 4 T13 4 T17 4 T21 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>';
     }).join('');
     var anHlBtns = AN_COLORS.map(function(c){
       return '<button type="button" class="an-sw an-sw-' + c[0] + '" data-act="hl" data-v="' + c[0] + '" title="' + c[1] + '色底色" aria-label="' + c[1] + '色底色"></button>';
     }).join('');
     var anFgBtns = AN_COLORS.map(function(c){
-      return '<button type="button" class="an-fgb an-uc-' + c[0] + '" data-act="color" data-v="' + c[0] + '" title="' + c[1] + '色文字" aria-label="' + c[1] + '色文字"><span class="an-a an-a-' + c[0] + '">A</span></button>';
+      return '<button type="button" class="an-fgb an-uc-' + c[0] + ' an-sw-' + c[0] + '" data-act="color" data-v="' + c[0] + '" title="' + c[1] + '色文字" aria-label="' + c[1] + '色文字"><span class="an-a an-a-' + c[0] + '">A</span></button>';
     }).join('');
     bar.innerHTML =
       '<div class="an-row an-row-1">' +
@@ -6257,6 +6232,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         markSearch();
         return;
       }
+      clearRedo();
       reselect(segs);
       savedSegs = segs;
       refreshBar();
@@ -6279,6 +6255,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         markSearch();
         return;
       }
+      clearRedo();
       reselect(segs);
       savedSegs = segs;
       refreshBar();
@@ -6296,6 +6273,30 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         updateUndo();
         return;
       }
+      redoStack.push(before);
+      if(redoStack.length > 60) redoStack.shift();
+      updateUndo();
+      if(segs){
+        reselect(segs);
+        savedSegs = segs;
+        refreshBar();
+      } else hideBar();
+      markSearch();
+    }
+    function redo(){
+      if(!redoStack.length) return;
+      var before = snapshot();
+      var snap = redoStack.pop();
+      var segs = savedSegs ? savedSegs.slice() : null;
+      restoreSnapshot(snap);
+      if(!save()){
+        restoreSnapshot(before);
+        redoStack.push(snap);
+        updateUndo();
+        return;
+      }
+      undoStack.push(before);
+      if(undoStack.length > 60) undoStack.shift();
       updateUndo();
       if(segs){
         reselect(segs);
@@ -6324,7 +6325,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       });
       if(any){
         if(!save()){ failRollback(); return; }
-        updateUndo(); markSearch();
+        clearRedo(); updateUndo(); markSearch();
       } else { undoStack.pop(); updateUndo(); }
     }
 
@@ -6421,6 +6422,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           closeNote();
           return;
         }
+        clearRedo();
         closeNote();
         reselect(segs);
         savedSegs = segs;
@@ -6442,6 +6444,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           if(rendered.indexOf(t.it) < 0){ rendered.push(t.it); renderBlock(t.it); }
         });
         if(!save()){ failRollback(); return; }
+        clearRedo();
         markSearch();
       }
     });
@@ -6483,18 +6486,19 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
     addEventListener('keydown', function(e){
       if(e.altKey || e.shiftKey || e.isComposing || e.repeat) return;
       if(!(e.ctrlKey || e.metaKey)) return;
-      if(!e.key || e.key.toLowerCase() !== 'z') return;
+      var hk = e.key ? e.key.toLowerCase() : '';
+      if(hk !== 'z' && hk !== 'x') return;
       if(notePop && notePop.classList.contains('show')) return;
       var t = e.target;
       if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable || (t.closest && t.closest('[contenteditable="true"]')))) return;
       var active = document.activeElement;
       if(active && active !== document.body && active !== document.documentElement && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable || (active.closest && active.closest('[contenteditable="true"]')))) return;
       if(document.body.classList.contains('editing')) return;
-      if(!undoStack.length) return;
+      if(hk === 'z' ? !undoStack.length : !redoStack.length) return;
       e.preventDefault();
       e.stopPropagation();
       if(!bar.classList.contains('show')){ savedSegs = null; savedRect = null; }
-      undo();
+      if(hk === 'z') undo(); else redo();
     }, true);
     var AN_KEYS = {};
     '1234567890'.split('').forEach(function(k, i){ AN_KEYS[k] = { kind: 'ul', v: 'wave-' + AN_COLORS[i][0] }; });
