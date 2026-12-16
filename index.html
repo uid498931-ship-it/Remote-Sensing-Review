@@ -866,7 +866,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 <div class="scrim" id="scrim"></div>
 
 <aside class="side">
-  <input id="q" type="search" autocomplete="off" aria-label="搜索题目">
+  <input id="q" name="rsQaSearch" type="search" autocomplete="off" spellcheck="false" aria-label="搜索题目">
   <div id="hits" role="status" aria-live="polite"></div>
   <div class="side-tools" id="sideTools" role="toolbar" aria-label="侧栏工具">
     <button id="edToggle" type="button" aria-expanded="false" title="编辑内容，添加各级节点">编辑</button>
@@ -914,7 +914,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
   </div>
   <div id="noteBox" aria-label="全部笔记" hidden>
     <div class="fav-hd"><span>数目：<b id="noteCount">0</b></span></div>
-    <input id="noteSearch" type="search" autocomplete="off" aria-label="搜索笔记">
+    <input id="noteSearch" name="rsQaNoteSearch" type="search" autocomplete="off" spellcheck="false" aria-label="搜索笔记">
     <div id="noteList"></div>
   </div>
   <div id="dataBox" aria-label="数据备份" hidden>
@@ -951,27 +951,27 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
   </div>
   <div class="ai-settings" id="aiSettings" hidden>
     <label>连接方式
-      <select id="aiCfgProvider">
+      <select id="aiCfgProvider" name="rsQaAiProvider" autocomplete="off">
         <option value="local">本地 AI（OpenCode 服务）</option>
         <option value="api">API 接入（OpenAI 兼容）</option>
         <option value="mcp">MCP 服务（Streamable HTTP）</option>
       </select>
     </label>
     <div id="aiLocalFields">
-      <label>服务地址<input id="aiCfgLocalUrl" type="url" placeholder="http://127.0.0.1:28894"></label>
-      <label>服务密码<input id="aiCfgLocalPass" type="password" placeholder="必填：OpenCode service.json 中的 password"></label>
-      <label>模型（providerID/modelID）<input id="aiCfgModel" type="text" placeholder="providerID/modelID"></label>
+      <label>服务地址<input id="aiCfgLocalUrl" name="rsQaAiLocalUrl" type="url" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:28894"></label>
+      <label>服务密码<input id="aiCfgLocalPass" name="rsQaAiLocalPass" type="password" autocomplete="off" placeholder="必填：OpenCode service.json 中的 password"></label>
+      <label>模型（providerID/modelID）<input id="aiCfgModel" name="rsQaAiModel" type="text" autocomplete="off" spellcheck="false" placeholder="providerID/modelID"></label>
     </div>
     <div id="aiApiFields" hidden>
-      <label>API 地址<input id="aiCfgApiUrl" type="url" placeholder="https://api.openai.com/v1 或 http://127.0.0.1:8080/rs-qa/v1"></label>
-      <label>API Key<input id="aiCfgApiKey" type="password" placeholder="sk-...（本地免密钥接口可留空）"></label>
-      <label>模型<input id="aiCfgApiModel" type="text" placeholder="gpt-4o-mini / deepseek-chat"></label>
+      <label>API 地址<input id="aiCfgApiUrl" name="rsQaAiApiUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1 或 http://127.0.0.1:8080/rs-qa/v1"></label>
+      <label>API Key<input id="aiCfgApiKey" name="rsQaAiApiKey" type="password" autocomplete="off" placeholder="sk-...（本地免密钥接口可留空）"></label>
+      <label>模型<input id="aiCfgApiModel" name="rsQaAiApiModel" type="text" autocomplete="off" spellcheck="false" placeholder="gpt-4o-mini / deepseek-chat"></label>
     </div>
     <div id="aiMcpFields" hidden>
-      <label>MCP 端点<input id="aiCfgMcpUrl" type="url" placeholder="http://127.0.0.1:xxxx/mcp"></label>
-      <label>认证 Token（可选）<input id="aiCfgMcpToken" type="password" placeholder="Bearer token"></label>
-      <label>工具名（可选，留空自动选择）<input id="aiCfgMcpTool" type="text" placeholder="ask / chat / generate"></label>
-      <label>问题参数名（可选，留空自动推断）<input id="aiCfgMcpArg" type="text" placeholder="prompt"></label>
+      <label>MCP 端点<input id="aiCfgMcpUrl" name="rsQaAiMcpUrl" type="url" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:xxxx/mcp"></label>
+      <label>认证 Token（可选）<input id="aiCfgMcpToken" name="rsQaAiMcpToken" type="password" autocomplete="off" placeholder="Bearer token"></label>
+      <label>工具名（可选，留空自动选择）<input id="aiCfgMcpTool" name="rsQaAiMcpTool" type="text" autocomplete="off" spellcheck="false" placeholder="ask / chat / generate"></label>
+      <label>问题参数名（可选，留空自动推断）<input id="aiCfgMcpArg" name="rsQaAiMcpArg" type="text" autocomplete="off" spellcheck="false" placeholder="prompt"></label>
     </div>
     <div class="ai-set-row">
       <button type="button" id="aiCfgSave">保存</button>
@@ -984,7 +984,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
   <form class="ai-compose" id="aiForm">
     <div class="ai-resize" id="aiResize" role="separator" aria-orientation="horizontal" aria-label="上下拖动调整输入框高度" title="上下拖动调整输入框高度" tabindex="0"></div>
     <div class="ai-compose-row">
-      <textarea id="aiInput" rows="2" aria-label="向 AI 提问"></textarea>
+      <textarea id="aiInput" name="rsQaAiInput" rows="2" autocomplete="off" spellcheck="false" aria-label="向 AI 提问"></textarea>
       <button type="button" id="aiStop" hidden>停止</button>
     </div>
   </form>
@@ -1061,15 +1061,15 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">遥感的分类</span></h4>
         <div class="a">
           <p class="pre"><b>按平台：</b></p>
-          <p class="val"><span class="ln">①</span>地面</p>
-          <p class="val"><span class="ln">②</span>航空</p>
-          <p class="val"><span class="ln">③</span>航天</p>
-          <p class="val"><span class="ln">④</span>航宇</p>
+          <p class="val"><span class="ln">①</span>地面遥感</p>
+          <p class="val"><span class="ln">②</span>航空遥感</p>
+          <p class="val"><span class="ln">③</span>航天遥感</p>
+          <p class="val"><span class="ln">④</span>航宇遥感</p>
           <p class="pre gap"><b>按波段（光学、微波两大类）：</b></p>
-          <p class="val"><span class="ln">①</span>紫外：0.05–0.38 μm</p>
-          <p class="val"><span class="ln">②</span>可见光：0.38–0.76 μm</p>
-          <p class="val"><span class="ln">③</span>红外：0.76–1000 μm</p>
-          <p class="val"><span class="ln">④</span>微波：1 mm–1 m</p>
+          <p class="val"><span class="ln">①</span>紫外遥感：0.05–0.38 μm</p>
+          <p class="val"><span class="ln">②</span>可见光遥感：0.38–0.76 μm</p>
+          <p class="val"><span class="ln">③</span>红外遥感：0.76–1000 μm</p>
+          <p class="val"><span class="ln">④</span>微波遥感：1 mm–1 m</p>
           <p class="pre gap"><b>按工作方式：</b></p>
           <p class="val"><span class="ln">①</span>主动遥感</p>
           <p class="val"><span class="ln">②</span>被动遥感</p>
@@ -1077,8 +1077,8 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">①</span>成像遥感</p>
           <p class="val"><span class="ln">②</span>非成像遥感</p>
           <p class="pre gap"><b>按波段宽度：</b></p>
-          <p class="val"><span class="ln">①</span>高光谱：波段宽度 &lt;10 nm</p>
-          <p class="val"><span class="ln">②</span>常规：波段宽度 &gt;100 nm</p>
+          <p class="val"><span class="ln">①</span>高光谱遥感：波段宽度 &lt;10 nm</p>
+          <p class="val"><span class="ln">②</span>常规（宽波段）遥感：波段宽度 &gt;100 nm</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-1-3">
@@ -1807,7 +1807,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">光谱分辨率的含义</span></h4>
         <div class="a">
           <p class="val">能分辨的最小波长间隔/带宽</p>
-          <p class="val">多光谱：<br>带宽：约 100 nm<br>波段数：近 10 个<br>高光谱：<br>带宽：4–6 nm<br>波段数：数十至数百个</p>
+          <p class="val">多光谱传感器：<br>带宽：约 100 nm<br>波段数：近 10 个<br>高光谱传感器：<br>带宽：4–6 nm<br>波段数：数十至数百个</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-3-4">
@@ -3988,7 +3988,34 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
     refreshLayout();
     hits.classList.remove('show'); hits.textContent = '';
   }
+  function strayAiEndpoint(v){
+    var s = String(v || '').trim().replace(/\/+$/, '');
+    if(!s) return false;
+    if(/^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?\/(?:rs-qa|v\d+)(?:\/|$)/i.test(s)) return true;
+    var raw = null;
+    try{ raw = localStorage.getItem('rs-qa-ai-cfg-v1'); }catch(err){}
+    if(!raw) return false;
+    var c = null;
+    try{ c = JSON.parse(raw); }catch(err){ return false; }
+    if(!c || typeof c !== 'object') return false;
+    var urls = [c.apiUrl, c.localUrl, c.mcpUrl];
+    for(var i = 0; i < urls.length; i++){
+      var u = String(urls[i] || '').trim().replace(/\/+$/, '');
+      if(!u) continue;
+      if(s === u || s === u + '/chat/completions') return true;
+    }
+    return false;
+  }
+  function clearStraySearch(){
+    if(q && strayAiEndpoint(q.value)){
+      q.value = '';
+      resetFilter(); syncActive();
+      return true;
+    }
+    return false;
+  }
   q.addEventListener('input', function(){
+    if(clearStraySearch()) return;
     var v = q.value.trim();
     if(!v){ resetFilter(); syncActive(); return; }
     var terms = v.toLowerCase().split(/\s+/).filter(Boolean);
@@ -4025,6 +4052,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
   q.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){ q.value = ''; q.dispatchEvent(new Event('input')); }
   });
+  q.addEventListener('focus', function(){ setTimeout(clearStraySearch, 0); });
+  setTimeout(clearStraySearch, 0);
+  addEventListener('load', function(){ setTimeout(clearStraySearch, 0); });
 
   /* ---------- 短列表双栏 ---------- */
   [].slice.call(document.querySelectorAll('.a')).forEach(function(a){
@@ -5711,7 +5741,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 
     notePop = document.createElement('div');
     notePop.id = 'anNotePop'; notePop.setAttribute('role', 'dialog'); notePop.setAttribute('aria-label', '文字批注');
-    notePop.innerHTML = '<div class="an-np-h" id="anNpH">添加批注</div><textarea id="anNpText" placeholder="输入笔记内容…" aria-labelledby="anNpH"></textarea><div class="an-np-b"><button type="button" id="anNpDel">删除</button><button type="button" id="anNpCancel">取消</button><button type="button" id="anNpSave">保存</button></div>';
+    notePop.innerHTML = '<div class="an-np-h" id="anNpH">添加批注</div><textarea id="anNpText" name="rsQaNoteText" autocomplete="off" placeholder="输入笔记内容…" aria-labelledby="anNpH"></textarea><div class="an-np-b"><button type="button" id="anNpDel">删除</button><button type="button" id="anNpCancel">取消</button><button type="button" id="anNpSave">保存</button></div>';
     document.body.appendChild(notePop);
     npTitle = notePop.querySelector('#anNpH');
     npTa = notePop.querySelector('#anNpText');
