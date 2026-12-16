@@ -225,16 +225,8 @@ body.editing .chapter .num:hover,body.editing .sec > h3 .sn:hover{text-decoratio
   margin:0 .14em;line-height:1.15;font-size:.84em}
 .a .fx .fr > span:first-child{border-bottom:1.2px solid currentColor;padding:0 .32em .06em}
 .a .fx .fr > span:last-child{padding:.04em .32em 0}
-.a .syms{
-  margin:.04em 0 .44em;padding:.12em 0 .12em .74em;
-  border-left:2px solid var(--line-2);
-  color:var(--ink-2);font-size:.9em;line-height:1.55;
-}
+.a .syms{margin:0 0 .08em;line-height:1.8}
 .a .syms .sy{display:block}
-.a .syms .sy b{
-  color:var(--ink);font-weight:650;
-  font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,var(--serif);
-}
 .a .cols{display:block;margin:.1em 0}
 .a .cols p.val{margin:0}
 
@@ -724,8 +716,6 @@ html[data-theme="dark"] #anNotePop #anNpDel{color:#ff9182}
   body{font-size:11pt;line-height:1.7;background:#fff;color:#000}
   a{color:#000;text-decoration:none}
   .a .fx{background:none;color:#000}
-  .a .syms{border-left-color:#000;color:#000}
-  .a .syms .sy b{color:#000}
 }
 
 /* ---------- AI 右侧栏 ---------- */
@@ -1226,10 +1216,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">振源发出的电磁振荡在空间传播，是横波</p>
           <p class="val"><span class="fx">v=λf=c=3×10⁸ m/s</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>v</b>：电磁波传播速度</span>
-            <span class="sy"><b>λ</b>：波长</span>
-            <span class="sy"><b>f</b>：频率</span>
-            <span class="sy"><b>c</b>：真空中光速（3×10⁸ m/s）</span>
+            <span class="sy">v：电磁波传播速度</span>
+            <span class="sy">λ：波长</span>
+            <span class="sy">f：频率</span>
+            <span class="sy">c：真空中光速（3×10⁸ m/s）</span>
           </div>
           <p class="pre gap"><b>电磁辐射：</b></p>
           <p class="val">辐射、吸收、反射、透射等能量传递过程</p>
@@ -1307,29 +1297,29 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">描述黑体辐射随波长与温度的分布</p>
           <p class="val"><span class="fx">M(λ,T)=<span class="fr"><span>2πhc²</span><span>λ⁵</span></span>·<span class="fr"><span>1</span><span>e<sup>hc/λkT</sup>−1</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>M</b>：黑体光谱辐射出射度（随波长与温度分布的辐射出射度）</span>
-            <span class="sy"><b>λ</b>：波长</span>
-            <span class="sy"><b>T</b>：绝对温度</span>
-            <span class="sy"><b>h</b>：普朗克常数</span>
-            <span class="sy"><b>c</b>：真空光速</span>
-            <span class="sy"><b>k</b>：玻尔兹曼常数</span>
-            <span class="sy"><b>e</b>：自然对数的底</span>
-            <span class="sy"><b>π</b>：圆周率</span>
+            <span class="sy">M：黑体光谱辐射出射度（随波长与温度分布的辐射出射度）</span>
+            <span class="sy">λ：波长</span>
+            <span class="sy">T：绝对温度</span>
+            <span class="sy">h：普朗克常数</span>
+            <span class="sy">c：真空光速</span>
+            <span class="sy">k：玻尔兹曼常数</span>
+            <span class="sy">e：自然对数的底</span>
+            <span class="sy">π：圆周率</span>
           </div>
           <p class="pre gap"><b>斯特藩–玻尔兹曼定律：</b></p>
           <p class="val">黑体总辐射出射度与绝对温度的四次方成正比，用于由辐射求温度（热红外测温、热岛）</p>
           <p class="val"><span class="fx">M=σT⁴</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>M</b>：黑体总辐射出射度</span>
-            <span class="sy"><b>σ</b>：斯特藩–玻尔兹曼常数（5.67×10⁻⁸ W·m⁻²·K⁻⁴）</span>
-            <span class="sy"><b>T</b>：绝对温度</span>
+            <span class="sy">M：黑体总辐射出射度</span>
+            <span class="sy">σ：斯特藩–玻尔兹曼常数（5.67×10⁻⁸ W·m⁻²·K⁻⁴）</span>
+            <span class="sy">T：绝对温度</span>
           </div>
           <p class="pre gap"><b>维恩位移定律：</b></p>
           <p class="val">峰值波长与绝对温度成反比，用于由峰值波长反推温度</p>
           <p class="val"><span class="fx">λ<sub>max</sub>·T=2898 μm·K</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>λ<sub>max</sub></b>：辐射出射度峰值对应的波长（峰值波长）</span>
-            <span class="sy"><b>T</b>：绝对温度</span>
+            <span class="sy">λ<sub>max</sub>：辐射出射度峰值对应的波长（峰值波长）</span>
+            <span class="sy">T：绝对温度</span>
           </div>
           <p class="pre gap"><b>应用：</b></p>
           <p class="val"><span class="ln">①</span>太阳：0.47 μm→6150 K</p>
@@ -1408,15 +1398,15 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">黑体、灰体、选择性辐射体的判断</span></h4>
         <div class="a">
           <p class="pre"><b>黑体：</b></p>
-          <p class="val">ε=1</p>
+          <p class="val"><span class="fx">ε=1</span></p>
           <p class="pre gap"><b>灰体：</b></p>
-          <p class="val">ε=常数&lt;1，发射率不随波长变化</p>
+          <p class="val"><span class="fx">ε=常数&lt;1</span>，发射率不随波长变化</p>
           <p class="pre gap"><b>选择性辐射体：</b></p>
-          <p class="val">ελ 随波长变化且&lt;1，多数真实地物属此类</p>
+          <p class="val"><span class="fx">ελ&lt;1</span>，且随波长变化，多数真实地物属此类</p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>ε</b>：发射率（比辐射率）</span>
-            <span class="sy"><b>ελ</b>：波长为 λ 时的光谱发射率（光谱比辐射率）</span>
-            <span class="sy"><b>λ</b>：波长</span>
+            <span class="sy">ε：发射率（比辐射率）</span>
+            <span class="sy">ελ：波长为 λ 时的光谱发射率（光谱比辐射率）</span>
+            <span class="sy">λ：波长</span>
           </div>
           <p class="pre gap"><b>判断：</b></p>
           <p class="val"><span class="ln">①</span>看发射率是否随波长变化</p>
@@ -1469,7 +1459,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre"><b>衰减主因：</b></p>
           <p class="val">80 km 以下的均匀层大气</p>
           <p class="pre gap"><b>影响占比：</b></p>
-          <p class="val">反射约 30%<br>吸收约 17%<br>散射约 22%<br>另有折射</p>
+          <p class="val">・ 反射约 30%<br>・ 吸收约 17%<br>・ 散射约 22%<br>・ 另有折射</p>
           <p class="pre gap"><b>云的影响：</b></p>
           <p class="val">云层反射对各波段都强烈，遥感一般选无云天气</p>
         </div>
@@ -1480,27 +1470,27 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="a">
           <p class="pre"><b>瑞利散射：</b></p>
           <p class="val">粒径远小于波长，短波散射强，天空呈蓝，图像偏蓝、对比度下降</p>
-          <p class="val">d&lt;λ/10，γ∝1/λ⁴</p>
+          <p class="val"><span class="fx">d&lt;λ/10，γ∝1/λ⁴</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>d</b>：散射粒子直径（粒径）</span>
-            <span class="sy"><b>λ</b>：入射光波长</span>
-            <span class="sy"><b>γ</b>：散射系数</span>
+            <span class="sy">d：散射粒子直径（粒径）</span>
+            <span class="sy">λ：入射光波长</span>
+            <span class="sy">γ：散射系数</span>
           </div>
           <p class="pre gap"><b>米氏散射：</b></p>
           <p class="val">粒径与波长相当，烟、雾、气溶胶使红外也受影响，霾天模糊</p>
-          <p class="val">d≈λ，γ∝1/λ²</p>
+          <p class="val"><span class="fx">d≈λ，γ∝1/λ²</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>d</b>：散射粒子直径（粒径）</span>
-            <span class="sy"><b>λ</b>：入射光波长</span>
-            <span class="sy"><b>γ</b>：散射系数</span>
+            <span class="sy">d：散射粒子直径（粒径）</span>
+            <span class="sy">λ：入射光波长</span>
+            <span class="sy">γ：散射系数</span>
           </div>
           <p class="pre gap"><b>非选择性散射：</b></p>
           <p class="val">云、雨滴散射与波长无关，云呈白色，是可见光—红外遥感的严重障碍</p>
-          <p class="val">d≫λ，γ 与波长无关</p>
+          <p class="val"><span class="fx">d≫λ</span>，γ 与波长无关</p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>d</b>：散射粒子直径（粒径）</span>
-            <span class="sy"><b>λ</b>：入射光波长</span>
-            <span class="sy"><b>γ</b>：散射系数</span>
+            <span class="sy">d：散射粒子直径（粒径）</span>
+            <span class="sy">λ：入射光波长</span>
+            <span class="sy">γ：散射系数</span>
           </div>
         </div>
       
@@ -1587,17 +1577,17 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">反射、吸收、透射的能量关系</span></h4>
         <div class="a">
           <p class="pre gap"><b>透明体：</b></p>
-          <p class="val">ρ+α+τ=1</p>
+          <p class="val"><span class="fx">ρ+α+τ=1</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>ρ</b>：反射率</span>
-            <span class="sy"><b>α</b>：吸收率</span>
-            <span class="sy"><b>τ</b>：透射率</span>
+            <span class="sy">ρ：反射率</span>
+            <span class="sy">α：吸收率</span>
+            <span class="sy">τ：透射率</span>
           </div>
           <p class="pre gap"><b>不透明体：</b></p>
-          <p class="val">ρ+α=1</p>
+          <p class="val"><span class="fx">ρ+α=1</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>ρ</b>：反射率</span>
-            <span class="sy"><b>α</b>：吸收率</span>
+            <span class="sy">ρ：反射率</span>
+            <span class="sy">α：吸收率</span>
           </div>
         </div>
       </div>
@@ -1605,12 +1595,12 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">反射率</span></h4>
         <div class="a">
           <p class="val">地物反射能量占入射总能量的百分比</p>
-          <p class="val">ρ=反射能量/入射总能量×100%</p>
+          <p class="val"><span class="fx">ρ=反射能量/入射总能量×100%</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>ρ</b>：反射率（反射能量占入射总能量的百分比）</span>
+            <span class="sy">ρ：反射率（反射能量占入射总能量的百分比）</span>
           </div>
           <p class="pre gap"><b>影响因素：</b></p>
-          <p class="val">物体性质<br>表面状况<br>波长<br>入射角</p>
+          <p class="val">・ 物体性质<br>・ 表面状况<br>・ 波长<br>・ 入射角</p>
         </div>
       </div>
       <div class="qa" id="ch2-s4-q18b">
@@ -1840,7 +1830,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">光的三原色：红、绿、蓝</p>
           <p class="pre gap"><b>互补色：</b></p>
           <p class="val">混合得白或灰</p>
-          <p class="val">红—青<br>绿—品红<br>蓝—黄</p>
+          <p class="val">・ 红—青<br>・ 绿—品红<br>・ 蓝—黄</p>
           <p class="pre gap"><b>中间色：</b></p>
           <p class="val">非互补色不等量混合</p>
         </div>
@@ -2009,9 +1999,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">③</span>线对数（线对/mm）</p>
           <p class="val"><span class="fx">D=H·θ</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>D</b>：地面分辨单元尺寸（像元对应的地面大小）</span>
-            <span class="sy"><b>H</b>：遥感平台高度</span>
-            <span class="sy"><b>θ</b>：瞬时视场角（取弧度）</span>
+            <span class="sy">D：地面分辨单元尺寸（像元对应的地面大小）</span>
+            <span class="sy">H：遥感平台高度</span>
+            <span class="sy">θ：瞬时视场角（取弧度）</span>
           </div>
         </div>
         </div>
@@ -2101,10 +2091,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">道路热容量小，升温快、降温快</p>
           <p class="val"><span class="fx">M=εσT⁴</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>M</b>：辐射出射度</span>
-            <span class="sy"><b>ε</b>：发射率（比辐射率）</span>
-            <span class="sy"><b>σ</b>：斯特藩–玻尔兹曼常数</span>
-            <span class="sy"><b>T</b>：绝对温度</span>
+            <span class="sy">M：辐射出射度</span>
+            <span class="sy">ε：发射率（比辐射率）</span>
+            <span class="sy">σ：斯特藩–玻尔兹曼常数</span>
+            <span class="sy">T：绝对温度</span>
           </div>
         </div>
       </div>
@@ -2132,10 +2122,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">入射角越小，距离分辨率越差</p>
           <p class="val"><span class="fx">ρ<sub>r</sub>=<span class="fr"><span>cτ</span><span>2 sinθ</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>ρ<sub>r</sub></b>：距离分辨率</span>
-            <span class="sy"><b>c</b>：光速</span>
-            <span class="sy"><b>τ</b>：脉冲持续期（脉冲宽度）</span>
-            <span class="sy"><b>θ</b>：入射角（波束偏离铅垂线的角度）</span>
+            <span class="sy">ρ<sub>r</sub>：距离分辨率</span>
+            <span class="sy">c：光速</span>
+            <span class="sy">τ：脉冲持续期（脉冲宽度）</span>
+            <span class="sy">θ：入射角（波束偏离铅垂线的角度）</span>
           </div>
         </div>
         </div>
@@ -2183,15 +2173,15 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">合成孔径雷达与距离无关</p>
           <p class="val">真实孔径雷达：<span class="fx">ρ<sub>a</sub>=<span class="fr"><span>λR</span><span>l</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>ρ<sub>a</sub></b>：方位分辨率</span>
-            <span class="sy"><b>λ</b>：雷达波长</span>
-            <span class="sy"><b>R</b>：天线到像元的斜距</span>
-            <span class="sy"><b>l</b>：天线真实孔径（长度）</span>
+            <span class="sy">ρ<sub>a</sub>：方位分辨率</span>
+            <span class="sy">λ：雷达波长</span>
+            <span class="sy">R：天线到像元的斜距</span>
+            <span class="sy">l：天线真实孔径（长度）</span>
           </div>
           <p class="val">合成孔径雷达：<span class="fx">ρ<sub>a</sub>=<span class="fr"><span>l</span><span>2</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>ρ<sub>a</sub></b>：方位分辨率</span>
-            <span class="sy"><b>l</b>：天线真实孔径（长度）</span>
+            <span class="sy">ρ<sub>a</sub>：方位分辨率</span>
+            <span class="sy">l：天线真实孔径（长度）</span>
           </div>
           <p class="pre gap"><b>真实孔径雷达 vs 合成孔径雷达：</b></p>
           <p class="val">真实孔径雷达靠加长天线</p>
@@ -2242,9 +2232,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">②</span>垂直投影与距离无关，比例尺统一</p>
           <p class="val">中心投影：<span class="fx"><span class="fr"><span>1</span><span>M</span></span>=<span class="fr"><span>f</span><span>H</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>M</b>：比例尺分母（1/M 为像片比例尺）</span>
-            <span class="sy"><b>f</b>：焦距</span>
-            <span class="sy"><b>H</b>：航高</span>
+            <span class="sy">M：比例尺分母（1/M 为像片比例尺）</span>
+            <span class="sy">f：焦距</span>
+            <span class="sy">H：航高</span>
           </div>
           <p class="pre gap"><b>投影面倾斜：</b></p>
           <p class="val"><span class="ln">①</span>中心投影比例尺与相对位置都变，产生倾斜误差</p>
@@ -2315,33 +2305,33 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">水平像片、平坦地区，比例尺由焦距与航高决定</p>
           <p class="val"><span class="fx"><span class="fr"><span>1</span><span>M</span></span>=<span class="fr"><span>f</span><span>H</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>M</b>：比例尺分母（1/M 为像片比例尺）</span>
-            <span class="sy"><b>f</b>：焦距</span>
-            <span class="sy"><b>H</b>：航高</span>
+            <span class="sy">M：比例尺分母（1/M 为像片比例尺）</span>
+            <span class="sy">f：焦距</span>
+            <span class="sy">H：航高</span>
           </div>
           <p class="pre gap"><b>不平坦地区：</b></p>
           <p class="val">高出基准面（+h）比例尺变大，低于基准面（−h）比例尺变小</p>
           <p class="val"><span class="fx"><span class="fr"><span>1</span><span>M</span></span>=<span class="fr"><span>f</span><span>(H<sub>0</sub>±h)</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>M</b>：比例尺分母（1/M 为像片比例尺）</span>
-            <span class="sy"><b>f</b>：焦距</span>
-            <span class="sy"><b>H<sub>0</sub></b>：基准面航高</span>
-            <span class="sy"><b>h</b>：相对基准面的高差</span>
-            <span class="sy"><b>±</b>：高于基准面取加号，低于基准面取减号</span>
+            <span class="sy">M：比例尺分母（1/M 为像片比例尺）</span>
+            <span class="sy">f：焦距</span>
+            <span class="sy">H<sub>0</sub>：基准面航高</span>
+            <span class="sy">h：相对基准面的高差</span>
+            <span class="sy">±：高于基准面取加号，低于基准面取减号</span>
           </div>
           <p class="pre gap"><b>倾斜像片：</b></p>
           <p class="val">取像片上两段无穷小线段求平均</p>
           <p class="val"><span class="fx"><span class="fr"><span>1</span><span>M</span></span>=½(<span class="fr"><span>d<sub>1</sub></span><span>D<sub>1</sub></span></span>+<span class="fr"><span>d<sub>2</sub></span><span>D<sub>2</sub></span></span>)</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>M</b>：比例尺分母（1/M 为像片比例尺）</span>
-            <span class="sy"><b>d<sub>1</sub></b>：第一段像片线段长度</span>
-            <span class="sy"><b>D<sub>1</sub></b>：第一段对应的地面线段长度</span>
-            <span class="sy"><b>d<sub>2</sub></b>：第二段像片线段长度</span>
-            <span class="sy"><b>D<sub>2</sub></b>：第二段对应的地面线段长度</span>
+            <span class="sy">M：比例尺分母（1/M 为像片比例尺）</span>
+            <span class="sy">d<sub>1</sub>：第一段像片线段长度</span>
+            <span class="sy">D<sub>1</sub>：第一段对应的地面线段长度</span>
+            <span class="sy">d<sub>2</sub>：第二段像片线段长度</span>
+            <span class="sy">D<sub>2</sub>：第二段对应的地面线段长度</span>
           </div>
           <p class="pre gap"><b>例：</b></p>
           <p class="val">f（焦距）=210 mm、H（航高）=4200 m</p>
-          <p class="val">比例尺：1/M=1:20000</p>
+          <p class="val">比例尺：<span class="fx">1/M=1:20000</span></p>
         </div>
       </div>
             <div class="qa pair" id="ch4-s2-q6">
@@ -2390,10 +2380,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">地形起伏引起的像点位移（投影差）</p>
           <p class="val"><span class="fx">δ=<span class="fr"><span>r·h</span><span>H</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>δ</b>：地形起伏引起的像点位移（投影差）</span>
-            <span class="sy"><b>r</b>：像点距像主点的距离</span>
-            <span class="sy"><b>h</b>：地面点相对基准面的高差</span>
-            <span class="sy"><b>H</b>：航高</span>
+            <span class="sy">δ：地形起伏引起的像点位移（投影差）</span>
+            <span class="sy">r：像点距像主点的距离</span>
+            <span class="sy">h：地面点相对基准面的高差</span>
+            <span class="sy">H：航高</span>
           </div>
           <p class="pre gap"><b>分布规律：</b></p>
           <p class="val"><span class="ln">①</span>与 r、h 成正比，与 H 成反比</p>
@@ -2403,10 +2393,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">由投影差反求目标高度</p>
           <p class="val"><span class="fx">h=<span class="fr"><span>Hδ</span><span>r</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>h</b>：地面点相对基准面的高差</span>
-            <span class="sy"><b>H</b>：航高</span>
-            <span class="sy"><b>δ</b>：地形起伏引起的像点位移（投影差）</span>
-            <span class="sy"><b>r</b>：像点距像主点的距离</span>
+            <span class="sy">h：地面点相对基准面的高差</span>
+            <span class="sy">H：航高</span>
+            <span class="sy">δ：地形起伏引起的像点位移（投影差）</span>
+            <span class="sy">r：像点距像主点的距离</span>
           </div>
         </div>
         </div>
@@ -2423,22 +2413,22 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="a">
           <p class="pre"><b>左右视差：</b></p>
           <p class="val">像对上同名地物点的横坐标差</p>
-          <p class="val">P=x<sub>1</sub>−x<sub>2</sub>，ΔP=P<sub>C</sub>−P<sub>A</sub></p>
+          <p class="val"><span class="fx">P=x<sub>1</sub>−x<sub>2</sub>，ΔP=P<sub>C</sub>−P<sub>A</sub></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>P</b>：左右视差（像对上同名地物点的横坐标差）</span>
-            <span class="sy"><b>x<sub>1</sub></b>：同名地物点在左像片上的横坐标</span>
-            <span class="sy"><b>x<sub>2</sub></b>：同名地物点在右像片上的横坐标</span>
-            <span class="sy"><b>ΔP</b>：左右视差较</span>
-            <span class="sy"><b>P<sub>C</sub></b>：C 点的左右视差</span>
-            <span class="sy"><b>P<sub>A</sub></b>：A 点的左右视差</span>
+            <span class="sy">P：左右视差（像对上同名地物点的横坐标差）</span>
+            <span class="sy">x<sub>1</sub>：同名地物点在左像片上的横坐标</span>
+            <span class="sy">x<sub>2</sub>：同名地物点在右像片上的横坐标</span>
+            <span class="sy">ΔP：左右视差较</span>
+            <span class="sy">P<sub>C</sub>：C 点的左右视差</span>
+            <span class="sy">P<sub>A</sub>：A 点的左右视差</span>
           </div>
           <p class="pre gap"><b>高差：</b></p>
           <p class="val"><span class="fx">h=<span class="fr"><span>ΔP·H<sub>A</sub></span><span>b+ΔP</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>h</b>：C 点相对 A 点的高差</span>
-            <span class="sy"><b>ΔP</b>：左右视差较</span>
-            <span class="sy"><b>H<sub>A</sub></b>：基准点 A 的航高（或平均航高）</span>
-            <span class="sy"><b>b</b>：像片上的摄影基线长</span>
+            <span class="sy">h：C 点相对 A 点的高差</span>
+            <span class="sy">ΔP：左右视差较</span>
+            <span class="sy">H<sub>A</sub>：基准点 A 的航高（或平均航高）</span>
+            <span class="sy">b：像片上的摄影基线长</span>
           </div>
           <p class="pre gap"><b>算例：</b></p>
           <p class="val">ΔP（左右视差较）=−6.4 mm，h（高差）≈−355.6 m</p>
@@ -2471,14 +2461,14 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">③</span>轨道高度：35786 km</p>
           <p class="val"><span class="ln">④</span>倾角：0°</p>
           <p class="val"><span class="ln">⑤</span>覆盖范围：约 40%</p>
-          <p class="val"><span class="ln">⑥</span>特点：<br>连续观测<br>高纬地区畸变大</p>
-          <p class="val"><span class="ln">⑦</span>常用领域：<br>气象<br>通信<br>广播卫星</p>
+          <p class="val"><span class="ln">⑥</span>特点：<br>・ 连续观测<br>・ 高纬地区畸变大</p>
+          <p class="val"><span class="ln">⑦</span>常用领域：<br>・ 气象<br>・ 通信<br>・ 广播卫星</p>
           <p class="pre gap"><b>太阳同步轨道：</b></p>
           <p class="val"><span class="ln">①</span>轨道面转动角速度与地球公转角速度相同，轨道面与地心—日心连线的夹角保持不变</p>
           <p class="val"><span class="ln">②</span>倾角：接近 90°（实际约 98°）</p>
           <p class="val"><span class="ln">③</span>轨道周期：90~100 min</p>
           <p class="val"><span class="ln">④</span>覆盖范围：全球</p>
-          <p class="val"><span class="ln">⑤</span>过境特点：<br>同一地方时<br>同一方向过境<br>光照一致</p>
+          <p class="val"><span class="ln">⑤</span>过境特点：<br>・ 同一地方时<br>・ 同一方向过境<br>・ 光照一致</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-5-2">
@@ -2513,20 +2503,20 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">Landsat、SPOT、高分系列的轨道特点</span></h4>
         <div class="a">
           <p class="pre"><b>Landsat：</b></p>
-          <p class="val"><span class="ln">①</span>Landsat 1~3 号：<br>轨道高度：远地点 918 km／近地点 905 km<br>倾角：99.2°<br>轨道周期：103.3 min<br>重返周期：18 天</p>
-          <p class="val"><span class="ln">②</span>Landsat 4/5/7/8/9 号：<br>轨道高度：705 km（平均）<br>倾角：98.2°<br>轨道周期：98.9 min<br>重返周期：16 天</p>
+          <p class="val"><span class="ln">①</span>Landsat 1~3 号：<br>・ 轨道高度：远地点 918 km／近地点 905 km<br>・ 倾角：99.2°<br>・ 轨道周期：103.3 min<br>・ 重返周期：18 天</p>
+          <p class="val"><span class="ln">②</span>Landsat 4/5/7/8/9 号：<br>・ 轨道高度：705 km（平均）<br>・ 倾角：98.2°<br>・ 轨道周期：98.9 min<br>・ 重返周期：16 天</p>
           <p class="val"><span class="ln">③</span>幅宽：185 km</p>
           <p class="val"><span class="ln">④</span>降交点地方时：9:45~10:00</p>
           <p class="pre gap"><b>SPOT：</b></p>
-          <p class="val"><span class="ln">①</span>轨道高度：832 km<br>倾角：98.7°<br>轨道周期：101.46 min<br>重返周期：26 天<br>降交点地方时：10:30</p>
-          <p class="val"><span class="ln">②</span>HRV 传感器幅宽：60 km<br>成像特点：可倾斜拍摄立体像对</p>
+          <p class="val"><span class="ln">①</span>轨道高度：832 km<br>・ 倾角：98.7°<br>・ 轨道周期：101.46 min<br>・ 重返周期：26 天<br>・ 降交点地方时：10:30</p>
+          <p class="val"><span class="ln">②</span>HRV 传感器幅宽：60 km<br>・ 成像特点：可倾斜拍摄立体像对</p>
           <p class="pre gap"><b>高分系列：</b></p>
-          <p class="val"><span class="ln">①</span>GF-1：<br>全色分辨率：2 m<br>多光谱分辨率：8 m<br>宽幅分辨率：16 m</p>
-          <p class="val"><span class="ln">②</span>GF-2：<br>全色分辨率：1 m<br>多光谱分辨率：4 m</p>
+          <p class="val"><span class="ln">①</span>GF-1：<br>・ 全色分辨率：2 m<br>・ 多光谱分辨率：8 m<br>・ 宽幅分辨率：16 m</p>
+          <p class="val"><span class="ln">②</span>GF-2：<br>・ 全色分辨率：1 m<br>・ 多光谱分辨率：4 m</p>
           <p class="val"><span class="ln">③</span>GF-3：C 波段合成孔径雷达（C-SAR）</p>
           <p class="val"><span class="ln">④</span>GF-4：静止轨道</p>
           <p class="val"><span class="ln">⑤</span>GF-5：高光谱成像</p>
-          <p class="val"><span class="ln">⑥</span>GF-6：<br>全色分辨率：2 m<br>多光谱分辨率：8 m<br>宽幅分辨率：16 m</p>
+          <p class="val"><span class="ln">⑥</span>GF-6：<br>・ 全色分辨率：2 m<br>・ 多光谱分辨率：8 m<br>・ 宽幅分辨率：16 m</p>
           <p class="val"><span class="ln">⑦</span>GF-7：立体测绘</p>
         </div>
       </div>
@@ -2548,8 +2538,8 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">⑥</span>波段 6（热红外）：10.4~12.5 μm（空间分辨率 120 m）</p>
           <p class="val"><span class="ln">⑦</span>波段 7（短波红外）：2.08~2.35 μm</p>
           <p class="pre gap"><b>分辨率：</b></p>
-          <p class="val"><span class="ln">①</span>TM：<br>除热红外外：30 m<br>TM6 热红外：120 m</p>
-          <p class="val"><span class="ln">②</span>ETM+：<br>全色：15 m<br>ETM+6 热红外：60 m</p>
+          <p class="val"><span class="ln">①</span>TM：<br>・ 除热红外外：30 m<br>・ TM6 热红外：120 m</p>
+          <p class="val"><span class="ln">②</span>ETM+：<br>・ 全色：15 m<br>・ ETM+6 热红外：60 m</p>
         </div>
       </div>
     </section>
@@ -2683,8 +2673,8 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">直方图形态与图像质量的关系</span></h4>
         <div class="a">
           <p class="pre"><b>质量判断：</b></p>
-          <p class="val"><span class="ln">①</span>正态分布：<br>反差适中<br>层次丰富<br>质量高</p>
-          <p class="val"><span class="ln">②</span>偏态分布：<br>偏亮或偏暗<br>层次少<br>质量差</p>
+          <p class="val"><span class="ln">①</span>正态分布：<br>・ 反差适中<br>・ 层次丰富<br>・ 质量高</p>
+          <p class="val"><span class="ln">②</span>偏态分布：<br>・ 偏亮或偏暗<br>・ 层次少<br>・ 质量差</p>
           <p class="pre gap"><b>典型形态：</b></p>
           <p class="val"><span class="ln">①</span>偏暗</p>
           <p class="val"><span class="ln">②</span>偏亮</p>
@@ -2709,9 +2699,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">镜头边缘亮度随视场角衰减</p>
           <p class="val"><span class="fx">g′=<span class="fr"><span>g</span><span>cosθ</span></span></span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>g′</b>：校正后的图像灰度值</span>
-            <span class="sy"><b>g</b>：原始图像灰度值</span>
-            <span class="sy"><b>θ</b>：像点成像时光线与主光轴的夹角</span>
+            <span class="sy">g′：校正后的图像灰度值</span>
+            <span class="sy">g：原始图像灰度值</span>
+            <span class="sy">θ：像点成像时光线与主光轴的夹角</span>
           </div>
         </div>
       </div>
@@ -2813,7 +2803,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre"><b>数量：</b></p>
           <p class="val">不低于系数个数，常用 3 倍</p>
           <p class="pre gap"><b>选点：</b></p>
-          <p class="val">清晰<br>分布均匀<br>道路/边界交点<br>避开阴影与混合像元</p>
+          <p class="val">・ 清晰<br>・ 分布均匀<br>・ 道路/边界交点<br>・ 避开阴影与混合像元</p>
         </div>
       </div>
     </section>
@@ -2860,7 +2850,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">②</span>TM3（红）→绿（G）</p>
           <p class="val"><span class="ln">③</span>TM2（绿）→蓝（B）</p>
           <p class="pre gap"><b>其他组合：</b></p>
-          <p class="val">TM5,4,3（地质，依次为短波红外、近红外、红）<br>TM7,4,1（构造，依次为短波红外、近红外、蓝）</p>
+          <p class="val">・ TM5,4,3（地质，依次为短波红外、近红外、红）<br>・ TM7,4,1（构造，依次为短波红外、近红外、蓝）</p>
         </div>
       </div>
     </section>
@@ -2890,10 +2880,10 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">均值模板 1/9，锐化模板中心 5、四周 −1</p>
           <p class="val"><span class="fx">R=Σw·z</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>R</b>：卷积输出值（模板响应）</span>
-            <span class="sy"><b>Σ</b>：窗口内求和</span>
-            <span class="sy"><b>w</b>：模板权重</span>
-            <span class="sy"><b>z</b>：窗口内像元的灰度值</span>
+            <span class="sy">R：卷积输出值（模板响应）</span>
+            <span class="sy">Σ：窗口内求和</span>
+            <span class="sy">w：模板权重</span>
+            <span class="sy">z：窗口内像元的灰度值</span>
           </div>
         </div>
         </div>
@@ -2930,15 +2920,15 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">比值植被指数，近红外与红波段之比</p>
           <p class="val">计算式：<span class="fx">TM4/TM3</span></p>
           <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>TM4</b>：近红外波段的反射率（或亮度值）</span>
-            <span class="sy"><b>TM3</b>：红光波段的反射率（或亮度值）</span>
+            <span class="sy">TM4：近红外波段的反射率（或亮度值）</span>
+            <span class="sy">TM3：红光波段的反射率（或亮度值）</span>
           </div>
           <p class="pre gap"><b>NDVI：</b></p>
           <p class="val">归一化植被指数，可部分消除光照与地形影响</p>
           <p class="val"><span class="fx"><span class="fr"><span>TM4−TM3</span><span>TM4+TM3</span></span></span></p>
                     <div class="syms" role="note" aria-label="式中符号">
-            <span class="sy"><b>TM4</b>：近红外波段的反射率（或亮度值）</span>
-            <span class="sy"><b>TM3</b>：红光波段的反射率（或亮度值）</span>
+            <span class="sy">TM4：近红外波段的反射率（或亮度值）</span>
+            <span class="sy">TM3：红光波段的反射率（或亮度值）</span>
           </div>
         </div>
       </div>
@@ -2984,7 +2974,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">间接标志</span></h4>
         <div class="a">
           <p class="pre"><b>间接标志：</b></p>
-          <p class="val">由水系/地貌推断地质<br>由植被/岩性推断土壤<br>由建筑密度推断人口</p>
+          <p class="val">・ 由水系/地貌推断地质<br>・ 由植被/岩性推断土壤<br>・ 由建筑密度推断人口</p>
           <p class="pre gap"><b>案例：</b></p>
           <p class="val">由停车场、空旷场地及其位置推断学校</p>
         </div>
