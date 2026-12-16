@@ -10,7 +10,7 @@
 :root{
   --paper:#fbfaf6; --paper-2:#f3f1ea; --ink:#1c1d1a; --ink-2:#3f4039; --ink-3:#67685f;
   --line:#e2ded2; --line-2:#d3cec0; --accent:#34383b; --accent-soft:#e8eaeb;
-  --amber:#8a5a1e; --amber-soft:#f7efdf; --blue:#2a5470; --blue-soft:#e9eef3; --rose:#9a4c61; --rose-soft:#f7ebee; --violet:#6b4d94; --violet-soft:#f1ecf8; --cloud:#5f7688;
+  --amber:#8a5a1e; --amber-soft:#f7efdf; --blue:#2a5470; --blue-soft:#e9eef3; --rose:#9a4c61; --rose-soft:#f7ebee; --violet:#6b4d94; --violet-soft:#f1ecf8; --cloud:#5f7688; --green:#2f8f6a; --green-soft:#e8f3ef; --teal:#1f7b7a; --teal-soft:#e4f2f1;
   --shadow:0 1px 2px rgba(40,38,30,.05),0 8px 24px rgba(40,38,30,.05);
   --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,Georgia,serif;
@@ -27,7 +27,7 @@
 html[data-theme="dark"]{
   --paper:#171816; --paper-2:#1e201d; --ink:#e7e6e0; --ink-2:#b8b7ae; --ink-3:#8a897f;
   --line:#2c2e2a; --line-2:#3a3c37; --accent:#c3c9cc; --accent-soft:#23272a;
-  --amber:#d3a464; --amber-soft:#2c2419; --blue:#8ab4cd; --blue-soft:#1d272e; --rose:#e39aa8; --rose-soft:#2e2024; --violet:#bea4e4; --violet-soft:#262033; --cloud:#9fb6c7;
+  --amber:#d3a464; --amber-soft:#2c2419; --blue:#8ab4cd; --blue-soft:#1d272e; --rose:#e39aa8; --rose-soft:#2e2024; --violet:#bea4e4; --violet-soft:#262033; --cloud:#9fb6c7; --green:#7cc7a8; --green-soft:#1c2b25; --teal:#7fc7c6; --teal-soft:#1a2a29;
   --shadow:0 1px 2px rgba(0,0,0,.3);
   --sb-a:#33363a;--sb-b:#4a4e53;--sb-h:#63686e;
   --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b8b7ae' stroke-width='1.5'/%3E%3C/svg%3E");
@@ -225,6 +225,16 @@ body.editing .chapter .num:hover,body.editing .sec > h3 .sn:hover{text-decoratio
   margin:0 .14em;line-height:1.15;font-size:.84em}
 .a .fx .fr > span:first-child{border-bottom:1.2px solid currentColor;padding:0 .32em .06em}
 .a .fx .fr > span:last-child{padding:.04em .32em 0}
+.a .syms{
+  margin:.04em 0 .44em;padding:.12em 0 .12em .74em;
+  border-left:2px solid var(--line-2);
+  color:var(--ink-2);font-size:.9em;line-height:1.55;
+}
+.a .syms .sy{display:block}
+.a .syms .sy b{
+  color:var(--ink);font-weight:650;
+  font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,var(--serif);
+}
 .a .cols{display:block;margin:.1em 0}
 .a .cols p.val{margin:0}
 
@@ -383,26 +393,6 @@ body.focus #fxBar{display:flex}
 #fxBar .fx-sel-opt{padding:6px 10px;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
 #fxBar .fx-sel-opt.hi,#fxBar .fx-sel-opt:hover{background:var(--paper-2);color:var(--ink)}
 #fxBar .fx-sel-opt.on{color:var(--accent);font-weight:600}
-
-/* ---------- 侧边栏收起 ---------- */
-.side{transition:transform .2s ease}
-main{transition:margin-left .2s ease}
-body.side-min .side{transform:translateX(-100%)}
-body.side-min main{margin-left:0}
-#sideHandle{
-  position:fixed;top:50%;left:calc(var(--side-w) - 13px);transform:translateY(-50%);z-index:55;
-  width:26px;height:44px;padding:0;border-radius:0;border:1px solid var(--line-2);
-  background:var(--paper);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;
-  box-shadow:var(--shadow);transition:left .2s ease,color .15s ease,border-color .15s ease;
-}
-#sideHandle::before{
-  content:"";width:7px;height:7px;border-left:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
-  transform:translateX(2.5px) rotate(45deg);transition:transform .2s ease;
-}
-body.side-min #sideHandle{left:6px}
-body.side-min #sideHandle::before{transform:translateX(-2.5px) rotate(-135deg)}
-#sideHandle:hover{color:var(--accent);border-color:var(--accent)}
-body.focus #sideHandle{display:none!important}
 
 /* ---------- 测试（填空式） ---------- */
 #cardBtn:focus-visible{outline:none}
@@ -686,7 +676,6 @@ html[data-theme="dark"] #anNotePop #anNpDel{color:#ff9182}
   .topbar{display:flex;position:fixed;top:0;left:0;right:0;height:52px;z-index:54;align-items:center;gap:8px;padding:0 12px;background:var(--paper);border-bottom:1px solid var(--line)}
   .tb-title{display:block;font-weight:650;font-size:15px;letter-spacing:.02em}
   #burger{display:grid;place-items:center;width:36px;height:36px;padding:0;border:none;background:none;color:var(--ink);font-size:18px;cursor:pointer}
-  #sideHandle{display:none!important}
   .side{top:52px;height:calc(100vh - 52px);width:88vw;max-width:320px;transform:translateX(-100%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.18)}
   .side nav a.sub span,.side nav a.q3{white-space:normal}
   body.nav .side{transform:none}
@@ -727,7 +716,7 @@ html[data-theme="dark"] #anNotePop #anNpDel{color:#ff9182}
   .cd-foot button{padding:8px 22px;font-size:13.5px}
 }
 @media print{
-  .fav-btn,#favBox,.side,.topbar,#burger,#fxBar,#focusBtn,#cardBtn,#cardDeck,#sideHandle,#anBar,#anNotePop{display:none!important}
+  .fav-btn,#favBox,.side,.topbar,#burger,#fxBar,#focusBtn,#cardBtn,#cardDeck,#anBar,#anNotePop{display:none!important}
   main{margin:0;padding:0}
   .wrap{max-width:none;padding-left:0}
   .chapter{break-before:page}
@@ -735,6 +724,8 @@ html[data-theme="dark"] #anNotePop #anNpDel{color:#ff9182}
   body{font-size:11pt;line-height:1.7;background:#fff;color:#000}
   a{color:#000;text-decoration:none}
   .a .fx{background:none;color:#000}
+  .a .syms{border-left-color:#000;color:#000}
+  .a .syms .sy b{color:#000}
 }
 
 /* ---------- AI 右侧栏 ---------- */
@@ -751,21 +742,8 @@ main{transition:margin-left .2s ease,margin-right .2s ease,padding-left .2s ease
 @media(min-width:1360px){
   body.ai-open main{margin-right:var(--ai-w);padding-left:24px;padding-right:24px}
 }
-#aiHandle{
-  position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:59;
-  width:26px;height:44px;padding:0;border:1px solid var(--line-2);border-radius:0;
-  background:var(--paper);color:var(--ink-2);font-size:0;cursor:pointer;box-shadow:var(--shadow);
-  display:grid;place-items:center;transition:right .2s ease,color .15s ease,border-color .15s ease;
-}
-#aiHandle::before{
-  content:"";width:7px;height:7px;border-left:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
-  transform:translateX(2.5px) rotate(45deg);transition:transform .2s ease;
-}
-body.ai-open #aiHandle{right:calc(var(--ai-w) - 13px)}
-body.ai-open #aiHandle::before{transform:translateX(-2.5px) rotate(-135deg)}
-#aiHandle:hover{color:var(--accent);border-color:var(--accent)}
 .ai-scrim{display:none}
-body.focus .ai-side,body.focus #aiHandle,body.focus .ai-scrim{display:none!important}
+body.focus .ai-side,body.focus .ai-scrim{display:none!important}
 body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding:0!important}
 @media(min-width:641px){
   html.ai-open:not(:has(body.focus)){scrollbar-width:none;-ms-overflow-style:none}
@@ -853,7 +831,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
   .ai-head{padding:9px 8px 8px 10px}
 }
 @media print{
-  .ai-side,.ai-scrim,#aiHandle{display:none!important}
+  .ai-side,.ai-scrim{display:none!important}
   body.ai-open main{margin-right:0!important;padding-left:0!important;padding-right:0!important}
 }
 
@@ -941,10 +919,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
     <a href="#ch8"><b>第八章</b><span>图像解译</span></a>
   </nav>
 </aside>
-<button id="sideHandle" type="button" title="收起侧边栏" aria-label="收起侧边栏" aria-controls="toc" aria-expanded="true"></button>
-
 <div class="ai-scrim" id="aiScrim"></div>
-<button id="aiHandle" type="button" title="展开 AI 问答" aria-label="展开 AI 问答"></button>
 <aside class="ai-side" id="aiSide" aria-label="AI 问答">
   <div class="ai-head">
     <div class="ai-model" id="aiModel" aria-live="polite"></div>
@@ -1053,7 +1028,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-1-1">
         <div class="figbox">
-          <svg viewBox="0 0 720 252" role="img" aria-label="遥感过程七个环节流程图"><defs><marker id="f11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><rect x="16" y="30" width="154" height="76" style="fill:var(--amber-soft);stroke:var(--amber)"/><text x="28" y="55" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--ink)"><tspan style="fill:var(--ink-2);font-weight:700">①</tspan> 辐射源</text><text x="28" y="75" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">太阳（主要）</text><text x="28" y="91" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">或地物自身</text><rect x="194" y="30" width="154" height="76" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="206" y="55" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--ink)"><tspan style="fill:var(--ink-2);font-weight:700">②</tspan> 穿越大气</text><text x="206" y="75" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">吸收17%·散射22%</text><text x="206" y="91" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">反射约 30%</text><rect x="372" y="30" width="154" height="76" style="fill:var(--rose-soft);stroke:var(--rose)"/><text x="384" y="55" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--ink)"><tspan style="fill:var(--ink-2);font-weight:700">③</tspan> 地物反射</text><text x="384" y="75" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">反射、发射电磁波</text><text x="384" y="91" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">形成地物波谱</text><rect x="550" y="30" width="154" height="76" style="fill:var(--violet-soft);stroke:var(--violet)"/><text x="562" y="55" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--ink)"><tspan style="fill:var(--ink-2);font-weight:700">④</tspan> 传感器获取</text><text x="562" y="75" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">平台搭载传感器</text><text x="562" y="91" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">记录辐射能量</text><rect x="194" y="170" width="154" height="76" style="fill:var(--rose-soft);stroke:var(--rose)"/><text x="206" y="195" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--ink)"><tspan style="fill:var(--ink-2);font-weight:700">⑦</tspan> 资料应用</text><text x="206" y="215" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">资源·环境·灾害</text><text x="206" y="231" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">城市·农业</text><rect x="372" y="170" width="154" height="76" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="384" y="195" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--ink)"><tspan style="fill:var(--ink-2);font-weight:700">⑥</tspan> 分析判读</text><text x="384" y="215" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">目视解译</text><text x="384" y="231" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">计算机分类</text><rect x="550" y="170" width="154" height="76" style="fill:var(--amber-soft);stroke:var(--amber)"/><text x="562" y="195" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--ink)"><tspan style="fill:var(--ink-2);font-weight:700">⑤</tspan> 传输与处理</text><text x="562" y="215" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">地面站接收</text><text x="562" y="231" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">辐射/几何校正</text><path d="M170 68 H194" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f11)"/><path d="M348 68 H372" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f11)"/><path d="M526 68 H550" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f11)"/><path d="M627 106 V170" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f11)"/><path d="M550 208 H526" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f11)"/><path d="M372 208 H348" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f11)"/><path d="M194 208 H100 V106" style="stroke:var(--ink-3);stroke-width:1.2;fill:none;stroke-dasharray:5 4" marker-end="url(#f11)"/><text x="108.0" y="160.0" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">循环观测</text></svg>
+          <svg viewBox="0 0 720 252" role="img" aria-label="遥感过程七个环节流程图"><defs><marker id="f11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><rect x="16" y="30" width="154" height="76" style="fill:var(--amber-soft);stroke:var(--amber)"/><text x="28" y="55" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--amber)"><tspan style="fill:var(--amber);font-weight:700">①</tspan> 辐射源</text><text x="28" y="75" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">太阳（主要）</text><text x="28" y="91" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">或地物自身</text><rect x="194" y="30" width="154" height="76" style="fill:var(--amber-soft);stroke:var(--amber)"/><text x="206" y="55" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--amber)"><tspan style="fill:var(--amber);font-weight:700">②</tspan> 穿越大气</text><text x="206" y="75" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">吸收17%·散射22%</text><text x="206" y="91" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">反射约 30%</text><rect x="372" y="30" width="154" height="76" style="fill:var(--amber-soft);stroke:var(--amber)"/><text x="384" y="55" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--amber)"><tspan style="fill:var(--amber);font-weight:700">③</tspan> 地物反射</text><text x="384" y="75" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">反射、发射电磁波</text><text x="384" y="91" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">形成地物波谱</text><rect x="550" y="30" width="154" height="76" style="fill:var(--amber-soft);stroke:var(--amber)"/><text x="562" y="55" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--amber)"><tspan style="fill:var(--amber);font-weight:700">④</tspan> 传感器获取</text><text x="562" y="75" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">平台搭载传感器</text><text x="562" y="91" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">记录辐射能量</text><rect x="194" y="170" width="154" height="76" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="206" y="195" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--blue)"><tspan style="fill:var(--blue);font-weight:700">⑦</tspan> 资料应用</text><text x="206" y="215" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">资源·环境·灾害</text><text x="206" y="231" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">城市·农业</text><rect x="372" y="170" width="154" height="76" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="384" y="195" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--blue)"><tspan style="fill:var(--blue);font-weight:700">⑥</tspan> 分析判读</text><text x="384" y="215" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">目视解译</text><text x="384" y="231" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">计算机分类</text><rect x="550" y="170" width="154" height="76" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="562" y="195" font-size="16" text-anchor="start" font-weight="600" style="fill:var(--blue)"><tspan style="fill:var(--blue);font-weight:700">⑤</tspan> 传输与处理</text><text x="562" y="215" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">地面站接收</text><text x="562" y="231" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">辐射/几何校正</text><path d="M170 68 H194" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f11)"/><path d="M348 68 H372" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f11)"/><path d="M526 68 H550" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f11)"/><path d="M627 106 V170" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f11)"/><path d="M550 208 H526" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f11)"/><path d="M372 208 H348" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f11)"/><path d="M194 208 H100 V106" style="stroke:var(--ink-3);stroke-width:1.2;fill:none;stroke-dasharray:5 4" marker-end="url(#f11)"/><text x="108.0" y="160.0" font-size="13.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">循环观测</text></svg>
         </div>
         <figcaption><span class="cap-t">遥感过程的七个环节</span><span class="cap-d">①~④ 是电磁波上行光路，⑤~⑦ 是数据流</span></figcaption>
       </figure>
@@ -1107,7 +1082,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-1-4">
         <div class="figbox">
-          <svg viewBox="0 0 720 260" role="img" aria-label="被动遥感与主动遥感示意图"><defs><marker id="fm16a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="fm16b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker><marker id="fm16c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker><marker id="fm16d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><line x1="360" y1="24" x2="360" y2="244" style="stroke:var(--line-2);stroke-width:1.2;stroke-linecap:round"/><text x="30" y="44" font-size="16" font-weight="700" style="fill:var(--ink)">被动遥感</text><text x="388" y="44" font-size="16" font-weight="700" style="fill:var(--ink)">主动遥感</text><circle cx="78" cy="86" r="20" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><text x="78" y="91.2" font-size="14" text-anchor="middle" style="fill:var(--ink-2)">太阳</text><path d="M84.3 104.98 L135.64 196" style="stroke:var(--amber);stroke-width:2;fill:none" marker-end="url(#fm16a)"/><path d="M139.11 196 L275.74 90" style="stroke:var(--blue);stroke-width:2;fill:none" marker-end="url(#fm16b)"/><rect x="246" y="52" width="108" height="38" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="300" y="76.5" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">被动传感器</text><rect x="32" y="196" width="298" height="28" style="fill:var(--amber-soft);stroke:var(--amber)"/><text x="181" y="214.5" font-size="14" text-anchor="middle" style="fill:var(--ink-2)">地物 / 地表</text><rect x="486" y="52" width="108" height="38" style="fill:var(--violet-soft);stroke:var(--violet)"/><text x="540" y="76.5" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">主动传感器</text><path d="M522 90 L522 196" style="stroke:var(--ink-2);stroke-width:2;fill:none" marker-end="url(#fm16c)"/><path d="M558 196 L558 90" style="stroke:var(--ink-2);stroke-width:2;fill:none" marker-end="url(#fm16d)"/><text x="512" y="144" font-size="13" text-anchor="end" style="fill:var(--ink-3)">发射</text><text x="568" y="144" font-size="13" text-anchor="start" style="fill:var(--ink-3)">回波</text><rect x="392" y="196" width="298" height="28" style="fill:var(--amber-soft);stroke:var(--amber)"/><text x="541" y="214.5" font-size="14" text-anchor="middle" style="fill:var(--ink-2)">地物 / 地表</text></svg>
+          <svg viewBox="0 0 720 260" role="img" aria-label="被动遥感与主动遥感示意图"><defs><marker id="fm16a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="fm16b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker><marker id="fm16c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--violet)"/></marker><marker id="fm16d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--violet)"/></marker></defs><line x1="360" y1="24" x2="360" y2="244" style="stroke:var(--line-2);stroke-width:1.2;stroke-linecap:round"/><text x="30" y="44" font-size="16" font-weight="700" style="fill:var(--ink)">被动遥感</text><text x="388" y="44" font-size="16" font-weight="700" style="fill:var(--ink)">主动遥感</text><circle cx="78" cy="86" r="20" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><text x="78" y="91.2" font-size="14" text-anchor="middle" style="fill:var(--ink-2)">太阳</text><path d="M84.3 104.98 L135.64 196" style="stroke:var(--amber);stroke-width:2;fill:none" marker-end="url(#fm16a)"/><path d="M139.11 196 L275.74 90" style="stroke:var(--blue);stroke-width:2;fill:none" marker-end="url(#fm16b)"/><rect x="246" y="52" width="108" height="38" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="300" y="76.5" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">被动传感器</text><rect x="32" y="196" width="298" height="28" style="fill:var(--paper-2);stroke:var(--cloud)"/><text x="181" y="214.5" font-size="14" text-anchor="middle" style="fill:var(--ink-2)">地物 / 地表</text><rect x="486" y="52" width="108" height="38" style="fill:var(--violet-soft);stroke:var(--violet)"/><text x="540" y="76.5" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">主动传感器</text><path d="M522 90 L522 196" style="stroke:var(--violet);stroke-width:2;fill:none" marker-end="url(#fm16c)"/><path d="M558 196 L558 90" style="stroke:var(--violet);stroke-width:2;fill:none" marker-end="url(#fm16d)"/><text x="512" y="144" font-size="13" text-anchor="end" style="fill:var(--violet)">发射</text><text x="568" y="144" font-size="13" text-anchor="start" style="fill:var(--violet)">回波</text><rect x="392" y="196" width="298" height="28" style="fill:var(--paper-2);stroke:var(--cloud)"/><text x="541" y="214.5" font-size="14" text-anchor="middle" style="fill:var(--ink-2)">地物 / 地表</text></svg>
         </div>
         <figcaption><span class="cap-t">被动遥感与主动遥感</span><span class="cap-d">被动遥感只接收太阳反射或地物自身辐射；主动遥感自己发射电磁波并接收回波</span></figcaption>
       </figure>
@@ -1250,6 +1225,12 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre"><b>电磁波：</b></p>
           <p class="val">振源发出的电磁振荡在空间传播，是横波</p>
           <p class="val"><span class="fx">v=λf=c=3×10⁸ m/s</span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>v</b>：电磁波传播速度</span>
+            <span class="sy"><b>λ</b>：波长</span>
+            <span class="sy"><b>f</b>：频率</span>
+            <span class="sy"><b>c</b>：真空中光速（3×10⁸ m/s）</span>
+          </div>
           <p class="pre gap"><b>电磁辐射：</b></p>
           <p class="val">辐射、吸收、反射、透射等能量传递过程</p>
           <p class="pre gap"><b>电磁波谱：</b></p>
@@ -1325,12 +1306,31 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre"><b>普朗克公式：</b></p>
           <p class="val">描述黑体辐射随波长与温度的分布</p>
           <p class="val"><span class="fx">M(λ,T)=<span class="fr"><span>2πhc²</span><span>λ⁵</span></span>·<span class="fr"><span>1</span><span>e<sup>hc/λkT</sup>−1</span></span></span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>M</b>：黑体光谱辐射出射度（随波长与温度分布的辐射出射度）</span>
+            <span class="sy"><b>λ</b>：波长</span>
+            <span class="sy"><b>T</b>：绝对温度</span>
+            <span class="sy"><b>h</b>：普朗克常数</span>
+            <span class="sy"><b>c</b>：真空光速</span>
+            <span class="sy"><b>k</b>：玻尔兹曼常数</span>
+            <span class="sy"><b>e</b>：自然对数的底</span>
+            <span class="sy"><b>π</b>：圆周率</span>
+          </div>
           <p class="pre gap"><b>斯特藩–玻尔兹曼定律：</b></p>
           <p class="val">黑体总辐射出射度与绝对温度的四次方成正比，用于由辐射求温度（热红外测温、热岛）</p>
-          <p class="val"><span class="fx">M=σT⁴</span>，σ=5.67×10⁻⁸ W·m⁻²·K⁻⁴</p>
+          <p class="val"><span class="fx">M=σT⁴</span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>M</b>：黑体总辐射出射度</span>
+            <span class="sy"><b>σ</b>：斯特藩–玻尔兹曼常数（5.67×10⁻⁸ W·m⁻²·K⁻⁴）</span>
+            <span class="sy"><b>T</b>：绝对温度</span>
+          </div>
           <p class="pre gap"><b>维恩位移定律：</b></p>
           <p class="val">峰值波长与绝对温度成反比，用于由峰值波长反推温度</p>
           <p class="val"><span class="fx">λ<sub>max</sub>·T=2898 μm·K</span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>λ<sub>max</sub></b>：辐射出射度峰值对应的波长（峰值波长）</span>
+            <span class="sy"><b>T</b>：绝对温度</span>
+          </div>
           <p class="pre gap"><b>应用：</b></p>
           <p class="val"><span class="ln">①</span>太阳：0.47 μm→6150 K</p>
           <p class="val"><span class="ln">②</span>地球：9.66 μm→300 K</p>
@@ -1376,7 +1376,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 <text x="534" y="38" font-size="12.8" style="fill:var(--ink-2)">海平面太阳光谱曲线</text>
 
 <!-- 吸收带底色 -->
-<rect x="76.0" y="108" width="27.1" height="160" style="fill:var(--violet);fill-opacity:.075"/><rect x="204.5" y="108" width="7.5" height="160" style="fill:var(--rose);fill-opacity:.085"/><rect x="346.2" y="108" width="26.8" height="160" style="fill:var(--rose);fill-opacity:.085"/><rect x="457.8" y="108" width="49.4" height="160" style="fill:var(--rose);fill-opacity:.085"/><rect x="640.9" y="108" width="42.4" height="160" style="fill:var(--rose);fill-opacity:.085"/>
+<rect x="76.0" y="108" width="27.1" height="160" style="fill:var(--rose);fill-opacity:.085"/><rect x="204.5" y="108" width="7.5" height="160" style="fill:var(--rose);fill-opacity:.085"/><rect x="346.2" y="108" width="26.8" height="160" style="fill:var(--rose);fill-opacity:.085"/><rect x="457.8" y="108" width="49.4" height="160" style="fill:var(--rose);fill-opacity:.085"/><rect x="640.9" y="108" width="42.4" height="160" style="fill:var(--rose);fill-opacity:.085"/>
 
 <!-- 坐标轴与网格 -->
 <text x="68" y="272.0" text-anchor="end" font-size="12" style="fill:var(--ink-3)">0</text><path d="M76 228.0 H688" style="stroke:var(--line-2);stroke-width:1;stroke-dasharray:2 5;opacity:.75"/><text x="68" y="232.0" text-anchor="end" font-size="12" style="fill:var(--ink-3)">0.5</text><path d="M76 188.0 H688" style="stroke:var(--line-2);stroke-width:1;stroke-dasharray:2 5;opacity:.75"/><text x="68" y="192.0" text-anchor="end" font-size="12" style="fill:var(--ink-3)">1.0</text><path d="M76 148.0 H688" style="stroke:var(--line-2);stroke-width:1;stroke-dasharray:2 5;opacity:.75"/><text x="68" y="152.0" text-anchor="end" font-size="12" style="fill:var(--ink-3)">1.5</text><path d="M76 108.0 H688" style="stroke:var(--line-2);stroke-width:1;stroke-dasharray:2 5;opacity:.75"/><text x="68" y="112.0" text-anchor="end" font-size="12" style="fill:var(--ink-3)">2.0</text>
@@ -1413,6 +1413,11 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">ε=常数&lt;1，发射率不随波长变化</p>
           <p class="pre gap"><b>选择性辐射体：</b></p>
           <p class="val">ελ 随波长变化且&lt;1，多数真实地物属此类</p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>ε</b>：发射率（比辐射率）</span>
+            <span class="sy"><b>ελ</b>：波长为 λ 时的光谱发射率（光谱比辐射率）</span>
+            <span class="sy"><b>λ</b>：波长</span>
+          </div>
           <p class="pre gap"><b>判断：</b></p>
           <p class="val"><span class="ln">①</span>看发射率是否随波长变化</p>
           <p class="val"><span class="ln">②</span>看发射率是否等于 1</p>
@@ -1438,15 +1443,19 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 </defs>
 <path d="M142 310 V34" style="fill:none;stroke:var(--ink-3);stroke-width:1.8" marker-end="url(#f214)"/>
 <text x="108" y="170" text-anchor="middle" font-size="13" transform="rotate(-90 108 170)" style="fill:var(--ink-3)">高度升高</text>
-<rect x="230" y="24" width="240" height="46" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.6"/><text x="350" y="53" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--amber)">散逸层</text><rect x="230" y="76" width="240" height="46" style="fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.6"/><text x="350" y="105" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--violet)">热层</text><rect x="230" y="128" width="240" height="46" style="fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.6"/><text x="350" y="157" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--rose)">中间层</text><rect x="230" y="180" width="240" height="46" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.6"/><text x="350" y="209" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--blue)">平流层</text><rect x="230" y="232" width="240" height="46" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.6"/><text x="350" y="261" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--amber)">对流层</text>
+<rect x="230" y="24" width="240" height="46" style="fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.6"/><text x="350" y="53" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--rose)">散逸层</text>
+<rect x="230" y="76" width="240" height="46" style="fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.6"/><text x="350" y="105" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--violet)">热层</text>
+<rect x="230" y="128" width="240" height="46" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.6"/><text x="350" y="157" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--teal)">中间层</text>
+<rect x="230" y="180" width="240" height="46" style="fill:var(--green-soft);stroke:var(--green);stroke-width:1.6"/><text x="350" y="209" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--green)">平流层</text>
+<rect x="230" y="232" width="240" height="46" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.6"/><text x="350" y="261" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--blue)">对流层</text>
 <rect x="200" y="286" width="300" height="24" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.4"/>
 <text x="350" y="303" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--amber)">地表</text>
-<rect x="500" y="94" width="196" height="140" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.3"/>
+<rect x="500" y="94" width="196" height="140" style="fill:var(--paper-2);stroke:var(--line-2);stroke-width:1.3;stroke-dasharray:4 3"/>
 <text x="598" y="122" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--ink-3)">另有划分</text>
-<rect x="518" y="136" width="160" height="32" style="fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.4"/>
-<text x="598" y="157" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--violet)">电离层</text>
-<rect x="518" y="180" width="160" height="32" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.4"/>
-<text x="598" y="201" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--amber)">外大气层</text>
+<rect x="518" y="136" width="160" height="32" style="fill:var(--paper);stroke:var(--line-2);stroke-width:1.4"/>
+<text x="598" y="157" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">电离层</text>
+<rect x="518" y="180" width="160" height="32" style="fill:var(--paper);stroke:var(--line-2);stroke-width:1.4"/>
+<text x="598" y="201" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">外大气层</text>
 <text x="598" y="276" text-anchor="middle" font-size="12" style="fill:var(--ink-3)">分层示意，不按高度比例</text>
 </svg>
         </div>
@@ -1472,18 +1481,33 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre"><b>瑞利散射：</b></p>
           <p class="val">粒径远小于波长，短波散射强，天空呈蓝，图像偏蓝、对比度下降</p>
           <p class="val">d&lt;λ/10，γ∝1/λ⁴</p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>d</b>：散射粒子直径（粒径）</span>
+            <span class="sy"><b>λ</b>：入射光波长</span>
+            <span class="sy"><b>γ</b>：散射系数</span>
+          </div>
           <p class="pre gap"><b>米氏散射：</b></p>
           <p class="val">粒径与波长相当，烟、雾、气溶胶使红外也受影响，霾天模糊</p>
           <p class="val">d≈λ，γ∝1/λ²</p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>d</b>：散射粒子直径（粒径）</span>
+            <span class="sy"><b>λ</b>：入射光波长</span>
+            <span class="sy"><b>γ</b>：散射系数</span>
+          </div>
           <p class="pre gap"><b>非选择性散射：</b></p>
           <p class="val">云、雨滴散射与波长无关，云呈白色，是可见光—红外遥感的严重障碍</p>
           <p class="val">d≫λ，γ 与波长无关</p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>d</b>：散射粒子直径（粒径）</span>
+            <span class="sy"><b>λ</b>：入射光波长</span>
+            <span class="sy"><b>γ</b>：散射系数</span>
+          </div>
         </div>
       
         </div>
         <figure class="qa-fig" id="qa-fig-2-12">
         <div class="figbox">
-          <svg viewBox="0 0 720 280" role="img" aria-label="瑞利散射、米氏散射与非选择性散射示意图"><defs><marker id="fm212a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker><marker id="fm212b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><line x1="242" y1="24" x2="242" y2="256" style="stroke:var(--line-2);stroke-width:1.2;stroke-linecap:round"/><line x1="478" y1="24" x2="478" y2="256" style="stroke:var(--line-2);stroke-width:1.2;stroke-linecap:round"/><text x="124" y="42" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--ink)">瑞利散射</text><text x="360" y="42" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--ink)">米氏散射</text><text x="596" y="42" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--ink)">非选择性散射</text><text x="124" y="64" font-size="13.5" text-anchor="middle" style="fill:var(--ink-2)">d &lt; λ / 10</text><text x="360" y="64" font-size="13.5" text-anchor="middle" style="fill:var(--ink-2)">d ≈ λ</text><text x="596" y="64" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">d ≫ λ，与波长无关</text><path d="M32 142 q8 -9 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" style="stroke:var(--blue);stroke-width:1.7;fill:none" marker-end="url(#fm212a)"/><circle cx="145" cy="142" r="4" style="fill:var(--blue)"/><path d="M153 142 L184 142" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M148 135 L172 108" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M148 149 L172 176" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M137 135 L110 108" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M137 149 L110 176" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><text x="124" y="224" font-size="15" font-weight="600" text-anchor="middle" style="fill:var(--blue)">天空呈蓝</text><text x="124" y="248" font-size="12.5" text-anchor="middle" style="fill:var(--ink-3)">短波散射强、图像偏蓝</text><path d="M268 142 L340 142" style="stroke:var(--ink-2);stroke-width:1.7;fill:none" marker-end="url(#fm212b)"/><circle cx="360" cy="142" r="14" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><path d="M376 142 L408 142" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M371 132 L400 108" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M371 152 L400 176" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M360 126 L360 98" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M360 158 L360 186" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><text x="360" y="224" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--amber)">烟、雾、气溶胶</text><text x="360" y="248" font-size="12.5" text-anchor="middle" style="fill:var(--ink-3)">红外也受影响，霾天模糊</text><g style="fill:var(--blue-soft);stroke:var(--line-2);stroke-width:1.4"><circle cx="578" cy="142" r="20"/><circle cx="596" cy="128" r="22"/><circle cx="614" cy="144" r="20"/><circle cx="594" cy="154" r="18"/></g><path d="M506 142 L548 142" style="stroke:var(--ink-2);stroke-width:1.7;fill:none" marker-end="url(#fm212b)"/><path d="M622 130 L646 108" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M630 146 L662 146" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M624 160 L648 184" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M596 108 L596 84" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M590 172 L590 194" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><text x="596" y="224" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--cloud)">云、雨呈白色</text><text x="596" y="248" font-size="12.5" text-anchor="middle" style="fill:var(--ink-3)">各色光同等散射、妨碍观测</text></svg>
+          <svg viewBox="0 0 720 280" role="img" aria-label="瑞利散射、米氏散射与非选择性散射示意图"><defs><marker id="fm212a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker><marker id="fm212b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><line x1="242" y1="24" x2="242" y2="256" style="stroke:var(--line-2);stroke-width:1.2;stroke-linecap:round"/><line x1="478" y1="24" x2="478" y2="256" style="stroke:var(--line-2);stroke-width:1.2;stroke-linecap:round"/><text x="124" y="42" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--ink)">瑞利散射</text><text x="360" y="42" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--ink)">米氏散射</text><text x="596" y="42" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--ink)">非选择性散射</text><text x="124" y="64" font-size="13.5" text-anchor="middle" style="fill:var(--ink-2)">d &lt; λ / 10</text><text x="360" y="64" font-size="13.5" text-anchor="middle" style="fill:var(--ink-2)">d ≈ λ</text><text x="596" y="64" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">d ≫ λ，与波长无关</text><path d="M32 142 q8 -9 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" style="stroke:var(--blue);stroke-width:1.7;fill:none" marker-end="url(#fm212a)"/><circle cx="145" cy="142" r="4" style="fill:var(--blue)"/><path d="M153 142 L184 142" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M148 135 L172 108" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M148 149 L172 176" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M137 135 L110 108" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><path d="M137 149 L110 176" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#fm212a)"/><text x="124" y="224" font-size="15" font-weight="600" text-anchor="middle" style="fill:var(--blue)">天空呈蓝</text><text x="124" y="248" font-size="12.5" text-anchor="middle" style="fill:var(--ink-3)">短波散射强、图像偏蓝</text><path d="M268 142 L340 142" style="stroke:var(--ink-2);stroke-width:1.7;fill:none" marker-end="url(#fm212b)"/><circle cx="360" cy="142" r="14" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><path d="M376 142 L408 142" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M371 132 L400 108" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M371 152 L400 176" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M360 126 L360 98" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M360 158 L360 186" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><text x="360" y="224" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--amber)">烟、雾、气溶胶</text><text x="360" y="248" font-size="12.5" text-anchor="middle" style="fill:var(--ink-3)">红外也受影响，霾天模糊</text><g style="fill:var(--paper-2);stroke:var(--cloud);stroke-width:1.4"><circle cx="578" cy="142" r="20"/><circle cx="596" cy="128" r="22"/><circle cx="614" cy="144" r="20"/><circle cx="594" cy="154" r="18"/></g><path d="M506 142 L548 142" style="stroke:var(--ink-2);stroke-width:1.7;fill:none" marker-end="url(#fm212b)"/><path d="M622 130 L646 108" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M630 146 L662 146" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M624 160 L648 184" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M596 108 L596 84" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><path d="M590 172 L590 194" style="stroke:var(--ink-2);stroke-width:1.5;fill:none" marker-end="url(#fm212b)"/><text x="596" y="224" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--cloud)">云、雨呈白色</text><text x="596" y="248" font-size="12.5" text-anchor="middle" style="fill:var(--ink-3)">各色光同等散射、妨碍观测</text></svg>
         </div>
         <figcaption><span class="cap-t">三种大气散射</span><span class="cap-d">散射粒子越小，短波散射越强，天空呈蓝；粒子与波长相当或更大时，各色光被散射得越来越均匀，云、雨因而呈白色</span></figcaption>
       </figure>
@@ -1541,15 +1565,15 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 <path d="M210 144 L336 64" style="fill:none;stroke:var(--ink-3);stroke-width:1.8" marker-end="url(#f215)"/>
 
 <rect x="96" y="144" width="340" height="64" style="fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.6"/>
-<text x="112" y="164" font-size="12.5" style="fill:var(--violet)">地物</text>
+<text x="112" y="164" font-size="12.5" style="fill:var(--ink-3)">地物</text>
 <text x="266" y="183" text-anchor="middle" font-size="15.5" font-weight="700" style="fill:var(--violet)">吸收能量（α）</text>
 
 <rect x="130" y="244" width="160" height="46" style="fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.6"/>
 <text x="210" y="273" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--rose)">透射能量（τ）</text>
 <path d="M210 208 V244" style="fill:none;stroke:var(--ink-3);stroke-width:1.8" marker-end="url(#f215)"/>
 
-<rect x="500" y="122" width="198" height="116" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.6"/>
-<text x="599" y="149" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--amber)">三率关系</text>
+<rect x="500" y="122" width="198" height="116" style="fill:var(--paper-2);stroke:var(--cloud);stroke-width:1.6"/>
+<text x="599" y="149" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--ink-2)">三率关系</text>
 <text x="599" y="180" text-anchor="middle" font-size="13.2" style="fill:var(--ink-2)">透明体：ρ + α + τ = 1</text>
 <text x="599" y="208" text-anchor="middle" font-size="13.2" style="fill:var(--ink-2)">不透明体：ρ + α = 1</text>
 <text x="599" y="266" text-anchor="middle" font-size="12" style="fill:var(--ink-3)">τ = 0 时即不透明体</text>
@@ -1562,11 +1586,19 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <div class="qa" id="ch2-s4-q17">
         <h4 class="q"><span class="qt">反射、吸收、透射的能量关系</span></h4>
         <div class="a">
-          <p class="val">反射率 ρ、吸收率 α、透射率 τ</p>
           <p class="pre gap"><b>透明体：</b></p>
           <p class="val">ρ+α+τ=1</p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>ρ</b>：反射率</span>
+            <span class="sy"><b>α</b>：吸收率</span>
+            <span class="sy"><b>τ</b>：透射率</span>
+          </div>
           <p class="pre gap"><b>不透明体：</b></p>
           <p class="val">ρ+α=1</p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>ρ</b>：反射率</span>
+            <span class="sy"><b>α</b>：吸收率</span>
+          </div>
         </div>
       </div>
             <div class="qa" id="ch2-s4-q18">
@@ -1574,6 +1606,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="a">
           <p class="val">地物反射能量占入射总能量的百分比</p>
           <p class="val">ρ=反射能量/入射总能量×100%</p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>ρ</b>：反射率（反射能量占入射总能量的百分比）</span>
+          </div>
           <p class="pre gap"><b>影响因素：</b></p>
           <p class="val">物体性质<br>表面状况<br>波长<br>入射角</p>
         </div>
@@ -1591,7 +1626,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="a">
           <p class="pre"><b>植物（可见光）：</b></p>
           <p class="val"><span class="ln">①</span>0.55 μm 绿峰</p>
-          <p class="val"><span class="ln">②</span>红、蓝为吸收带</p>
+          <p class="val"><span class="ln">②</span>红、蓝：吸收带</p>
           <p class="pre gap"><b>植物（近红外）：</b></p>
           <p class="val"><span class="ln">①</span>0.7~0.76 μm 红边陡升</p>
           <p class="val"><span class="ln">②</span>0.76~1.3 μm 高反射，1.1 μm 附近峰值</p>
@@ -1802,7 +1837,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="a">
           <p class="pre"><b>三原色：</b></p>
           <p class="val">任一种不能由其余两种混合产生，而三者可配出各种色调</p>
-          <p class="val">光的三原色为红、绿、蓝</p>
+          <p class="val">光的三原色：红、绿、蓝</p>
           <p class="pre gap"><b>互补色：</b></p>
           <p class="val">混合得白或灰</p>
           <p class="val">红—青<br>绿—品红<br>蓝—黄</p>
@@ -1857,7 +1892,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">像元与灰度值</span></h4>
         <div class="a">
           <p class="pre"><b>像元：</b></p>
-          <p class="val">最小单元（pixel），其数值为灰度值/亮度值</p>
+          <p class="val">最小单元（pixel），其数值：灰度值/亮度值</p>
           <p class="pre gap"><b>级数：</b></p>
           <p class="val">2ⁿ</p>
           <p class="val">8 位 256 级（0 黑、255 亮）</p>
@@ -1973,11 +2008,16 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">②</span>像元大小（m）</p>
           <p class="val"><span class="ln">③</span>线对数（线对/mm）</p>
           <p class="val"><span class="fx">D=H·θ</span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>D</b>：地面分辨单元尺寸（像元对应的地面大小）</span>
+            <span class="sy"><b>H</b>：遥感平台高度</span>
+            <span class="sy"><b>θ</b>：瞬时视场角（取弧度）</span>
+          </div>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-3-3">
         <div class="figbox">
-          <svg viewBox="0 0 720 300" role="img" aria-label="瞬时视场角与空间分辨率"><defs><marker id="f31" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><rect x="160" y="26" width="72" height="24" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="196.0" y="43.4" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">传感器</text><path d="M196 50 L146 232 L246 232 Z" style="fill:var(--ink-2)" fill-opacity="0.09"/><path d="M196 50 L146 232 M196 50 L246 232" style="stroke:var(--line-2);stroke-width:1"/><path d="M196 50 V232" style="stroke:var(--line-2);stroke-width:1;stroke-dasharray:4 4"/><path d="M183.81 94.36 A46 46 0 0 0 208.19 94.36" style="stroke:var(--ink-3);stroke-width:1.1;fill:none"/><text x="204.0" y="120.0" font-size="16.2" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">θ</text><path d="M118.0 54.0 L118.0 232.0" style="stroke:var(--ink-3);stroke-width:1.1;fill:none" marker-start="url(#f31)" marker-end="url(#f31)"/><text x="108.0" y="149.0" font-size="16.2" text-anchor="end" font-weight="400" style="fill:var(--ink-2)">H</text><text x="92.0" y="149.0" font-size="15" text-anchor="end" font-weight="400" style="fill:var(--ink-2)">平台高度</text><path d="M146 244 H246" style="stroke:var(--ink-3);stroke-width:1"/><path d="M146 239 V249 M246 239 V249" style="stroke:var(--ink-3);stroke-width:1"/><text x="196.0" y="261.0" font-size="15.6" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">D</text><text x="196.0" y="283.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">D = H·θ（θ 取弧度）</text><path d="M40 232 H340" style="stroke:var(--line-2);stroke-width:1.6"/><text x="542.0" y="66.0" font-size="16.2" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">同一地块的两种空间分辨率</text><text x="464.0" y="88.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">30 m 像元</text><text x="620.0" y="88.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">10 m 像元</text><rect x="556" y="96" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="96" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="96" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="96" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="96" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="96" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="96" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="96" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="112" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="112" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="112" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="112" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="112" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="112" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="112" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="112" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="128" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="128" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="128" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="128" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="128" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="128" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="128" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="128" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="144" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="144" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="144" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="144" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="144" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="144" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="144" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="144" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="160" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="160" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="160" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="160" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="160" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="160" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="160" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="160" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="176" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="176" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="176" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="176" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="176" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="176" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="176" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="176" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="192" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="192" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="192" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="192" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="192" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="192" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="192" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="192" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="208" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="208" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="208" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="208" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="208" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="208" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="208" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="208" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="400" y="96" width="32" height="32" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="432" y="96" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="464" y="96" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="496" y="96" width="32" height="32" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="400" y="128" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="432" y="128" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="464" y="128" width="32" height="32" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="496" y="128" width="32" height="32" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="400" y="160" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="432" y="160" width="32" height="32" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="464" y="160" width="32" height="32" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="496" y="160" width="32" height="32" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="400" y="192" width="32" height="32" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="432" y="192" width="32" height="32" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="464" y="192" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="496" y="192" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="400" y="96" width="128" height="128" style="fill:none;stroke:var(--line-2)"/><rect x="556" y="96" width="128" height="128" style="fill:none;stroke:var(--line-2)"/><text x="464.0" y="243.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">4×4 个像元</text><text x="620.0" y="243.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">8×8 个像元</text><text x="464.0" y="261.0" font-size="14.4" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">细节被混成一个色块</text><text x="620.0" y="261.0" font-size="14.4" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">田块、道路可分辨</text></svg>
+          <svg viewBox="0 0 720 300" role="img" aria-label="瞬时视场角与空间分辨率"><defs><marker id="f31" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><rect x="160" y="26" width="72" height="24" style="fill:var(--paper-2);stroke:var(--cloud)"/><text x="196.0" y="43.4" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">传感器</text><path d="M196 50 L146 232 L246 232 Z" style="fill:var(--ink-2)" fill-opacity="0.09"/><path d="M196 50 L146 232 M196 50 L246 232" style="stroke:var(--line-2);stroke-width:1"/><path d="M196 50 V232" style="stroke:var(--line-2);stroke-width:1;stroke-dasharray:4 4"/><path d="M183.81 94.36 A46 46 0 0 0 208.19 94.36" style="stroke:var(--ink-3);stroke-width:1.1;fill:none"/><text x="204.0" y="120.0" font-size="16.2" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">θ</text><path d="M118.0 54.0 L118.0 232.0" style="stroke:var(--ink-3);stroke-width:1.1;fill:none" marker-start="url(#f31)" marker-end="url(#f31)"/><text x="108.0" y="149.0" font-size="16.2" text-anchor="end" font-weight="400" style="fill:var(--ink-2)">H</text><text x="92.0" y="149.0" font-size="15" text-anchor="end" font-weight="400" style="fill:var(--ink-2)">平台高度</text><path d="M146 244 H246" style="stroke:var(--ink-3);stroke-width:1"/><path d="M146 239 V249 M246 239 V249" style="stroke:var(--ink-3);stroke-width:1"/><text x="196.0" y="261.0" font-size="15.6" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">D</text><text x="196.0" y="283.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">D = H·θ（θ 取弧度）</text><path d="M40 232 H340" style="stroke:var(--line-2);stroke-width:1.6"/><text x="542.0" y="66.0" font-size="16.2" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">同一地块的两种空间分辨率</text><text x="464.0" y="88.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">30 m 像元</text><text x="620.0" y="88.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">10 m 像元</text><rect x="556" y="96" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="96" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="96" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="96" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="96" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="96" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="96" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="96" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="112" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="112" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="112" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="112" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="112" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="112" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="112" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="112" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="128" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="128" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="128" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="128" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="128" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="128" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="128" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="128" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="144" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="144" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="144" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="144" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="144" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="144" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="144" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="144" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="160" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="160" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="160" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="160" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="160" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="160" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="160" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="160" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="176" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="176" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="176" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="176" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="176" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="176" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="176" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="176" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="192" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="192" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="192" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="192" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="192" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="192" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="192" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="192" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="556" y="208" width="16" height="16" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="572" y="208" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="588" y="208" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="604" y="208" width="16" height="16" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.12"/><rect x="620" y="208" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="636" y="208" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="652" y="208" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="668" y="208" width="16" height="16" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.12"/><rect x="400" y="96" width="32" height="32" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="432" y="96" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="464" y="96" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="496" y="96" width="32" height="32" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="400" y="128" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="432" y="128" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="464" y="128" width="32" height="32" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="496" y="128" width="32" height="32" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="400" y="160" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="432" y="160" width="32" height="32" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="464" y="160" width="32" height="32" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="496" y="160" width="32" height="32" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="400" y="192" width="32" height="32" style="fill:#6b95b4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="432" y="192" width="32" height="32" style="fill:#d8c6a4" stroke="#ffffff" stroke-opacity="0.2"/><rect x="464" y="192" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="496" y="192" width="32" height="32" style="fill:#a58aa8" stroke="#ffffff" stroke-opacity="0.2"/><rect x="400" y="96" width="128" height="128" style="fill:none;stroke:var(--line-2)"/><rect x="556" y="96" width="128" height="128" style="fill:none;stroke:var(--line-2)"/><text x="464.0" y="243.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">4×4 个像元</text><text x="620.0" y="243.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">8×8 个像元</text><text x="464.0" y="261.0" font-size="14.4" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">细节被混成一个色块</text><text x="620.0" y="261.0" font-size="14.4" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">田块、道路可分辨</text></svg>
         </div>
         <figcaption><span class="cap-t">瞬时视场角与空间分辨率</span><span class="cap-d">平台越高、视场角越大，像元越大，能分辨的细节就越粗</span></figcaption>
       </figure>
@@ -2060,6 +2100,12 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">水体热容量大，升温慢、降温慢</p>
           <p class="val">道路热容量小，升温快、降温快</p>
           <p class="val"><span class="fx">M=εσT⁴</span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>M</b>：辐射出射度</span>
+            <span class="sy"><b>ε</b>：发射率（比辐射率）</span>
+            <span class="sy"><b>σ</b>：斯特藩–玻尔兹曼常数</span>
+            <span class="sy"><b>T</b>：绝对温度</span>
+          </div>
         </div>
       </div>
     </section>
@@ -2085,25 +2131,31 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="a">
           <p class="val">入射角越小，距离分辨率越差</p>
           <p class="val"><span class="fx">ρ<sub>r</sub>=<span class="fr"><span>cτ</span><span>2 sinθ</span></span></span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>ρ<sub>r</sub></b>：距离分辨率</span>
+            <span class="sy"><b>c</b>：光速</span>
+            <span class="sy"><b>τ</b>：脉冲持续期（脉冲宽度）</span>
+            <span class="sy"><b>θ</b>：入射角（波束偏离铅垂线的角度）</span>
+          </div>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-3-8">
         <div class="figbox">
           <svg viewBox="0 0 560 300" role="img" aria-label="侧视雷达几何：斜距、地距与入射角">
 <defs>
+  <marker id="f61b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker>
   <marker id="f61v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--violet)"/></marker>
-  <marker id="f61a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker>
 </defs>
 <rect x="80" y="44" width="60" height="24" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.4"/>
 <text x="110" y="61" font-size="14.4" text-anchor="middle" font-weight="600" style="fill:var(--blue)">雷达</text>
 <path d="M110 68 V76" style="stroke:var(--blue);stroke-width:1.2"/>
-<path d="M150 40 H208" style="stroke:var(--violet);stroke-width:1.4;fill:none" marker-end="url(#f61v)"/>
-<text x="179" y="34" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--violet)">V</text>
+<path d="M150 40 H208" style="stroke:var(--blue);stroke-width:1.4;fill:none" marker-end="url(#f61b)"/>
+<text x="179" y="34" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--blue)">V</text>
 <path d="M30 250 H530" style="stroke:var(--cloud);stroke-width:1.6"/>
-<path d="M110 76 L320 250 L430 250 Z" style="fill:var(--blue-soft);fill-opacity:.9;stroke:none"/>
-<path d="M110 76 L430 250 L500 250 Z" style="fill:var(--amber-soft);fill-opacity:.9;stroke:none"/>
-<path d="M110 76 L320 250" style="stroke:var(--blue);stroke-width:1.2;opacity:.55;fill:none"/>
-<path d="M110 76 L500 250" style="stroke:var(--amber);stroke-width:1.2;opacity:.8;fill:none"/>
+<path d="M110 76 L320 250 L430 250 Z" style="fill:var(--teal-soft);fill-opacity:.95;stroke:none"/>
+<path d="M110 76 L430 250 L500 250 Z" style="fill:var(--amber-soft);fill-opacity:.95;stroke:none"/>
+<path d="M110 76 L320 250" style="stroke:var(--teal);stroke-width:1.2;opacity:.75;fill:none"/>
+<path d="M110 76 L500 250" style="stroke:var(--amber);stroke-width:1.2;opacity:.85;fill:none"/>
 <path d="M110 76 V250" style="stroke:var(--blue);stroke-width:1;stroke-dasharray:4 4;opacity:.65"/>
 <text x="110" y="268" font-size="14.4" text-anchor="middle" font-weight="600" style="fill:var(--blue)">星下点</text>
 <path d="M110 76 L430 250" style="stroke:var(--rose);stroke-width:1.7"/>
@@ -2112,13 +2164,13 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 <text x="270" y="182" font-size="15" font-weight="600" style="fill:var(--rose)" transform="rotate(28.5 270 182)">斜距 R</text>
 <path d="M50 76 V250" style="stroke:var(--violet);stroke-width:1.2;fill:none" marker-start="url(#f61v)" marker-end="url(#f61v)"/>
 <text x="42" y="166" font-size="15.6" text-anchor="end" font-weight="700" style="fill:var(--violet)">H</text>
-<path d="M110 266 H430" style="stroke:var(--amber);stroke-width:1.2;fill:none" marker-start="url(#f61a)" marker-end="url(#f61a)"/>
-<text x="270" y="291" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--amber)">地距 G</text>
+<path d="M110 266 H430" style="stroke:var(--violet);stroke-width:1.2;fill:none" marker-start="url(#f61v)" marker-end="url(#f61v)"/>
+<text x="270" y="291" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--violet)">地距 G</text>
 <path d="M430 250 V206" style="stroke:var(--violet);stroke-width:1;stroke-dasharray:3 3"/>
 <path d="M430 206 A44 44 0 0 0 391.6 228.5" style="stroke:var(--violet);stroke-width:1.2;fill:none"/>
 <text x="413" y="232" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--violet)">θ</text>
-<text x="30" y="291" font-size="14.4" text-anchor="start" font-weight="600" style="fill:var(--blue)">近距：压缩</text>
-<text x="522" y="291" font-size="14.4" text-anchor="end" font-weight="600" style="fill:var(--rose)">远距：拉伸</text>
+<text x="30" y="291" font-size="14.4" text-anchor="start" font-weight="600" style="fill:var(--teal)">近距：压缩</text>
+<text x="522" y="291" font-size="14.4" text-anchor="end" font-weight="600" style="fill:var(--amber)">远距：拉伸</text>
 </svg>
         </div>
         <figcaption><span class="cap-t">侧视雷达几何</span><span class="cap-d">记录的是斜距而不是地距，所以近距端压缩、远距端拉伸，θ 越小压缩越强</span></figcaption>
@@ -2130,7 +2182,17 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">真实孔径雷达随距离变差</p>
           <p class="val">合成孔径雷达与距离无关</p>
           <p class="val">真实孔径雷达：<span class="fx">ρ<sub>a</sub>=<span class="fr"><span>λR</span><span>l</span></span></span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>ρ<sub>a</sub></b>：方位分辨率</span>
+            <span class="sy"><b>λ</b>：雷达波长</span>
+            <span class="sy"><b>R</b>：天线到像元的斜距</span>
+            <span class="sy"><b>l</b>：天线真实孔径（长度）</span>
+          </div>
           <p class="val">合成孔径雷达：<span class="fx">ρ<sub>a</sub>=<span class="fr"><span>l</span><span>2</span></span></span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>ρ<sub>a</sub></b>：方位分辨率</span>
+            <span class="sy"><b>l</b>：天线真实孔径（长度）</span>
+          </div>
           <p class="pre gap"><b>真实孔径雷达 vs 合成孔径雷达：</b></p>
           <p class="val">真实孔径雷达靠加长天线</p>
           <p class="val">合成孔径雷达（SAR）用小天线沿航迹合成大孔径，可星载但处理复杂</p>
@@ -2179,6 +2241,11 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val"><span class="ln">①</span>中心投影比例尺随航高变化</p>
           <p class="val"><span class="ln">②</span>垂直投影与距离无关，比例尺统一</p>
           <p class="val">中心投影：<span class="fx"><span class="fr"><span>1</span><span>M</span></span>=<span class="fr"><span>f</span><span>H</span></span></span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>M</b>：比例尺分母（1/M 为像片比例尺）</span>
+            <span class="sy"><b>f</b>：焦距</span>
+            <span class="sy"><b>H</b>：航高</span>
+          </div>
           <p class="pre gap"><b>投影面倾斜：</b></p>
           <p class="val"><span class="ln">①</span>中心投影比例尺与相对位置都变，产生倾斜误差</p>
           <p class="val"><span class="ln">②</span>垂直投影只放大比例尺，形状与位置不变</p>
@@ -2190,37 +2257,37 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <figure class="qa-fig" id="qa-fig-4-1">
         <div class="figbox">
           <svg viewBox="0 0 720 296" role="img" aria-label="中心投影与垂直投影对比">
-<defs><marker id="f41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--violet)"/></marker></defs>
-<text x="40.0" y="28.0" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--blue)">中心投影（航空像片）</text>
-<text x="390.0" y="28.0" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--violet)">垂直投影（地形图）</text>
+<defs><marker id="f41c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--cloud)"/></marker></defs>
+<text x="40.0" y="28.0" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--ink-2)">中心投影（航空像片）</text>
+<text x="390.0" y="28.0" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--ink-2)">垂直投影（地形图）</text>
 <path d="M50 132 H340" style="stroke:var(--blue);stroke-width:1.5;opacity:.9"/>
 <text x="52.0" y="124.0" font-size="14.4" text-anchor="start" font-weight="600" style="fill:var(--blue)">像片 P</text>
 <path d="M40 252 H340" style="stroke:var(--amber);stroke-width:1.5;opacity:.9"/>
 <text x="52.0" y="270.0" font-size="14.4" text-anchor="start" font-weight="600" style="fill:var(--amber)">基准面</text>
-<rect x="252" y="172" width="28" height="80" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.3"/>
-<text x="288.0" y="216.0" font-size="15" text-anchor="start" font-weight="600" style="fill:var(--amber)">高差 h</text>
+<rect x="252" y="172" width="28" height="80" style="fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.3"/>
+<text x="288.0" y="216.0" font-size="15" text-anchor="start" font-weight="600" style="fill:var(--rose)">高差 h</text>
 <circle cx="170" cy="72" r="4.5" style="fill:var(--violet)"/>
 <text x="178.0" y="68.0" font-size="15" text-anchor="start" font-weight="700" style="fill:var(--violet)">S</text>
 <path d="M170 72 V252" style="stroke:var(--violet);stroke-width:1;stroke-dasharray:4 4;opacity:.5"/>
 <path d="M170 72 L266 172" style="stroke:var(--rose);stroke-width:1.5;fill:none"/>
-<path d="M170 72 L266 252" style="stroke:var(--blue);stroke-width:1.5;fill:none"/>
+<path d="M170 72 L266 252" style="stroke:var(--teal);stroke-width:1.5;fill:none"/>
 <circle cx="228" cy="132" r="3.4" style="fill:var(--rose)"/>
-<circle cx="202" cy="132" r="3.4" style="fill:var(--blue)"/>
+<circle cx="202" cy="132" r="3.4" style="fill:var(--teal)"/>
 <circle cx="170" cy="132" r="3.4" style="fill:var(--violet)"/>
 <text x="228.0" y="152.0" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--rose)">b</text>
-<text x="202.0" y="152.0" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--blue)">a</text>
+<text x="202.0" y="152.0" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--teal)">a</text>
 <text x="164.0" y="122.0" font-size="15" text-anchor="end" font-weight="700" style="fill:var(--violet)">n</text>
-<path d="M202 132 V108 M228 132 V108" style="stroke:var(--violet);stroke-width:1.1;fill:none;opacity:.8"/>
-<path d="M202 116 H228" style="stroke:var(--violet);stroke-width:1.2;fill:none" marker-start="url(#f41)" marker-end="url(#f41)"/>
-<text x="215.0" y="107.0" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--violet)">δ</text>
+<path d="M202 132 V108 M228 132 V108" style="stroke:var(--cloud);stroke-width:1.1;fill:none;opacity:.85"/>
+<path d="M202 116 H228" style="stroke:var(--cloud);stroke-width:1.2;fill:none" marker-start="url(#f41c)" marker-end="url(#f41c)"/>
+<text x="215.0" y="107.0" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--cloud)">δ</text>
 <text x="195.0" y="286.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">高处像点 b 背离像主点 n 移动</text>
 <path d="M380 252 H700" style="stroke:var(--amber);stroke-width:1.5;opacity:.9"/>
-<text x="392.0" y="64.0" font-size="15" text-anchor="start" font-weight="600" style="fill:var(--violet)">地面点沿铅垂线投影</text>
-<path d="M400 252 L470 160 L520 160 L590 252" style="fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.4"/>
-<path d="M470 160 V252 M520 160 V252" style="stroke:var(--violet);stroke-width:1.1;stroke-dasharray:4 4"/>
-<circle cx="470" cy="252" r="3" style="fill:var(--violet)"/>
-<circle cx="520" cy="252" r="3" style="fill:var(--violet)"/>
-<text x="495.0" y="272.0" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--violet)">平面位置不变</text>
+<text x="392.0" y="64.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">地面点沿铅垂线投影</text>
+<path d="M400 252 L470 160 L520 160 L590 252" style="fill:var(--green-soft);stroke:var(--green);stroke-width:1.4"/>
+<path d="M470 160 V252 M520 160 V252" style="stroke:var(--green);stroke-width:1.1;stroke-dasharray:4 4"/>
+<circle cx="470" cy="252" r="3" style="fill:var(--green)"/>
+<circle cx="520" cy="252" r="3" style="fill:var(--green)"/>
+<text x="495.0" y="272.0" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--green)">平面位置不变</text>
 </svg>
         </div>
         <figcaption><span class="cap-t">中心投影与垂直投影</span><span class="cap-d">航空像片是中心投影，高处像点 b 相对基准面像点 a 产生位移 δ（背离像主点 n），δ = r·h/H；地形图是垂直投影，无此位移</span></figcaption>
@@ -2247,12 +2314,31 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre"><b>平坦地区：</b></p>
           <p class="val">水平像片、平坦地区，比例尺由焦距与航高决定</p>
           <p class="val"><span class="fx"><span class="fr"><span>1</span><span>M</span></span>=<span class="fr"><span>f</span><span>H</span></span></span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>M</b>：比例尺分母（1/M 为像片比例尺）</span>
+            <span class="sy"><b>f</b>：焦距</span>
+            <span class="sy"><b>H</b>：航高</span>
+          </div>
           <p class="pre gap"><b>不平坦地区：</b></p>
-          <p class="val">高出基准面（+h）比例尺变大，低于（−h）变小</p>
+          <p class="val">高出基准面（+h）比例尺变大，低于基准面（−h）比例尺变小</p>
           <p class="val"><span class="fx"><span class="fr"><span>1</span><span>M</span></span>=<span class="fr"><span>f</span><span>(H<sub>0</sub>±h)</span></span></span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>M</b>：比例尺分母（1/M 为像片比例尺）</span>
+            <span class="sy"><b>f</b>：焦距</span>
+            <span class="sy"><b>H<sub>0</sub></b>：基准面航高</span>
+            <span class="sy"><b>h</b>：相对基准面的高差</span>
+            <span class="sy"><b>±</b>：高于基准面取加号，低于基准面取减号</span>
+          </div>
           <p class="pre gap"><b>倾斜像片：</b></p>
           <p class="val">取像片上两段无穷小线段求平均</p>
           <p class="val"><span class="fx"><span class="fr"><span>1</span><span>M</span></span>=½(<span class="fr"><span>d<sub>1</sub></span><span>D<sub>1</sub></span></span>+<span class="fr"><span>d<sub>2</sub></span><span>D<sub>2</sub></span></span>)</span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>M</b>：比例尺分母（1/M 为像片比例尺）</span>
+            <span class="sy"><b>d<sub>1</sub></b>：第一段像片线段长度</span>
+            <span class="sy"><b>D<sub>1</sub></b>：第一段对应的地面线段长度</span>
+            <span class="sy"><b>d<sub>2</sub></b>：第二段像片线段长度</span>
+            <span class="sy"><b>D<sub>2</sub></b>：第二段对应的地面线段长度</span>
+          </div>
           <p class="pre gap"><b>例：</b></p>
           <p class="val">f（焦距）=210 mm、H（航高）=4200 m</p>
           <p class="val">比例尺：1/M=1:20000</p>
@@ -2263,33 +2349,33 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <h4 class="q"><span class="qt">像点位移的概念与特点</span></h4>
         <div class="a">
           <p class="val">像点相对其平面位置发生移动</p>
-          <p class="val">来源为像片倾斜（倾斜误差）、地形起伏（投影差）、物理因素（材料变形、大气折光、地球曲率）</p>
+          <p class="val">来源：像片倾斜（倾斜误差）、地形起伏（投影差）、物理因素（材料变形、大气折光、地球曲率）</p>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-4-2">
         <div class="figbox">
           <svg viewBox="0 0 720 330" role="img" aria-label="像片倾斜引起的像点位移示意">
-<defs><marker id="f42a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--rose)"/></marker></defs>
+<defs><marker id="f42a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--teal)"/></marker></defs>
 <path d="M56 286 H664" style="fill:none;stroke:var(--amber);stroke-width:1.5"/>
 <path d="M64 286 l-6 8 M76 286 l-6 8 M88 286 l-6 8 M100 286 l-6 8 M112 286 l-6 8 M124 286 l-6 8 M136 286 l-6 8 M148 286 l-6 8 M160 286 l-6 8 M172 286 l-6 8 M184 286 l-6 8 M196 286 l-6 8 M208 286 l-6 8 M220 286 l-6 8 M232 286 l-6 8 M244 286 l-6 8 M256 286 l-6 8 M268 286 l-6 8 M280 286 l-6 8 M292 286 l-6 8 M304 286 l-6 8 M316 286 l-6 8 M328 286 l-6 8 M340 286 l-6 8 M352 286 l-6 8 M364 286 l-6 8 M376 286 l-6 8 M388 286 l-6 8 M400 286 l-6 8 M412 286 l-6 8 M424 286 l-6 8 M436 286 l-6 8 M448 286 l-6 8 M460 286 l-6 8 M472 286 l-6 8 M484 286 l-6 8 M496 286 l-6 8 M508 286 l-6 8 M520 286 l-6 8 M532 286 l-6 8 M544 286 l-6 8 M556 286 l-6 8 M568 286 l-6 8 M580 286 l-6 8 M592 286 l-6 8 M604 286 l-6 8 M616 286 l-6 8 M628 286 l-6 8 M640 286 l-6 8 M652 286 l-6 8" style="fill:none;stroke:var(--amber);stroke-width:1.2;opacity:.35"/>
 <text x="660" y="277" font-size="15" text-anchor="end" font-weight="600" style="fill:var(--amber)">地面</text>
-<path d="M360 48 V286" style="fill:none;stroke:var(--violet);stroke-width:1.2;stroke-dasharray:4 4;opacity:.55"/>
+<path d="M360 48 V286" style="fill:none;stroke:var(--rose);stroke-width:1.2;stroke-dasharray:4 4;opacity:.55"/>
 <path d="M132 150 H592" style="fill:none;stroke:var(--violet);stroke-width:1.3;stroke-dasharray:6 5;opacity:.8"/>
 <text x="592" y="140" font-size="15" text-anchor="end" font-weight="600" style="fill:var(--violet)">理想像片（水平）</text>
 <rect x="135" y="146" width="450" height="8" transform="rotate(14 360 150)" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.6"/>
 <text x="135" y="82" font-size="15" font-weight="600" style="fill:var(--blue)">倾斜像片</text>
 <path d="M360 48 L520 286" style="fill:none;stroke:var(--rose);stroke-width:1.4;opacity:.9"/>
-<path d="M480 150 A120 120 0 0 1 477.34 175.13" style="fill:none;stroke:var(--amber);stroke-width:1.5"/>
-<text x="486" y="166" font-size="16.8" font-weight="700" style="fill:var(--amber)">α</text>
-<circle cx="360" cy="48" r="5" style="fill:var(--violet)"/>
-<text x="346" y="43" font-size="18" text-anchor="end" font-weight="700" style="fill:var(--violet)">S</text>
+<path d="M480 150 A120 120 0 0 1 477.34 175.13" style="fill:none;stroke:var(--green);stroke-width:1.5"/>
+<text x="486" y="166" font-size="16.8" font-weight="700" style="fill:var(--green)">α</text>
+<circle cx="360" cy="48" r="5" style="fill:var(--rose)"/>
+<text x="346" y="43" font-size="18" text-anchor="end" font-weight="700" style="fill:var(--rose)">S</text>
 <circle cx="360" cy="150" r="3.4" style="fill:var(--violet)"/>
 <text x="348" y="172" font-size="16.8" text-anchor="end" font-weight="700" style="fill:var(--violet)">o</text>
-<circle cx="428.6" cy="150" r="4.5" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.8"/>
-<text x="438" y="140" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--blue)">a<tspan dy="4" font-size="11.4">0</tspan></text>
-<circle cx="442.4" cy="170.5" r="5" style="fill:var(--rose);stroke:var(--paper);stroke-width:1.5"/>
-<text x="451" y="164" font-size="16.8" font-weight="700" style="fill:var(--rose)">a</text>
-<path d="M428.6 150 L402.05 167.87 M442.4 170.5 L415.85 188.37" style="fill:none;stroke:var(--rose);stroke-width:1.1;opacity:.7"/><path d="M402.05 167.87 L415.85 188.37" style="fill:none;stroke:var(--rose);stroke-width:1.7" marker-start="url(#f42a)" marker-end="url(#f42a)"/><text x="394.02" y="192.17" font-size="16.8" font-weight="700" text-anchor="middle" style="fill:var(--rose)">δ</text>
+<circle cx="428.6" cy="150" r="4.5" style="fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.8"/>
+<text x="438" y="140" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--violet)">a<tspan dy="4" font-size="11.4">0</tspan></text>
+<circle cx="442.4" cy="170.5" r="5" style="fill:var(--blue);stroke:var(--paper);stroke-width:1.5"/>
+<text x="451" y="164" font-size="16.8" font-weight="700" style="fill:var(--blue)">a</text>
+<path d="M428.6 150 L402.05 167.87 M442.4 170.5 L415.85 188.37" style="fill:none;stroke:var(--teal);stroke-width:1.1;opacity:.75"/><path d="M402.05 167.87 L415.85 188.37" style="fill:none;stroke:var(--teal);stroke-width:1.7" marker-start="url(#f42a)" marker-end="url(#f42a)"/><text x="394.02" y="192.17" font-size="16.8" font-weight="700" text-anchor="middle" style="fill:var(--teal)">δ</text>
 <circle cx="520" cy="286" r="4.5" style="fill:var(--amber)"/>
 <text x="530" y="277" font-size="16.8" font-weight="700" style="fill:var(--amber)">A</text>
 </svg>
@@ -2301,8 +2387,14 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="qa-text">
         <h4 class="q"><span class="qt">投影差的概念与特点</span></h4>
         <div class="a">
-          <p class="val">地形起伏引起的像点位移，r 为像点距像主点的距离，h 为高差</p>
+          <p class="val">地形起伏引起的像点位移（投影差）</p>
           <p class="val"><span class="fx">δ=<span class="fr"><span>r·h</span><span>H</span></span></span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>δ</b>：地形起伏引起的像点位移（投影差）</span>
+            <span class="sy"><b>r</b>：像点距像主点的距离</span>
+            <span class="sy"><b>h</b>：地面点相对基准面的高差</span>
+            <span class="sy"><b>H</b>：航高</span>
+          </div>
           <p class="pre gap"><b>分布规律：</b></p>
           <p class="val"><span class="ln">①</span>与 r、h 成正比，与 H 成反比</p>
           <p class="val"><span class="ln">②</span>像主点无位移</p>
@@ -2310,11 +2402,17 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre gap"><b>反求高度：</b></p>
           <p class="val">由投影差反求目标高度</p>
           <p class="val"><span class="fx">h=<span class="fr"><span>Hδ</span><span>r</span></span></span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>h</b>：地面点相对基准面的高差</span>
+            <span class="sy"><b>H</b>：航高</span>
+            <span class="sy"><b>δ</b>：地形起伏引起的像点位移（投影差）</span>
+            <span class="sy"><b>r</b>：像点距像主点的距离</span>
+          </div>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-4-5">
         <div class="figbox">
-          <svg viewBox="0 0 560 320" role="img" aria-label="地形起伏引起的投影差"><defs><marker id="f45a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="f45v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--violet)"/></marker></defs><path d="M30 250 H530" style="stroke:var(--amber);stroke-width:1.6"/><text x="524" y="268" font-size="15.6" text-anchor="end" font-weight="600" style="fill:var(--amber)">地面</text><path d="M40 110 H520" style="stroke:var(--blue);stroke-width:1.4;opacity:.9"/><text x="447" y="100" font-size="15.6" text-anchor="middle" font-weight="600" style="fill:var(--blue)">像平面</text><rect x="222" y="170" width="30" height="80" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.2"/><text x="237" y="161" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--amber)">B</text><text x="237" y="272" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--amber)">A</text><circle cx="420" cy="34" r="4" style="fill:var(--violet)"/><text x="432" y="30" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--violet)">投影中心 S</text><path d="M420 38 V250" style="stroke:var(--violet);stroke-width:1;stroke-dasharray:5 4;opacity:.55"/><path d="M420 34 L237 250" style="stroke:var(--blue);stroke-width:1.2;stroke-dasharray:6 4;opacity:.85"/><path d="M420 34 L237 170" style="stroke:var(--rose);stroke-width:1.2;stroke-dasharray:6 4;opacity:.85"/><circle cx="355.6" cy="110" r="3.6" style="fill:var(--blue)"/><circle cx="317.7" cy="110" r="3.6" style="fill:var(--rose)"/><text x="355.6" y="104" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--blue)">a</text><text x="317.7" y="104" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--rose)">b</text><circle cx="420" cy="110" r="2.8" style="fill:var(--violet)"/><text x="430" y="128" font-size="15" text-anchor="start" font-weight="700" style="fill:var(--violet)">o</text><path d="M317.7 110 V128 M355.6 110 V128" style="stroke:var(--violet);stroke-width:1.1;fill:none;opacity:.8"/><path d="M317.7 122 H355.6" style="stroke:var(--violet);stroke-width:1.2;fill:none" marker-start="url(#f45v)" marker-end="url(#f45v)"/><text x="336.65" y="143" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--violet)">δ</text><path d="M355.6 84 H420" style="stroke:var(--violet);stroke-width:1.1;fill:none" marker-start="url(#f45v)" marker-end="url(#f45v)"/><text x="408" y="74" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--violet)">r</text><path d="M206 170 V250" style="stroke:var(--amber);stroke-width:1.1;fill:none" marker-start="url(#f45a)" marker-end="url(#f45a)"/><text x="198" y="214" font-size="15.6" text-anchor="end" font-weight="700" style="fill:var(--amber)">h</text><path d="M420 34 H468" style="stroke:var(--violet);stroke-width:1;stroke-dasharray:4 4;opacity:.55"/><path d="M474 34 V250" style="stroke:var(--violet);stroke-width:1.1;fill:none" marker-start="url(#f45v)" marker-end="url(#f45v)"/><text x="482" y="146" font-size="15.6" text-anchor="start" font-weight="700" style="fill:var(--violet)">H</text><text x="280" y="308" font-size="16.2" text-anchor="middle" font-weight="700" style="fill:var(--violet)">δ = r·h / H</text></svg>
+          <svg viewBox="0 0 560 320" role="img" aria-label="地形起伏引起的投影差"><defs><marker id="f45g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--green)"/></marker></defs><path d="M30 250 H530" style="stroke:var(--amber);stroke-width:1.6"/><text x="524" y="268" font-size="15.6" text-anchor="end" font-weight="600" style="fill:var(--amber)">地面</text><path d="M40 110 H520" style="stroke:var(--blue);stroke-width:1.4;opacity:.9"/><text x="447" y="100" font-size="15.6" text-anchor="middle" font-weight="600" style="fill:var(--blue)">像平面</text><rect x="222" y="170" width="30" height="80" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.2"/><text x="237" y="161" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--amber)">B</text><text x="237" y="272" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--amber)">A</text><circle cx="420" cy="34" r="4" style="fill:var(--violet)"/><text x="432" y="30" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--violet)">投影中心 S</text><path d="M420 38 V250" style="stroke:var(--violet);stroke-width:1;stroke-dasharray:5 4;opacity:.55"/><path d="M420 34 L237 250" style="stroke:var(--teal);stroke-width:1.2;stroke-dasharray:6 4;opacity:.85"/><path d="M420 34 L237 170" style="stroke:var(--rose);stroke-width:1.2;stroke-dasharray:6 4;opacity:.85"/><circle cx="355.6" cy="110" r="3.6" style="fill:var(--teal)"/><circle cx="317.7" cy="110" r="3.6" style="fill:var(--rose)"/><text x="355.6" y="104" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--teal)">a</text><text x="317.7" y="104" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--rose)">b</text><circle cx="420" cy="110" r="2.8" style="fill:var(--violet)"/><text x="430" y="128" font-size="15" text-anchor="start" font-weight="700" style="fill:var(--violet)">o</text><path d="M317.7 110 V128 M355.6 110 V128" style="stroke:var(--green);stroke-width:1.1;fill:none;opacity:.8"/><path d="M317.7 122 H355.6" style="stroke:var(--green);stroke-width:1.2;fill:none" marker-start="url(#f45g)" marker-end="url(#f45g)"/><text x="336.65" y="143" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--green)">δ</text><path d="M355.6 84 H420" style="stroke:var(--green);stroke-width:1.1;fill:none" marker-start="url(#f45g)" marker-end="url(#f45g)"/><text x="408" y="74" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--green)">r</text><path d="M206 170 V250" style="stroke:var(--green);stroke-width:1.1;fill:none" marker-start="url(#f45g)" marker-end="url(#f45g)"/><text x="198" y="214" font-size="15.6" text-anchor="end" font-weight="700" style="fill:var(--green)">h</text><path d="M420 34 H468" style="stroke:var(--green);stroke-width:1;stroke-dasharray:4 4;opacity:.55"/><path d="M474 34 V250" style="stroke:var(--green);stroke-width:1.1;fill:none" marker-start="url(#f45g)" marker-end="url(#f45g)"/><text x="482" y="146" font-size="15.6" text-anchor="start" font-weight="700" style="fill:var(--green)">H</text><text x="280" y="308" font-size="16.2" text-anchor="middle" font-weight="700" style="fill:var(--green)">δ = r·h / H</text></svg>
         </div>
         <figcaption><span class="cap-t">地形起伏引起的投影差</span><span class="cap-d">地势越高、离像主点越远，像点外移越多：δ 与 r、h 成正比，与航高 H 成反比</span></figcaption>
       </figure>
@@ -2326,9 +2424,22 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="pre"><b>左右视差：</b></p>
           <p class="val">像对上同名地物点的横坐标差</p>
           <p class="val">P=x<sub>1</sub>−x<sub>2</sub>，ΔP=P<sub>C</sub>−P<sub>A</sub></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>P</b>：左右视差（像对上同名地物点的横坐标差）</span>
+            <span class="sy"><b>x<sub>1</sub></b>：同名地物点在左像片上的横坐标</span>
+            <span class="sy"><b>x<sub>2</sub></b>：同名地物点在右像片上的横坐标</span>
+            <span class="sy"><b>ΔP</b>：左右视差较</span>
+            <span class="sy"><b>P<sub>C</sub></b>：C 点的左右视差</span>
+            <span class="sy"><b>P<sub>A</sub></b>：A 点的左右视差</span>
+          </div>
           <p class="pre gap"><b>高差：</b></p>
-          <p class="val">h 为 C 点相对 A 点的高差，b 为像片上的摄影基线长</p>
           <p class="val"><span class="fx">h=<span class="fr"><span>ΔP·H<sub>A</sub></span><span>b+ΔP</span></span></span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>h</b>：C 点相对 A 点的高差</span>
+            <span class="sy"><b>ΔP</b>：左右视差较</span>
+            <span class="sy"><b>H<sub>A</sub></b>：基准点 A 的航高（或平均航高）</span>
+            <span class="sy"><b>b</b>：像片上的摄影基线长</span>
+          </div>
           <p class="pre gap"><b>算例：</b></p>
           <p class="val">ΔP（左右视差较）=−6.4 mm，h（高差）≈−355.6 m</p>
         </div>
@@ -2372,7 +2483,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-5-2">
         <div class="figbox">
-          <svg viewBox="0 0 720 340" role="img" aria-label="太阳同步轨道与同一地方时过境"><defs><marker id="f51" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker><marker id="f52" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><circle cx="300" cy="180" r="76" style="fill:var(--blue);fill-opacity:0.12;stroke:var(--line-2);stroke-width:1.3"/><ellipse cx="300" cy="140" rx="61" ry="7.92" style="fill:none;stroke:var(--line-2);stroke-width:.8;opacity:.6"/><ellipse cx="300" cy="180" rx="76" ry="16.72" style="fill:none;stroke:var(--line-2);stroke-width:.8;opacity:.6"/><ellipse cx="300" cy="220" rx="61" ry="7.92" style="fill:none;stroke:var(--line-2);stroke-width:.8;opacity:.6"/><path d="M300 104 V256" style="stroke:var(--line-2);stroke-width:.8;opacity:.45"/><rect x="273" y="169" width="54" height="22" style="fill:var(--paper-2)"/><rect x="273" y="169" width="54" height="22" style="fill:var(--blue)" fill-opacity="0.12"/><text x="300.0" y="186.0" font-size="15.6" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">地球</text><ellipse cx="300" cy="180" rx="200" ry="136" transform="rotate(-20 300 180)" style="fill:none;stroke:var(--ink-2);stroke-width:1.4;stroke-dasharray:6 5;opacity:.85"/><g transform="translate(354 35)"><rect x="-8" y="-6" width="16" height="12" style="fill:var(--ink-2)"/><rect x="-24" y="-4" width="12" height="8" style="fill:var(--blue)" fill-opacity=".8"/><rect x="12" y="-4" width="12" height="8" style="fill:var(--blue)" fill-opacity=".8"/></g><text x="386.0" y="30.0" font-size="15" text-anchor="start" font-weight="600" style="fill:var(--ink-2)">卫星</text><circle cx="55" cy="78" r="22" style="fill:#e8b23a" fill-opacity="0.9"/><text x="55.0" y="83.5" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">太阳</text><path d="M84 86 L202 160" style="stroke:#c99a2e;stroke-width:1.2;fill:none" marker-end="url(#f51)"/><path d="M94 100 L212 174" style="stroke:#c99a2e;stroke-width:1.2;fill:none" marker-end="url(#f51)"/><path d="M104 114 L222 188" style="stroke:#c99a2e;stroke-width:1.2;fill:none" marker-end="url(#f51)"/><path d="M313.86 114.7 A16 4.6 0 1 0 316 117" style="stroke:var(--ink-2);stroke-width:1.3;fill:none;opacity:.9" marker-end="url(#f52)"/><text x="300.0" y="94.0" font-size="14.4" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">地球自转</text><text x="500.0" y="120.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">轨道 i ≈ 98°</text><text x="300.0" y="20.0" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">同一地方时过境</text></svg>
+          <svg viewBox="0 0 720 340" role="img" aria-label="太阳同步轨道与同一地方时过境"><defs><marker id="f51" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="f52" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker></defs><circle cx="300" cy="180" r="76" style="fill:var(--blue);fill-opacity:0.16;stroke:var(--blue);stroke-width:1.4"/><ellipse cx="300" cy="140" rx="61" ry="7.92" style="fill:none;stroke:var(--blue);stroke-width:.9;opacity:.45"/><ellipse cx="300" cy="180" rx="76" ry="16.72" style="fill:none;stroke:var(--blue);stroke-width:.9;opacity:.45"/><ellipse cx="300" cy="220" rx="61" ry="7.92" style="fill:none;stroke:var(--blue);stroke-width:.9;opacity:.45"/><path d="M300 104 V256" style="stroke:var(--blue);stroke-width:.8;opacity:.35"/><rect x="273" y="169" width="54" height="22" style="fill:var(--blue-soft)"/><text x="300.0" y="186.0" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--blue)">地球</text><ellipse cx="300" cy="180" rx="200" ry="136" transform="rotate(-20 300 180)" style="fill:none;stroke:var(--green);stroke-width:1.5;stroke-dasharray:6 5;opacity:.9"/><g transform="translate(354 35)"><rect x="-8" y="-6" width="16" height="12" style="fill:var(--violet)"/><rect x="-24" y="-4" width="12" height="8" style="fill:var(--violet)" fill-opacity=".85"/><rect x="12" y="-4" width="12" height="8" style="fill:var(--violet)" fill-opacity=".85"/></g><text x="386.0" y="30.0" font-size="15" text-anchor="start" font-weight="600" style="fill:var(--violet)">卫星</text><circle cx="55" cy="78" r="22" style="fill:#e8b23a" fill-opacity="0.9" stroke="var(--amber)" stroke-width="1.2"/><text x="55.0" y="83.5" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--amber)">太阳</text><path d="M84 86 L202 160" style="stroke:#c99a2e;stroke-width:1.2;fill:none" marker-end="url(#f51)"/><path d="M94 100 L212 174" style="stroke:#c99a2e;stroke-width:1.2;fill:none" marker-end="url(#f51)"/><path d="M104 114 L222 188" style="stroke:#c99a2e;stroke-width:1.2;fill:none" marker-end="url(#f51)"/><path d="M313.86 114.7 A16 4.6 0 1 0 316 117" style="stroke:var(--blue);stroke-width:1.3;fill:none;opacity:.9" marker-end="url(#f52)"/><text x="300.0" y="94.0" font-size="14.4" text-anchor="middle" font-weight="600" style="fill:var(--blue)">地球自转</text><text x="500.0" y="120.0" font-size="15" text-anchor="start" font-weight="600" style="fill:var(--green)">轨道 i ≈ 98°</text><text x="300.0" y="20.0" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--green)">同一地方时过境</text></svg>
         </div>
         <figcaption><span class="cap-t">太阳同步轨道</span><span class="cap-d">轨道面与地日连线的夹角不变，每次过境的地方时和光照都一致，多时相图像才好对比</span></figcaption>
       </figure>
@@ -2595,8 +2706,13 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <div class="qa" id="ch7-s2-q5">
         <h4 class="q"><span class="qt">系统辐射校正的做法</span></h4>
         <div class="a">
-          <p class="val">镜头边缘亮度随视场角衰减，θ 为像点成像时光线与主光轴的夹角</p>
+          <p class="val">镜头边缘亮度随视场角衰减</p>
           <p class="val"><span class="fx">g′=<span class="fr"><span>g</span><span>cosθ</span></span></span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>g′</b>：校正后的图像灰度值</span>
+            <span class="sy"><b>g</b>：原始图像灰度值</span>
+            <span class="sy"><b>θ</b>：像点成像时光线与主光轴的夹角</span>
+          </div>
         </div>
       </div>
       <div class="qa pair" id="ch7-s2-q6">
@@ -2609,7 +2725,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-7-5">
         <div class="figbox">
-          <svg viewBox="0 0 720 280" role="img" aria-label="传感器接收的目标反射辐射与程辐射示意图"><defs><marker id="fm75a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="fm75b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker><marker id="fm75c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker></defs><rect x="36" y="76" width="648" height="126" style="fill:var(--blue-soft);fill-opacity:.65;stroke:var(--line-2);stroke-dasharray:5 5"/><text x="54" y="98" font-size="13.5" style="fill:var(--ink-3)">大气层</text><g style="fill:var(--blue);fill-opacity:.35"><circle cx="140" cy="100" r="2.8"/><circle cx="260" cy="166" r="2.8"/><circle cx="330" cy="104" r="2.8"/><circle cx="470" cy="170" r="2.8"/><circle cx="540" cy="140" r="2.8"/><circle cx="650" cy="160" r="2.8"/><circle cx="220" cy="118" r="2.8"/><circle cx="620" cy="118" r="2.8"/></g><rect x="36" y="212" width="648" height="34" style="fill:var(--amber-soft);stroke:var(--amber)"/><text x="360" y="234" font-size="14" text-anchor="middle" style="fill:var(--ink-2)">目标地物</text><circle cx="78" cy="32" r="16" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><text x="78" y="37" font-size="13.5" text-anchor="middle" style="fill:var(--ink-2)">太阳</text><path d="M88 46 L289.58 212" style="stroke:var(--amber);stroke-width:1.7;fill:none" marker-end="url(#fm75a)"/><rect x="578" y="16" width="108" height="38" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="632" y="40.5" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">传感器</text><path d="M289.58 212 L616.56 54" style="stroke:var(--ink-2);stroke-width:1.8;fill:none" marker-end="url(#fm75b)"/><text x="402" y="180" font-size="13.5" style="fill:var(--ink-2)">目标反射辐射</text><path d="M88 48 L175.87 135.87" style="stroke:var(--amber);stroke-width:1.4;stroke-dasharray:5 5;fill:none" marker-end="url(#fm75a)"/><circle cx="180" cy="140" r="5" style="fill:var(--blue)"/><path d="M184.92 139.09 L643.07 54" style="stroke:var(--blue);stroke-width:1.8;fill:none" marker-end="url(#fm75c)"/><text x="360" y="92" font-size="13.5" text-anchor="middle" style="fill:var(--blue)">程辐射 Lp</text></svg>
+          <svg viewBox="0 0 720 280" role="img" aria-label="传感器接收的目标反射辐射与程辐射示意图"><defs><marker id="fm75a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="fm75b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--green)"/></marker><marker id="fm75c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--blue)"/></marker></defs><rect x="36" y="76" width="648" height="126" style="fill:var(--paper-2);fill-opacity:.65;stroke:var(--cloud);stroke-dasharray:5 5"/><text x="54" y="98" font-size="13.5" style="fill:var(--ink-3)">大气层</text><g style="fill:var(--blue);fill-opacity:.55"><circle cx="140" cy="100" r="2.8"/><circle cx="260" cy="166" r="2.8"/><circle cx="330" cy="104" r="2.8"/><circle cx="470" cy="170" r="2.8"/><circle cx="540" cy="140" r="2.8"/><circle cx="650" cy="160" r="2.8"/><circle cx="220" cy="118" r="2.8"/><circle cx="620" cy="118" r="2.8"/></g><rect x="36" y="212" width="648" height="34" style="fill:var(--green-soft);stroke:var(--green)"/><text x="360" y="234" font-size="14" text-anchor="middle" style="fill:var(--green)">目标地物</text><circle cx="78" cy="32" r="16" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><text x="78" y="37" font-size="13.5" text-anchor="middle" style="fill:var(--amber)">太阳</text><path d="M88 46 L289.58 212" style="stroke:var(--amber);stroke-width:1.7;fill:none" marker-end="url(#fm75a)"/><rect x="578" y="16" width="108" height="38" style="fill:var(--violet-soft);stroke:var(--violet)"/><text x="632" y="40.5" font-size="14.5" font-weight="600" text-anchor="middle" style="fill:var(--violet)">传感器</text><path d="M289.58 212 L616.56 54" style="stroke:var(--green);stroke-width:1.8;fill:none" marker-end="url(#fm75b)"/><text x="402" y="180" font-size="13.5" style="fill:var(--green)">目标反射辐射</text><path d="M88 48 L175.87 135.87" style="stroke:var(--amber);stroke-width:1.4;stroke-dasharray:5 5;fill:none" marker-end="url(#fm75a)"/><circle cx="180" cy="140" r="5" style="fill:var(--blue)"/><path d="M184.92 139.09 L643.07 54" style="stroke:var(--blue);stroke-width:1.8;fill:none" marker-end="url(#fm75c)"/><text x="360" y="92" font-size="13.5" text-anchor="middle" style="fill:var(--blue)">程辐射 Lp</text></svg>
         </div>
         <figcaption><span class="cap-t">传感器接收的辐射与程辐射</span><span class="cap-d">传感器收到的是目标反射辐射与大气散射直接进入传感器的程辐射 Lp 之和；大气校正要去掉的是程辐射 Lp</span></figcaption>
       </figure>
@@ -2671,9 +2787,9 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
   <marker id="f77" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-3)"/></marker>
 </defs>
 <rect x="36" y="24" width="376" height="32" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.5"/><text x="224" y="45" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">① 准备</text><path d="M224 56 V67" style="fill:none;stroke:var(--ink-3);stroke-width:1.7" marker-end="url(#f77)"/><rect x="36" y="67" width="376" height="32" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.5"/><text x="224" y="88" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">② 输入图像</text><path d="M224 99 V110" style="fill:none;stroke:var(--ink-3);stroke-width:1.7" marker-end="url(#f77)"/><rect x="36" y="110" width="376" height="32" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><text x="224" y="131" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">③ 选取地面控制点（GCP）</text><path d="M224 142 V153" style="fill:none;stroke:var(--ink-3);stroke-width:1.7" marker-end="url(#f77)"/><rect x="36" y="153" width="376" height="32" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5"/><text x="224" y="174" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">④ 建立变换函数</text><path d="M224 185 V196" style="fill:none;stroke:var(--ink-3);stroke-width:1.7" marker-end="url(#f77)"/><rect x="36" y="196" width="376" height="32" style="fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.5"/><text x="224" y="217" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">⑤ 逐像元位置变换</text><path d="M224 228 V239" style="fill:none;stroke:var(--ink-3);stroke-width:1.7" marker-end="url(#f77)"/><rect x="36" y="239" width="376" height="32" style="fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.5"/><text x="224" y="260" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">⑥ 重采样</text><path d="M224 271 V282" style="fill:none;stroke:var(--ink-3);stroke-width:1.7" marker-end="url(#f77)"/><rect x="36" y="282" width="376" height="32" style="fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.5"/><text x="224" y="303" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink-2)">⑦ 输出</text>
-<rect x="458" y="84" width="238" height="184" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.6"/>
-<text x="577" y="112" text-anchor="middle" font-size="13.8" font-weight="700" style="fill:var(--amber)">多项式与重采样</text>
-<path d="M542 123 H612" style="stroke:var(--amber);stroke-width:1.2;opacity:.45"/>
+<rect x="458" y="84" width="238" height="184" style="fill:var(--paper-2);stroke:var(--cloud);stroke-width:1.6"/>
+<text x="577" y="112" text-anchor="middle" font-size="13.8" font-weight="700" style="fill:var(--ink-2)">多项式与重采样</text>
+<path d="M542 123 H612" style="stroke:var(--line-2);stroke-width:1.2;opacity:.8"/>
 <text x="474" y="146" font-size="12" style="fill:var(--ink-2)">n 次系数个数：(n+1)(n+2)/2</text>
 <text x="474" y="169" font-size="12" style="fill:var(--ink-2)">一次：6 个系数，至少 3 个 GCP</text>
 <text x="474" y="192" font-size="12" style="fill:var(--ink-2)">二次：12 个系数，至少 6 个 GCP</text>
@@ -2762,8 +2878,8 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="a">
           <p class="val">扩大光谱差异、削弱地形阴影、突出植被</p>
           <p class="pre gap"><b>例：</b></p>
-          <p class="val">水体 TM4/TM7 为 16/1（比值 16）</p>
-          <p class="val">沙滩 TM4/TM7 为 17/4（比值 4.25）</p>
+          <p class="val">水体 TM4/TM7：16/1（比值 16）</p>
+          <p class="val">沙滩 TM4/TM7：17/4（比值 4.25）</p>
         </div>
       </div>
       <div class="qa pair" id="ch7-s4-q16">
@@ -2773,6 +2889,12 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
           <p class="val">3×3 窗口逐像元滑动</p>
           <p class="val">均值模板 1/9，锐化模板中心 5、四周 −1</p>
           <p class="val"><span class="fx">R=Σw·z</span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>R</b>：卷积输出值（模板响应）</span>
+            <span class="sy"><b>Σ</b>：窗口内求和</span>
+            <span class="sy"><b>w</b>：模板权重</span>
+            <span class="sy"><b>z</b>：窗口内像元的灰度值</span>
+          </div>
         </div>
         </div>
         <figure class="qa-fig" id="qa-fig-7-4">
@@ -2796,7 +2918,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-7-6">
         <div class="figbox">
-          <svg viewBox="0 0 720 280" role="img" aria-label="红光与近红外反射差异与 NDVI 公式示意图"><rect x="163.5" y="54" width="27" height="160" style="fill:#d9534f;fill-opacity:.13"/><rect x="222" y="54" width="63" height="160" style="fill:var(--blue);fill-opacity:.16"/><path d="M60 54 V214 H420" style="stroke:var(--line-2);stroke-width:1.2;fill:none"/><path d="M60 134 H420" style="stroke:var(--line-2);stroke-width:.8;stroke-dasharray:3 4;opacity:.55"/><path d="M60 54 H420" style="stroke:var(--line-2);stroke-width:.8;stroke-dasharray:3 4;opacity:.55"/><text x="52" y="218" font-size="13" text-anchor="end" style="fill:var(--ink-2)">0</text><text x="52" y="138" font-size="13" text-anchor="end" style="fill:var(--ink-2)">50</text><text x="52" y="58" font-size="13" text-anchor="end" style="fill:var(--ink-2)">100</text><text x="60" y="28" font-size="14.5" text-anchor="middle" style="fill:var(--ink-2)">反射率 ρ / %</text><text x="177" y="45" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">红光</text><text x="253.5" y="45" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">近红外</text><path d="M60 210 L78 205 L96 202 L116 194 L132 191 L148 198 L164 206 L176 207 L190 204 L200 190 L210 165 L220 128 L230 108 L244 101 L270 98 L300 101 L330 105 L360 112 L390 126 L420 145" style="stroke:var(--blue);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round"/><circle cx="176" cy="207" r="4" style="fill:#b04a3a"/><text x="176" y="190" font-size="13" font-weight="600" text-anchor="middle" style="fill:#b04a3a">反射低</text><circle cx="258" cy="99" r="4" style="fill:var(--blue)"/><text x="258" y="84" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--blue)">反射高</text><path d="M60 214 V219 M150 214 V219 M240 214 V219 M330 214 V219 M420 214 V219" style="stroke:var(--line-2);stroke-width:1"/><text x="60" y="237" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">0.4</text><text x="150" y="237" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">0.6</text><text x="240" y="237" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">0.8</text><text x="330" y="237" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">1.0</text><text x="420" y="237" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">1.2</text><text x="420" y="262" font-size="14.5" text-anchor="end" style="fill:var(--ink-2)">波长 λ / μm</text><rect x="444" y="60" width="260" height="152" style="fill:var(--amber-soft);stroke:var(--amber)"/><text x="462" y="86" font-size="14" font-weight="700" style="fill:var(--ink)">NDVI（归一化植被指数）</text><text x="462" y="116" font-size="13.8" font-weight="600" style="fill:var(--ink)">NDVI = (NIR − R) / (NIR + R)</text><text x="462" y="148" font-size="13" style="fill:var(--ink-2)">NIR：近红外反射率</text><text x="462" y="170" font-size="13" style="fill:var(--ink-2)">R：红光反射率</text><text x="462" y="196" font-size="12.8" style="fill:var(--ink-3)">植被：R 低、NIR 高，NDVI 大</text></svg>
+          <svg viewBox="0 0 720 280" role="img" aria-label="红光与近红外反射差异与 NDVI 公式示意图"><rect x="163.5" y="54" width="27" height="160" style="fill:var(--rose);fill-opacity:.16"/><rect x="222" y="54" width="63" height="160" style="fill:var(--blue);fill-opacity:.16"/><path d="M60 54 V214 H420" style="stroke:var(--line-2);stroke-width:1.2;fill:none"/><path d="M60 134 H420" style="stroke:var(--line-2);stroke-width:.8;stroke-dasharray:3 4;opacity:.55"/><path d="M60 54 H420" style="stroke:var(--line-2);stroke-width:.8;stroke-dasharray:3 4;opacity:.55"/><text x="52" y="218" font-size="13" text-anchor="end" style="fill:var(--ink-2)">0</text><text x="52" y="138" font-size="13" text-anchor="end" style="fill:var(--ink-2)">50</text><text x="52" y="58" font-size="13" text-anchor="end" style="fill:var(--ink-2)">100</text><text x="60" y="28" font-size="14.5" text-anchor="middle" style="fill:var(--ink-2)">反射率 ρ / %</text><text x="177" y="45" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">红光</text><text x="253.5" y="45" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">近红外</text><path d="M60 210 L78 205 L96 202 L116 194 L132 191 L148 198 L164 206 L176 207 L190 204 L200 190 L210 165 L220 128 L230 108 L244 101 L270 98 L300 101 L330 105 L360 112 L390 126 L420 145" style="stroke:var(--green);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round"/><circle cx="176" cy="207" r="4" style="fill:var(--rose)"/><text x="176" y="190" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--rose)">反射低</text><circle cx="258" cy="99" r="4" style="fill:var(--blue)"/><text x="258" y="84" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--blue)">反射高</text><path d="M60 214 V219 M150 214 V219 M240 214 V219 M330 214 V219 M420 214 V219" style="stroke:var(--line-2);stroke-width:1"/><text x="60" y="237" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">0.4</text><text x="150" y="237" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">0.6</text><text x="240" y="237" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">0.8</text><text x="330" y="237" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">1.0</text><text x="420" y="237" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">1.2</text><text x="420" y="262" font-size="14.5" text-anchor="end" style="fill:var(--ink-2)">波长 λ / μm</text><rect x="444" y="60" width="260" height="152" style="fill:var(--amber-soft);stroke:var(--amber)"/><text x="462" y="86" font-size="14" font-weight="700" style="fill:var(--ink)">NDVI（归一化植被指数）</text><text x="462" y="116" font-size="13.8" font-weight="600" style="fill:var(--ink)">NDVI = (NIR − R) / (NIR + R)</text><text x="462" y="148" font-size="13" style="fill:var(--ink-2)">NIR：近红外反射率</text><text x="462" y="170" font-size="13" style="fill:var(--ink-2)">R：红光反射率</text><text x="462" y="196" font-size="12.8" style="fill:var(--ink-3)">植被：R 低、NIR 高，NDVI 大</text></svg>
         </div>
         <figcaption><span class="cap-t">红光与近红外反射差异与 NDVI</span><span class="cap-d">植被在红光波段反射低、在近红外波段反射高；NDVI 用两者之差与两者之和的比值突出植被信息</span></figcaption>
       </figure>
@@ -2806,11 +2928,18 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <div class="a">
           <p class="pre"><b>RVI：</b></p>
           <p class="val">比值植被指数，近红外与红波段之比</p>
-          <p class="val">计算式：TM4（近红外）/TM3（红）</p>
+          <p class="val">计算式：<span class="fx">TM4/TM3</span></p>
+          <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>TM4</b>：近红外波段的反射率（或亮度值）</span>
+            <span class="sy"><b>TM3</b>：红光波段的反射率（或亮度值）</span>
+          </div>
           <p class="pre gap"><b>NDVI：</b></p>
           <p class="val">归一化植被指数，可部分消除光照与地形影响</p>
           <p class="val"><span class="fx"><span class="fr"><span>TM4−TM3</span><span>TM4+TM3</span></span></span></p>
-          <p class="val">式中：TM4（近红外）、TM3（红）</p>
+                    <div class="syms" role="note" aria-label="式中符号">
+            <span class="sy"><b>TM4</b>：近红外波段的反射率（或亮度值）</span>
+            <span class="sy"><b>TM3</b>：红光波段的反射率（或亮度值）</span>
+          </div>
         </div>
       </div>
       <div class="qa" id="ch7-s4-q19">
@@ -4178,27 +4307,6 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
   }
   burger.addEventListener('click', function(){ setNav(!document.body.classList.contains('nav')); });
   document.getElementById('scrim').addEventListener('click', function(){ setNav(false); });
-  /* 侧边栏收起：最右侧中间的箭头，收起后留在左边缘 */
-  var SIDE_KEY = 'rs-side-min';
-  var sideHandle = document.getElementById('sideHandle');
-  function syncSideHandle(){
-    if(!sideHandle) return;
-    var min = document.body.classList.contains('side-min');
-    sideHandle.setAttribute('aria-expanded', min ? 'false' : 'true');
-    sideHandle.setAttribute('aria-label', min ? '展开侧边栏' : '收起侧边栏');
-    sideHandle.title = min ? '展开侧边栏' : '收起侧边栏';
-  }
-  function setSideMin(min){
-    document.body.classList.toggle('side-min', min);
-    RS.lsSet(SIDE_KEY, min ? '1' : '0', {silent:true});
-    if(min) setNav(false);
-    syncSideHandle();
-  }
-  if(RS.lsGet(SIDE_KEY, true) === '1') document.body.classList.add('side-min');
-  syncSideHandle();
-  if(sideHandle) sideHandle.addEventListener('click', function(){
-    setSideMin(!document.body.classList.contains('side-min'));
-  });
   navEl.addEventListener('click', function(e){
     if(e.target.closest('a')) setNav(false);
   });
@@ -6483,7 +6591,6 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
   (function(){
     function trigger(k){
       if(k === 'h'){
-        setSideMin(false);
         if(matchMedia('(max-width:1100px)').matches){ setNav(true); }
         var search = document.getElementById('q');
         if(!search) return false;
@@ -6491,7 +6598,11 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         try{ search.select(); }catch(err){}
         return true;
       }
-      var map = { e: 'edToggle', c: 'favToggle', a: 'noteToggle', u: 'allToggle', s: 'fsToggle', t: 'cardBtn', f: 'focusBtn', n: 'sideHandle', i: 'aiHandle' };
+      if(k === 'i'){
+        if(typeof window.__rsAiToggle === 'function'){ window.__rsAiToggle(); return true; }
+        return false;
+      }
+      var map = { e: 'edToggle', c: 'favToggle', a: 'noteToggle', u: 'allToggle', s: 'fsToggle', t: 'cardBtn', f: 'focusBtn' };
       var id = map[k];
       if(!id) return false;
       var btn = document.getElementById(id);
@@ -6503,7 +6614,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       if(e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
       if(!e.key || e.key.length !== 1) return;
       var k = e.key.toLowerCase();
-      if(!/^[hecustfani]$/.test(k)) return;
+      if(!/^[hecustfai]$/.test(k)) return;
       var ae = document.activeElement;
       if(ae && ae !== document.body && ae !== document.documentElement) return;
       if(document.body.classList.contains('cd-open') || document.body.classList.contains('focus')) return;
@@ -7558,7 +7669,6 @@ window.__RS_KB=[{"id":"ch1-s1","title":"1.1 遥感的基本概念","text":"1.1 �
   };
 
   var el = {
-    handle: document.getElementById('aiHandle'),
     scrim: document.getElementById('aiScrim'),
     histBtn: document.getElementById('aiHistBtn'),
     hist: document.getElementById('aiHist'),
@@ -8733,17 +8843,12 @@ window.__RS_KB=[{"id":"ch1-s1","title":"1.1 遥感的基本概念","text":"1.1 �
     document.documentElement.classList.toggle('ai-open', open);
     if(RS.lsSet) RS.lsSet(K_OPEN, open ? '1' : '0', {silent:true});
     else { try{ localStorage.setItem(K_OPEN, open ? '1' : '0'); }catch(err){} }
-    if(el.handle){
-      el.handle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      el.handle.title = open ? '收起 AI 侧栏' : '展开 AI 问答';
-      el.handle.setAttribute('aria-label', open ? '收起 AI 侧栏' : '展开 AI 问答');
-    }
   }
-  if(el.handle) el.handle.addEventListener('click', function(){
+  window.__rsAiToggle = function(){
     var open = !document.body.classList.contains('ai-open');
     setOpen(open);
-    if(open) el.input.focus();
-  });
+    if(open && el.input) el.input.focus();
+  };
   if(el.scrim) el.scrim.addEventListener('click', function(){ setOpen(false); });
 
   if(el.newBtn) el.newBtn.addEventListener('click', newChat);
@@ -9037,11 +9142,6 @@ window.__RS_KB=[{"id":"ch1-s1","title":"1.1 遥感的基本概念","text":"1.1 �
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){} // no-op
   document.body.classList.toggle('ai-open', open);
   document.documentElement.classList.toggle('ai-open', open);
-  if(el.handle){
-    el.handle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    el.handle.title = open ? '收起 AI 侧栏' : '展开 AI 问答';
-    el.handle.setAttribute('aria-label', open ? '收起 AI 侧栏' : '展开 AI 问答');
-  }
   updateCompose();
   renderAll();
   addEventListener('pagehide', function(){ closeAllMcpSessions(true); });
