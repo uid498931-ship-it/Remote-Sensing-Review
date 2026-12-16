@@ -216,6 +216,7 @@ body.editing .chapter .num:hover,body.editing .sec > h3 .sn:hover{text-decoratio
 }
 .a .fx{
   display:inline-flex;align-items:center;flex-wrap:nowrap;vertical-align:middle;line-height:1.3;
+  position:relative;top:.056em;
   font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,var(--serif);color:var(--ink);
   background:var(--paper-2);border-radius:0;padding:2px 7px;white-space:nowrap;font-size:.97em;
 }
@@ -2088,7 +2089,37 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-3-8">
         <div class="figbox">
-          <svg viewBox="0 0 560 300" role="img" aria-label="侧视雷达几何：斜距、地距与入射角"><defs><marker id="f61" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><rect x="80" y="44" width="60" height="24" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="110" y="61" font-size="14.4" text-anchor="middle" style="fill:var(--ink-2)">雷达</text><path d="M110 68 V76" style="stroke:var(--ink-3);stroke-width:1.2"/><path d="M150 40 H208" style="stroke:var(--ink-3);stroke-width:1.3;fill:none" marker-end="url(#f61)"/><text x="179" y="34" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">V</text><path d="M30 250 H530" style="stroke:var(--line-2);stroke-width:1.6"/><path d="M110 76 L320 250 L500 250 Z" style="fill:var(--ink-2);fill-opacity:.07;stroke:none"/><path d="M110 76 L320 250 M110 76 L500 250" style="stroke:var(--ink-3);stroke-width:1.1;opacity:.6"/><path d="M110 76 V250" style="stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 4"/><text x="102" y="268" font-size="14.4" text-anchor="end" style="fill:var(--ink-2)">星下点</text><path d="M110 76 L430 250" style="stroke:var(--ink-2);stroke-width:1.5"/><circle cx="430" cy="250" r="3.6" style="fill:var(--ink-2)"/><text x="270" y="182" font-size="15" style="fill:var(--ink-2)" transform="rotate(28.5 270 182)">斜距 R</text><path d="M50 76 V250" style="stroke:var(--ink-3);stroke-width:1.1;fill:none" marker-start="url(#f61)" marker-end="url(#f61)"/><text x="42" y="166" font-size="15.6" text-anchor="end" font-weight="600" style="fill:var(--ink-2)">H</text><path d="M110 266 H430" style="stroke:var(--ink-3);stroke-width:1.1;fill:none" marker-start="url(#f61)" marker-end="url(#f61)"/><text x="270" y="291" font-size="15" text-anchor="middle" style="fill:var(--ink-2)">地距 G</text><path d="M430 250 V206" style="stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3"/><path d="M430 206 A44 44 0 0 0 391.6 228.5" style="stroke:var(--ink-3);stroke-width:1.1;fill:none"/><text x="413" y="232" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">θ</text><text x="30" y="291" font-size="14.4" text-anchor="start" style="fill:var(--ink-2)">近距：压缩</text><text x="522" y="291" font-size="14.4" text-anchor="end" style="fill:var(--ink-2)">远距：拉伸</text></svg>
+          <svg viewBox="0 0 560 300" role="img" aria-label="侧视雷达几何：斜距、地距与入射角">
+<defs>
+  <marker id="f61v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--violet)"/></marker>
+  <marker id="f61a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker>
+</defs>
+<rect x="80" y="44" width="60" height="24" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.4"/>
+<text x="110" y="61" font-size="14.4" text-anchor="middle" font-weight="600" style="fill:var(--blue)">雷达</text>
+<path d="M110 68 V76" style="stroke:var(--blue);stroke-width:1.2"/>
+<path d="M150 40 H208" style="stroke:var(--violet);stroke-width:1.4;fill:none" marker-end="url(#f61v)"/>
+<text x="179" y="34" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--violet)">V</text>
+<path d="M30 250 H530" style="stroke:var(--cloud);stroke-width:1.6"/>
+<path d="M110 76 L320 250 L430 250 Z" style="fill:var(--blue-soft);fill-opacity:.9;stroke:none"/>
+<path d="M110 76 L430 250 L500 250 Z" style="fill:var(--amber-soft);fill-opacity:.9;stroke:none"/>
+<path d="M110 76 L320 250" style="stroke:var(--blue);stroke-width:1.2;opacity:.55;fill:none"/>
+<path d="M110 76 L500 250" style="stroke:var(--amber);stroke-width:1.2;opacity:.8;fill:none"/>
+<path d="M110 76 V250" style="stroke:var(--blue);stroke-width:1;stroke-dasharray:4 4;opacity:.65"/>
+<text x="110" y="268" font-size="14.4" text-anchor="middle" font-weight="600" style="fill:var(--blue)">星下点</text>
+<path d="M110 76 L430 250" style="stroke:var(--rose);stroke-width:1.7"/>
+<circle cx="430" cy="250" r="8" style="fill:var(--rose);fill-opacity:.16"/>
+<circle cx="430" cy="250" r="3.6" style="fill:var(--rose)"/>
+<text x="270" y="182" font-size="15" font-weight="600" style="fill:var(--rose)" transform="rotate(28.5 270 182)">斜距 R</text>
+<path d="M50 76 V250" style="stroke:var(--violet);stroke-width:1.2;fill:none" marker-start="url(#f61v)" marker-end="url(#f61v)"/>
+<text x="42" y="166" font-size="15.6" text-anchor="end" font-weight="700" style="fill:var(--violet)">H</text>
+<path d="M110 266 H430" style="stroke:var(--amber);stroke-width:1.2;fill:none" marker-start="url(#f61a)" marker-end="url(#f61a)"/>
+<text x="270" y="291" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--amber)">地距 G</text>
+<path d="M430 250 V206" style="stroke:var(--violet);stroke-width:1;stroke-dasharray:3 3"/>
+<path d="M430 206 A44 44 0 0 0 391.6 228.5" style="stroke:var(--violet);stroke-width:1.2;fill:none"/>
+<text x="413" y="232" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--violet)">θ</text>
+<text x="30" y="291" font-size="14.4" text-anchor="start" font-weight="600" style="fill:var(--blue)">近距：压缩</text>
+<text x="522" y="291" font-size="14.4" text-anchor="end" font-weight="600" style="fill:var(--rose)">远距：拉伸</text>
+</svg>
         </div>
         <figcaption><span class="cap-t">侧视雷达几何</span><span class="cap-d">记录的是斜距而不是地距，所以近距端压缩、远距端拉伸，θ 越小压缩越强</span></figcaption>
       </figure>
@@ -2096,12 +2127,12 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
       <div class="qa" id="ch3-s2-q9b">
         <h4 class="q"><span class="qt">侧视雷达方位分辨率的计算</span></h4>
         <div class="a">
-          <p class="val">真实孔径随距离变差</p>
-          <p class="val">合成孔径与距离无关</p>
-          <p class="val">真实孔径：<span class="fx">ρ<sub>a</sub>=<span class="fr"><span>λR</span><span>l</span></span></span></p>
-          <p class="val">合成孔径：<span class="fx">ρ<sub>a</sub>=<span class="fr"><span>l</span><span>2</span></span></span></p>
-          <p class="pre gap"><b>真实 vs 合成：</b></p>
-          <p class="val">真实孔径靠加长天线</p>
+          <p class="val">真实孔径雷达随距离变差</p>
+          <p class="val">合成孔径雷达与距离无关</p>
+          <p class="val">真实孔径雷达：<span class="fx">ρ<sub>a</sub>=<span class="fr"><span>λR</span><span>l</span></span></span></p>
+          <p class="val">合成孔径雷达：<span class="fx">ρ<sub>a</sub>=<span class="fr"><span>l</span><span>2</span></span></span></p>
+          <p class="pre gap"><b>真实孔径雷达 vs 合成孔径雷达：</b></p>
+          <p class="val">真实孔径雷达靠加长天线</p>
           <p class="val">合成孔径雷达（SAR）用小天线沿航迹合成大孔径，可星载但处理复杂</p>
         </div>
       </div>
@@ -2158,7 +2189,39 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-4-1">
         <div class="figbox">
-          <svg viewBox="0 0 720 296" role="img" aria-label="中心投影与垂直投影对比"><defs><marker id="f41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><text x="40.0" y="28.0" font-size="16.2" text-anchor="start" font-weight="600" style="fill:var(--ink-2)">中心投影（航空像片）</text><text x="390.0" y="28.0" font-size="16.2" text-anchor="start" font-weight="600" style="fill:var(--ink-2)">垂直投影（地形图）</text><path d="M50 132 H340" style="stroke:var(--line-2);stroke-width:1.6"/><text x="52.0" y="124.0" font-size="14.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">像片 P</text><path d="M40 252 H340" style="stroke:var(--line-2);stroke-width:1.6"/><text x="52.0" y="270.0" font-size="14.4" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">基准面</text><rect x="252" y="172" width="28" height="80" style="fill:var(--amber-soft);stroke:var(--amber)"/><text x="288.0" y="216.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">高差 h</text><circle cx="170" cy="72" r="4.5" style="fill:var(--ink-2)"/><text x="178.0" y="68.0" font-size="15" text-anchor="start" font-weight="600" style="fill:var(--ink-2)">S</text><path d="M170 72 V252" style="stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 4;opacity:.7"/><path d="M170 72 L266 172 M170 72 L266 252" style="stroke:var(--ink-2);stroke-width:1.3;fill:none"/><circle cx="228" cy="132" r="3.2" style="fill:var(--ink-2)"/><circle cx="202" cy="132" r="3.2" style="fill:var(--ink-2)"/><circle cx="170" cy="132" r="3.2" style="fill:var(--ink-2)"/><text x="228.0" y="152.0" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">b</text><text x="202.0" y="152.0" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">a</text><text x="164.0" y="122.0" font-size="15" text-anchor="end" font-weight="600" style="fill:var(--ink-2)">n</text><path d="M202 132 V108 M228 132 V108" style="stroke:var(--ink-2);stroke-width:1.1;fill:none;opacity:.8"/><path d="M202 116 H228" style="stroke:var(--ink-2);stroke-width:1.1;fill:none" marker-start="url(#f41)" marker-end="url(#f41)"/><text x="215.0" y="107.0" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">δ</text><text x="195.0" y="286.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">高处像点 b 背离像主点 n 移动</text><path d="M380 252 H700" style="stroke:var(--line-2);stroke-width:1.6"/><text x="392.0" y="64.0" font-size="15" text-anchor="start" font-weight="400" style="fill:var(--ink-2)">地面点沿铅垂线投影</text><path d="M400 252 L470 160 L520 160 L590 252" style="fill:var(--paper-2);stroke:var(--line-2);stroke-width:1.2"/><path d="M470 160 V252 M520 160 V252" style="stroke:var(--ink-2);stroke-width:1;stroke-dasharray:4 4"/><circle cx="470" cy="252" r="3" style="fill:var(--ink-2)"/><circle cx="520" cy="252" r="3" style="fill:var(--ink-2)"/><text x="495.0" y="272.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">平面位置不变</text></svg>
+          <svg viewBox="0 0 720 296" role="img" aria-label="中心投影与垂直投影对比">
+<defs><marker id="f41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--violet)"/></marker></defs>
+<text x="40.0" y="28.0" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--blue)">中心投影（航空像片）</text>
+<text x="390.0" y="28.0" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--violet)">垂直投影（地形图）</text>
+<path d="M50 132 H340" style="stroke:var(--blue);stroke-width:1.5;opacity:.9"/>
+<text x="52.0" y="124.0" font-size="14.4" text-anchor="start" font-weight="600" style="fill:var(--blue)">像片 P</text>
+<path d="M40 252 H340" style="stroke:var(--amber);stroke-width:1.5;opacity:.9"/>
+<text x="52.0" y="270.0" font-size="14.4" text-anchor="start" font-weight="600" style="fill:var(--amber)">基准面</text>
+<rect x="252" y="172" width="28" height="80" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.3"/>
+<text x="288.0" y="216.0" font-size="15" text-anchor="start" font-weight="600" style="fill:var(--amber)">高差 h</text>
+<circle cx="170" cy="72" r="4.5" style="fill:var(--violet)"/>
+<text x="178.0" y="68.0" font-size="15" text-anchor="start" font-weight="700" style="fill:var(--violet)">S</text>
+<path d="M170 72 V252" style="stroke:var(--violet);stroke-width:1;stroke-dasharray:4 4;opacity:.5"/>
+<path d="M170 72 L266 172" style="stroke:var(--rose);stroke-width:1.5;fill:none"/>
+<path d="M170 72 L266 252" style="stroke:var(--blue);stroke-width:1.5;fill:none"/>
+<circle cx="228" cy="132" r="3.4" style="fill:var(--rose)"/>
+<circle cx="202" cy="132" r="3.4" style="fill:var(--blue)"/>
+<circle cx="170" cy="132" r="3.4" style="fill:var(--violet)"/>
+<text x="228.0" y="152.0" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--rose)">b</text>
+<text x="202.0" y="152.0" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--blue)">a</text>
+<text x="164.0" y="122.0" font-size="15" text-anchor="end" font-weight="700" style="fill:var(--violet)">n</text>
+<path d="M202 132 V108 M228 132 V108" style="stroke:var(--violet);stroke-width:1.1;fill:none;opacity:.8"/>
+<path d="M202 116 H228" style="stroke:var(--violet);stroke-width:1.2;fill:none" marker-start="url(#f41)" marker-end="url(#f41)"/>
+<text x="215.0" y="107.0" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--violet)">δ</text>
+<text x="195.0" y="286.0" font-size="15" text-anchor="middle" font-weight="400" style="fill:var(--ink-2)">高处像点 b 背离像主点 n 移动</text>
+<path d="M380 252 H700" style="stroke:var(--amber);stroke-width:1.5;opacity:.9"/>
+<text x="392.0" y="64.0" font-size="15" text-anchor="start" font-weight="600" style="fill:var(--violet)">地面点沿铅垂线投影</text>
+<path d="M400 252 L470 160 L520 160 L590 252" style="fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.4"/>
+<path d="M470 160 V252 M520 160 V252" style="stroke:var(--violet);stroke-width:1.1;stroke-dasharray:4 4"/>
+<circle cx="470" cy="252" r="3" style="fill:var(--violet)"/>
+<circle cx="520" cy="252" r="3" style="fill:var(--violet)"/>
+<text x="495.0" y="272.0" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--violet)">平面位置不变</text>
+</svg>
         </div>
         <figcaption><span class="cap-t">中心投影与垂直投影</span><span class="cap-d">航空像片是中心投影，高处像点 b 相对基准面像点 a 产生位移 δ（背离像主点 n），δ = r·h/H；地形图是垂直投影，无此位移</span></figcaption>
       </figure>
@@ -2206,29 +2269,29 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         <figure class="qa-fig" id="qa-fig-4-2">
         <div class="figbox">
           <svg viewBox="0 0 720 330" role="img" aria-label="像片倾斜引起的像点位移示意">
-<defs><marker id="f42a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs>
-<path d="M56 286 H664" style="fill:none;stroke:var(--ink-3);stroke-width:1.5"/>
-<path d="M64 286 l-6 8 M76 286 l-6 8 M88 286 l-6 8 M100 286 l-6 8 M112 286 l-6 8 M124 286 l-6 8 M136 286 l-6 8 M148 286 l-6 8 M160 286 l-6 8 M172 286 l-6 8 M184 286 l-6 8 M196 286 l-6 8 M208 286 l-6 8 M220 286 l-6 8 M232 286 l-6 8 M244 286 l-6 8 M256 286 l-6 8 M268 286 l-6 8 M280 286 l-6 8 M292 286 l-6 8 M304 286 l-6 8 M316 286 l-6 8 M328 286 l-6 8 M340 286 l-6 8 M352 286 l-6 8 M364 286 l-6 8 M376 286 l-6 8 M388 286 l-6 8 M400 286 l-6 8 M412 286 l-6 8 M424 286 l-6 8 M436 286 l-6 8 M448 286 l-6 8 M460 286 l-6 8 M472 286 l-6 8 M484 286 l-6 8 M496 286 l-6 8 M508 286 l-6 8 M520 286 l-6 8 M532 286 l-6 8 M544 286 l-6 8 M556 286 l-6 8 M568 286 l-6 8 M580 286 l-6 8 M592 286 l-6 8 M604 286 l-6 8 M616 286 l-6 8 M628 286 l-6 8 M640 286 l-6 8 M652 286 l-6 8" style="fill:none;stroke:var(--line-2);stroke-width:1.2"/>
-<text x="660" y="277" font-size="15" text-anchor="end" style="fill:var(--ink-2)">地面</text>
-<path d="M360 48 V286" style="fill:none;stroke:var(--line-2);stroke-width:1.2;stroke-dasharray:4 4"/>
-<path d="M132 150 H592" style="fill:none;stroke:var(--ink-3);stroke-width:1.3;stroke-dasharray:6 5;opacity:.85"/>
-<text x="592" y="140" font-size="15" text-anchor="end" style="fill:var(--ink-2)">理想像片（水平）</text>
-<rect x="135" y="146" width="450" height="8" transform="rotate(14 360 150)" style="fill:var(--blue-soft);stroke:var(--ink-2);stroke-width:1.5"/>
-<text x="135" y="82" font-size="15" style="fill:var(--ink-2)">倾斜像片</text>
-<path d="M360 48 L520 286" style="fill:none;stroke:var(--ink-2);stroke-width:1.3;opacity:.9"/>
-<path d="M480 150 A120 120 0 0 1 477.34 175.13" style="fill:none;stroke:var(--ink-2);stroke-width:1.4"/>
-<text x="486" y="166" font-size="16.8" font-weight="700" style="fill:var(--ink-2)">α</text>
-<circle cx="360" cy="48" r="5" style="fill:var(--ink)"/>
-<text x="346" y="43" font-size="18" text-anchor="end" font-weight="700" style="fill:var(--ink)">S</text>
-<circle cx="360" cy="150" r="3.4" style="fill:var(--ink-2)"/>
-<text x="348" y="172" font-size="16.8" text-anchor="end" font-weight="700" style="fill:var(--ink-2)">o</text>
-<circle cx="428.6" cy="150" r="4.5" style="fill:var(--paper);stroke:var(--ink-2);stroke-width:1.7"/>
-<text x="438" y="140" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--ink-2)">a<tspan dy="4" font-size="11.4">0</tspan></text>
-<circle cx="442.4" cy="170.5" r="5" style="fill:var(--ink-2);stroke:var(--paper);stroke-width:1.5"/>
-<text x="451" y="164" font-size="16.8" font-weight="700" style="fill:var(--ink-2)">a</text>
-<path d="M428.6 150 L402.05 167.87 M442.4 170.5 L415.85 188.37" style="fill:none;stroke:var(--ink-2);stroke-width:1;opacity:.65"/><path d="M402.05 167.87 L415.85 188.37" style="fill:none;stroke:var(--ink-2);stroke-width:1.6" marker-start="url(#f42a)" marker-end="url(#f42a)"/><text x="394.02" y="192.17" font-size="16.8" font-weight="700" text-anchor="middle" style="fill:var(--ink-2)">δ</text>
-<circle cx="520" cy="286" r="4.5" style="fill:var(--ink)"/>
-<text x="530" y="277" font-size="16.8" font-weight="700" style="fill:var(--ink)">A</text>
+<defs><marker id="f42a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--rose)"/></marker></defs>
+<path d="M56 286 H664" style="fill:none;stroke:var(--amber);stroke-width:1.5"/>
+<path d="M64 286 l-6 8 M76 286 l-6 8 M88 286 l-6 8 M100 286 l-6 8 M112 286 l-6 8 M124 286 l-6 8 M136 286 l-6 8 M148 286 l-6 8 M160 286 l-6 8 M172 286 l-6 8 M184 286 l-6 8 M196 286 l-6 8 M208 286 l-6 8 M220 286 l-6 8 M232 286 l-6 8 M244 286 l-6 8 M256 286 l-6 8 M268 286 l-6 8 M280 286 l-6 8 M292 286 l-6 8 M304 286 l-6 8 M316 286 l-6 8 M328 286 l-6 8 M340 286 l-6 8 M352 286 l-6 8 M364 286 l-6 8 M376 286 l-6 8 M388 286 l-6 8 M400 286 l-6 8 M412 286 l-6 8 M424 286 l-6 8 M436 286 l-6 8 M448 286 l-6 8 M460 286 l-6 8 M472 286 l-6 8 M484 286 l-6 8 M496 286 l-6 8 M508 286 l-6 8 M520 286 l-6 8 M532 286 l-6 8 M544 286 l-6 8 M556 286 l-6 8 M568 286 l-6 8 M580 286 l-6 8 M592 286 l-6 8 M604 286 l-6 8 M616 286 l-6 8 M628 286 l-6 8 M640 286 l-6 8 M652 286 l-6 8" style="fill:none;stroke:var(--amber);stroke-width:1.2;opacity:.35"/>
+<text x="660" y="277" font-size="15" text-anchor="end" font-weight="600" style="fill:var(--amber)">地面</text>
+<path d="M360 48 V286" style="fill:none;stroke:var(--violet);stroke-width:1.2;stroke-dasharray:4 4;opacity:.55"/>
+<path d="M132 150 H592" style="fill:none;stroke:var(--violet);stroke-width:1.3;stroke-dasharray:6 5;opacity:.8"/>
+<text x="592" y="140" font-size="15" text-anchor="end" font-weight="600" style="fill:var(--violet)">理想像片（水平）</text>
+<rect x="135" y="146" width="450" height="8" transform="rotate(14 360 150)" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.6"/>
+<text x="135" y="82" font-size="15" font-weight="600" style="fill:var(--blue)">倾斜像片</text>
+<path d="M360 48 L520 286" style="fill:none;stroke:var(--rose);stroke-width:1.4;opacity:.9"/>
+<path d="M480 150 A120 120 0 0 1 477.34 175.13" style="fill:none;stroke:var(--amber);stroke-width:1.5"/>
+<text x="486" y="166" font-size="16.8" font-weight="700" style="fill:var(--amber)">α</text>
+<circle cx="360" cy="48" r="5" style="fill:var(--violet)"/>
+<text x="346" y="43" font-size="18" text-anchor="end" font-weight="700" style="fill:var(--violet)">S</text>
+<circle cx="360" cy="150" r="3.4" style="fill:var(--violet)"/>
+<text x="348" y="172" font-size="16.8" text-anchor="end" font-weight="700" style="fill:var(--violet)">o</text>
+<circle cx="428.6" cy="150" r="4.5" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.8"/>
+<text x="438" y="140" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--blue)">a<tspan dy="4" font-size="11.4">0</tspan></text>
+<circle cx="442.4" cy="170.5" r="5" style="fill:var(--rose);stroke:var(--paper);stroke-width:1.5"/>
+<text x="451" y="164" font-size="16.8" font-weight="700" style="fill:var(--rose)">a</text>
+<path d="M428.6 150 L402.05 167.87 M442.4 170.5 L415.85 188.37" style="fill:none;stroke:var(--rose);stroke-width:1.1;opacity:.7"/><path d="M402.05 167.87 L415.85 188.37" style="fill:none;stroke:var(--rose);stroke-width:1.7" marker-start="url(#f42a)" marker-end="url(#f42a)"/><text x="394.02" y="192.17" font-size="16.8" font-weight="700" text-anchor="middle" style="fill:var(--rose)">δ</text>
+<circle cx="520" cy="286" r="4.5" style="fill:var(--amber)"/>
+<text x="530" y="277" font-size="16.8" font-weight="700" style="fill:var(--amber)">A</text>
 </svg>
         </div>
         <figcaption><span class="cap-t">像片倾斜引起的像点位移</span><span class="cap-d">同一地面点 A 的光线在理想水平像片上交于 a<sub>0</sub>，在倾斜像片上交于 a；两点间的位移 δ 即像片倾斜引起的像点位移（α 为放大示意）</span></figcaption>
@@ -2251,7 +2314,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
         </div>
         <figure class="qa-fig" id="qa-fig-4-5">
         <div class="figbox">
-          <svg viewBox="0 0 560 320" role="img" aria-label="地形起伏引起的投影差"><defs><marker id="f45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink-2)"/></marker></defs><path d="M30 250 H530" style="stroke:var(--line-2);stroke-width:1.6"/><text x="524" y="268" font-size="15.6" text-anchor="end" style="fill:var(--ink-2)">地面</text><path d="M40 110 H520" style="stroke:var(--ink-3);stroke-width:1.2"/><text x="447" y="100" font-size="15.6" text-anchor="middle" style="fill:var(--ink-2)">像平面</text><rect x="222" y="170" width="30" height="80" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.2"/><text x="237" y="161" font-size="15.6" text-anchor="middle" style="fill:var(--ink-2)">B</text><text x="237" y="272" font-size="15.6" text-anchor="middle" style="fill:var(--ink-2)">A</text><circle cx="420" cy="34" r="4" style="fill:var(--ink-2)"/><text x="432" y="30" font-size="16.2" text-anchor="start" font-weight="600" style="fill:var(--ink-2)">投影中心 S</text><path d="M420 38 V250" style="stroke:var(--ink-3);stroke-width:1;stroke-dasharray:5 4;opacity:.75"/><path d="M420 34 L237 250" style="stroke:var(--ink-3);stroke-width:1.1;stroke-dasharray:6 4;opacity:.85"/><path d="M420 34 L237 170" style="stroke:var(--ink-3);stroke-width:1.1;stroke-dasharray:6 4;opacity:.85"/><circle cx="355.6" cy="110" r="3.6" style="fill:var(--ink-2)"/><circle cx="317.7" cy="110" r="3.6" style="fill:var(--ink-2)"/><text x="355.6" y="104" font-size="15.6" text-anchor="middle" style="fill:var(--ink-2)">a</text><text x="317.7" y="104" font-size="15.6" text-anchor="middle" style="fill:var(--ink-2)">b</text><circle cx="420" cy="110" r="2.8" style="fill:var(--ink-2)"/><text x="430" y="128" font-size="15" text-anchor="start" style="fill:var(--ink-2)">o</text><path d="M317.7 110 V128 M355.6 110 V128" style="stroke:var(--ink-2);stroke-width:1.1;fill:none;opacity:.8"/><path d="M317.7 122 H355.6" style="stroke:var(--ink-2);stroke-width:1.2;fill:none" marker-start="url(#f45)" marker-end="url(#f45)"/><text x="336.65" y="143" font-size="15.6" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">δ</text><path d="M355.6 84 H420" style="stroke:var(--ink-3);stroke-width:1.1;fill:none" marker-start="url(#f45)" marker-end="url(#f45)"/><text x="408" y="74" font-size="15.6" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">r</text><path d="M206 170 V250" style="stroke:var(--ink-3);stroke-width:1.1;fill:none" marker-start="url(#f45)" marker-end="url(#f45)"/><text x="198" y="214" font-size="15.6" text-anchor="end" font-weight="600" style="fill:var(--ink-2)">h</text><path d="M420 34 H468" style="stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 4;opacity:.55"/><path d="M474 34 V250" style="stroke:var(--ink-3);stroke-width:1.1;fill:none" marker-start="url(#f45)" marker-end="url(#f45)"/><text x="482" y="146" font-size="15.6" text-anchor="start" font-weight="600" style="fill:var(--ink-2)">H</text><text x="280" y="308" font-size="16.2" text-anchor="middle" font-weight="600" style="fill:var(--ink-2)">δ = r·h / H</text></svg>
+          <svg viewBox="0 0 560 320" role="img" aria-label="地形起伏引起的投影差"><defs><marker id="f45a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--amber)"/></marker><marker id="f45v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--violet)"/></marker></defs><path d="M30 250 H530" style="stroke:var(--amber);stroke-width:1.6"/><text x="524" y="268" font-size="15.6" text-anchor="end" font-weight="600" style="fill:var(--amber)">地面</text><path d="M40 110 H520" style="stroke:var(--blue);stroke-width:1.4;opacity:.9"/><text x="447" y="100" font-size="15.6" text-anchor="middle" font-weight="600" style="fill:var(--blue)">像平面</text><rect x="222" y="170" width="30" height="80" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.2"/><text x="237" y="161" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--amber)">B</text><text x="237" y="272" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--amber)">A</text><circle cx="420" cy="34" r="4" style="fill:var(--violet)"/><text x="432" y="30" font-size="16.2" text-anchor="start" font-weight="700" style="fill:var(--violet)">投影中心 S</text><path d="M420 38 V250" style="stroke:var(--violet);stroke-width:1;stroke-dasharray:5 4;opacity:.55"/><path d="M420 34 L237 250" style="stroke:var(--blue);stroke-width:1.2;stroke-dasharray:6 4;opacity:.85"/><path d="M420 34 L237 170" style="stroke:var(--rose);stroke-width:1.2;stroke-dasharray:6 4;opacity:.85"/><circle cx="355.6" cy="110" r="3.6" style="fill:var(--blue)"/><circle cx="317.7" cy="110" r="3.6" style="fill:var(--rose)"/><text x="355.6" y="104" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--blue)">a</text><text x="317.7" y="104" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--rose)">b</text><circle cx="420" cy="110" r="2.8" style="fill:var(--violet)"/><text x="430" y="128" font-size="15" text-anchor="start" font-weight="700" style="fill:var(--violet)">o</text><path d="M317.7 110 V128 M355.6 110 V128" style="stroke:var(--violet);stroke-width:1.1;fill:none;opacity:.8"/><path d="M317.7 122 H355.6" style="stroke:var(--violet);stroke-width:1.2;fill:none" marker-start="url(#f45v)" marker-end="url(#f45v)"/><text x="336.65" y="143" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--violet)">δ</text><path d="M355.6 84 H420" style="stroke:var(--violet);stroke-width:1.1;fill:none" marker-start="url(#f45v)" marker-end="url(#f45v)"/><text x="408" y="74" font-size="15.6" text-anchor="middle" font-weight="700" style="fill:var(--violet)">r</text><path d="M206 170 V250" style="stroke:var(--amber);stroke-width:1.1;fill:none" marker-start="url(#f45a)" marker-end="url(#f45a)"/><text x="198" y="214" font-size="15.6" text-anchor="end" font-weight="700" style="fill:var(--amber)">h</text><path d="M420 34 H468" style="stroke:var(--violet);stroke-width:1;stroke-dasharray:4 4;opacity:.55"/><path d="M474 34 V250" style="stroke:var(--violet);stroke-width:1.1;fill:none" marker-start="url(#f45v)" marker-end="url(#f45v)"/><text x="482" y="146" font-size="15.6" text-anchor="start" font-weight="700" style="fill:var(--violet)">H</text><text x="280" y="308" font-size="16.2" text-anchor="middle" font-weight="700" style="fill:var(--violet)">δ = r·h / H</text></svg>
         </div>
         <figcaption><span class="cap-t">地形起伏引起的投影差</span><span class="cap-d">地势越高、离像主点越远，像点外移越多：δ 与 r、h 成正比，与航高 H 成反比</span></figcaption>
       </figure>
