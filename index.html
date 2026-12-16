@@ -258,7 +258,7 @@ html[data-theme="dark"] .qa-fig:has(img.scan) figcaption{color:#8a897f}
 html[data-theme="dark"] .qa-fig:has(img.scan) figcaption .cap-t{color:#b8b7ae}
 
 
-.topbar{display:none}
+.topbar,.ai-entry{display:none}
 .scrim{display:none}
 
 /* ---------- 收藏 ---------- */
@@ -666,6 +666,9 @@ html[data-theme="dark"] #anNotePop #anNpDel{color:#ff9182}
 @media(max-width:1100px){
   main{margin-left:0;padding:66px 18px 90px}
   .topbar{display:flex;position:fixed;top:0;left:0;right:0;height:52px;z-index:54;align-items:center;gap:8px;padding:0 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .ai-entry{margin-left:auto;display:grid;place-items:center;min-width:38px;height:34px;padding:0 10px;border:1px solid var(--line-2);border-radius:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:650;letter-spacing:.04em;line-height:1;cursor:pointer}
+  .ai-entry:hover,.ai-entry:focus-visible,.ai-entry[aria-expanded="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+  .fav-btn{display:none!important}
   .tb-title{display:block;font-weight:650;font-size:15px;letter-spacing:.02em}
   #burger{display:grid;place-items:center;width:36px;height:36px;padding:0;border:none;background:none;color:var(--ink);font-size:18px;cursor:pointer}
   .side{top:52px;height:calc(100vh - 52px);width:88vw;max-width:320px;transform:translateX(-100%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.18)}
@@ -835,6 +838,7 @@ body.focus.ai-open main{margin-left:0!important;margin-right:0!important;padding
 <header class="topbar">
   <button id="burger" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="toc">☰</button>
   <span class="tb-title">遥感概论 · 考点清单</span>
+  <button id="aiEntry" class="ai-entry" type="button" aria-label="打开 AI 问答" aria-controls="aiSide" aria-expanded="false" title="AI 问答">AI</button>
 </header>
 <div class="scrim" id="scrim"></div>
 
@@ -8833,12 +8837,16 @@ window.__RS_KB=[{"id":"ch1-s1","title":"1.1 遥感的基本概念","text":"1.1 �
     document.documentElement.classList.toggle('ai-open', open);
     if(RS.lsSet) RS.lsSet(K_OPEN, open ? '1' : '0', {silent:true});
     else { try{ localStorage.setItem(K_OPEN, open ? '1' : '0'); }catch(err){} }
+    var entry = document.getElementById('aiEntry');
+    if(entry) entry.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   window.__rsAiToggle = function(){
     var open = !document.body.classList.contains('ai-open');
     setOpen(open);
     if(open && el.input) el.input.focus();
   };
+  var aiEntry = document.getElementById('aiEntry');
+  if(aiEntry) aiEntry.addEventListener('click', function(){ window.__rsAiToggle(); });
   if(el.scrim) el.scrim.addEventListener('click', function(){ setOpen(false); });
 
   if(el.newBtn) el.newBtn.addEventListener('click', newChat);
@@ -9132,6 +9140,8 @@ window.__RS_KB=[{"id":"ch1-s1","title":"1.1 遥感的基本概念","text":"1.1 �
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){} // no-op
   document.body.classList.toggle('ai-open', open);
   document.documentElement.classList.toggle('ai-open', open);
+  var entryInit = document.getElementById('aiEntry');
+  if(entryInit) entryInit.setAttribute('aria-expanded', open ? 'true' : 'false');
   updateCompose();
   renderAll();
   addEventListener('pagehide', function(){ closeAllMcpSessions(true); });
